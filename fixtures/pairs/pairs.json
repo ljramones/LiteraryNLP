@@ -1,0 +1,327 @@
+{
+  "schema": "literarynlp.pairs.v1",
+  "note": "Minimal pairs: each changes one consequential fact. Development controls; a positive and a negative per feature.",
+  "setting": {
+    "calendar": "GREGORIAN",
+    "places": [
+      {
+        "name": "Kell",
+        "hemisphere": "NORTH",
+        "climate": "TEMPERATE"
+      },
+      {
+        "name": "Dunmore",
+        "hemisphere": "NORTH",
+        "climate": "TEMPERATE"
+      },
+      {
+        "name": "Port Ross",
+        "hemisphere": "SOUTH",
+        "climate": "TEMPERATE"
+      }
+    ],
+    "travel": [
+      {
+        "from": "Kell",
+        "to": "Dunmore",
+        "minimumDays": 4,
+        "mode": "road",
+        "bidirectional": true
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "id": "PAIR-STANCE",
+      "feature": "events.stance",
+      "fact": "sight versus report",
+      "a": {
+        "text": "Hana saw the barn burn.",
+        "expect": {
+          "event": {
+            "trigger": "saw",
+            "stance": "WITNESSED"
+          }
+        }
+      },
+      "b": {
+        "text": "Hana heard that the barn burned.",
+        "expect": {
+          "event": {
+            "trigger": "heard",
+            "stance": "HEARSAY"
+          }
+        }
+      }
+    },
+    {
+      "id": "PAIR-NEGATION",
+      "feature": "events.polarity",
+      "fact": "negation",
+      "a": {
+        "text": "Hana saw Ito at the gate.",
+        "expect": {
+          "event": {
+            "trigger": "saw",
+            "polarity": "POSITIVE"
+          }
+        }
+      },
+      "b": {
+        "text": "Hana did not see Ito at the gate.",
+        "expect": {
+          "event": {
+            "trigger": "see",
+            "polarity": "NEGATIVE"
+          }
+        }
+      }
+    },
+    {
+      "id": "PAIR-RECOLLECTION",
+      "feature": "events.stance",
+      "fact": "memory versus observation",
+      "a": {
+        "text": "Hana remembered the fire in the mill.",
+        "expect": {
+          "event": {
+            "trigger": "remembered",
+            "stance": "RECOLLECTION"
+          }
+        }
+      },
+      "b": {
+        "text": "Hana watched the fire in the mill.",
+        "expect": {
+          "event": {
+            "trigger": "watched",
+            "stance": "WITNESSED"
+          }
+        }
+      }
+    },
+    {
+      "id": "PAIR-SPECULATION",
+      "feature": "events.modality",
+      "fact": "hedge",
+      "a": {
+        "text": "Ito burned the letter.",
+        "expect": {
+          "event": {
+            "trigger": "burned",
+            "modality": "ACTUAL"
+          }
+        }
+      },
+      "b": {
+        "text": "Perhaps Ito burned the letter.",
+        "expect": {
+          "event": {
+            "trigger": "burned",
+            "modality": "SPECULATIVE"
+          }
+        }
+      }
+    },
+    {
+      "id": "PAIR-SPEAKER",
+      "feature": "speaker",
+      "fact": "tagged speaker",
+      "a": {
+        "text": "Ito Sato and Hana Sato stood at the gate. “Run,” said Ito.",
+        "expect": {
+          "speaker": "Ito"
+        }
+      },
+      "b": {
+        "text": "Ito Sato and Hana Sato stood at the gate. “Run,” said Hana.",
+        "expect": {
+          "speaker": "Hana"
+        }
+      }
+    },
+    {
+      "id": "PAIR-HONORIFIC",
+      "feature": "identity",
+      "fact": "honorific gender with a shared surname",
+      "a": {
+        "text": "Ito Sato and his wife Hana Sato kept the inn. “Shut the door,” said Mr. Sato.",
+        "expect": {
+          "speakerResolvesTo": "Ito Sato"
+        }
+      },
+      "b": {
+        "text": "Ito Sato and his wife Hana Sato kept the inn. “Shut the door,” said Mrs. Sato.",
+        "expect": {
+          "speakerResolvesTo": "Hana Sato"
+        }
+      }
+    },
+    {
+      "id": "PAIR-PRONOUN",
+      "feature": "speaker",
+      "fact": "pronoun with one or two candidates",
+      "a": {
+        "text": "Ito and Hana argued until dark. “Enough,” he said.",
+        "expect": {
+          "speaker": "Ito"
+        }
+      },
+      "b": {
+        "text": "Hana and Aya argued until dark. “Enough,” she said.",
+        "expect": {
+          "speaker": null,
+          "candidates": [
+            "Hana",
+            "Aya"
+          ]
+        }
+      }
+    },
+    {
+      "id": "PAIR-LISTENER",
+      "feature": "hearers",
+      "fact": "explicit addressee versus absent character",
+      "a": {
+        "text": "Ito whispered to Hana, “The key is under the stone.”",
+        "expect": {
+          "addressee": "Hana"
+        }
+      },
+      "b": {
+        "text": "Ito whispered, “The key is under the stone.” Hana was asleep in the next room.",
+        "expect": {
+          "addressee": null,
+          "notHearer": "Hana"
+        }
+      }
+    },
+    {
+      "id": "PAIR-REVELATION",
+      "feature": "identity",
+      "fact": "identity asserted or denied",
+      "a": {
+        "text": "Ito Sato had been gone for a year. The stranger lowered his hood. He was Ito Sato.",
+        "expect": {
+          "identityProposal": [
+            "the stranger",
+            "Ito Sato"
+          ],
+          "polarity": "SAME"
+        }
+      },
+      "b": {
+        "text": "Ito Sato had been gone for a year. The stranger lowered his hood. He was not Ito Sato.",
+        "expect": {
+          "identityProposal": [
+            "the stranger",
+            "Ito Sato"
+          ],
+          "polarity": "DIFFERENT"
+        }
+      }
+    },
+    {
+      "id": "PAIR-SPELLING",
+      "feature": "editorial.spelling",
+      "fact": "one changed letter",
+      "a": {
+        "text": "Hana fed the hens. Later Hana swept the yard.",
+        "expect": {
+          "spellingCandidates": 0
+        }
+      },
+      "b": {
+        "text": "Hana fed the hens. Later Hanna swept the yard.",
+        "expect": {
+          "spellingCandidates": 1
+        }
+      }
+    },
+    {
+      "id": "PAIR-TRAVEL",
+      "feature": "editorial.travel",
+      "fact": "arrival date",
+      "a": {
+        "text": "Ito left Kell on 1 May 1860 and reached Dunmore on 9 May.",
+        "expect": {
+          "warning": null
+        }
+      },
+      "b": {
+        "text": "Ito left Kell on 1 May 1860 and reached Dunmore on 3 May.",
+        "expect": {
+          "warning": "INFEASIBLE_TRAVEL"
+        }
+      }
+    },
+    {
+      "id": "PAIR-AGE",
+      "feature": "editorial.age",
+      "fact": "stated age",
+      "a": {
+        "text": "Hana was born in 1840. In 1860 Hana, at twenty, ran the inn.",
+        "expect": {
+          "warning": null
+        }
+      },
+      "b": {
+        "text": "Hana was born in 1840. In 1860 Hana, at thirty, ran the inn.",
+        "expect": {
+          "warning": "AGE_INCONSISTENT"
+        }
+      }
+    },
+    {
+      "id": "PAIR-SEASON",
+      "feature": "editorial.season",
+      "fact": "location of the snow",
+      "a": {
+        "text": "In August 1860 snow drifted against the door of the inn at Kell.",
+        "expect": {
+          "warning": "SEASON_MISMATCH"
+        }
+      },
+      "b": {
+        "text": "In August 1860 snow lay on the summit far above Kell.",
+        "expect": {
+          "warning": null
+        }
+      }
+    },
+    {
+      "id": "PAIR-HEMISPHERE",
+      "feature": "editorial.season",
+      "fact": "hemisphere",
+      "a": {
+        "text": "In August 1860 snow drifted against the door of the inn at Kell.",
+        "expect": {
+          "warning": "SEASON_MISMATCH"
+        }
+      },
+      "b": {
+        "text": "In August 1860 snow drifted against the door of the inn at Port Ross.",
+        "expect": {
+          "warning": null
+        }
+      }
+    },
+    {
+      "id": "PAIR-PROMISE",
+      "feature": "promises",
+      "fact": "meeting happened or not",
+      "a": {
+        "text": "“I will meet you at the well at noon,” Ito told Hana. At noon Ito met Hana at the well.",
+        "expect": {
+          "promise": "FULFILLED"
+        }
+      },
+      "b": {
+        "text": "“I will meet you at the well at noon,” Ito told Hana. At noon Hana waited at the well alone.",
+        "expect": {
+          "promise": "OUTSTANDING"
+        }
+      }
+    }
+  ]
+}

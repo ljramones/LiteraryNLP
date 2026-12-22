@@ -1,0 +1,11 @@
+# SHA-256 of qualification fixtures, recorded 2026-12-22T19:51Z before any extraction code existed.
+# Verify with: shasum -a 256 -c fixtures/FIXTURE-HASHES.txt (from the repository root)
+57908c9900ff7b2a2138cca1614f760ca3184d3c059876aafa12996730ba5650  fixtures/dev/lantern-ferry.book.json
+9be4ded921c5451f30808c89d9be53bd6ab0031d9380518281f1156d689827b0  fixtures/dev/lantern-ferry.labels.json
+988b9cddcb9912b6592447abd4eb29fcd00b585d6ce658354c2e02dcb4c15209  fixtures/dev/lantern-ferry.setting.json
+04a47d56b8e26e62f720aea31b65c6984d81c781d01b3b112961e6d5ef798e68  fixtures/confirmation/salt-clerk.book.json
+519de6f4a3af12d6567bd65bd888db06ea1bcae94d2d41a16b8aa939d23e1dcd  fixtures/confirmation/salt-clerk.labels.json
+437396039973744d2263ed020564f2645011e8c873ab87f7806092e91ed05af5  fixtures/confirmation/salt-clerk.setting.json
+86ac3bfd94ba4d3f651cb60db067d2aa313ab2f205a4dc5b8f364bc69900e5a4  fixtures/segmentation/confirmation.json
+1cc4dffbaa8f87896503ef398980a536c355c78a7d65d005224318448cfcf49e  fixtures/segmentation/dev.json
+9a3d25689506203632306da454d3de932464cde8b34e3cf0a2debd2d8aa262e4  fixtures/pairs/pairs.json

@@ -1,0 +1,243 @@
+{
+  "schema": "literarynlp.segmentation-labels.v1",
+  "set": "dev",
+  "note": "Development segmentation cases. Sentences are exact substrings; tokens are listed where the policy matters.",
+  "cases": [
+    {
+      "id": "S1",
+      "text": "Mr. Hale arrived at noon. Mrs. Hale did not.",
+      "sentences": [
+        "Mr. Hale arrived at noon.",
+        "Mrs. Hale did not."
+      ]
+    },
+    {
+      "id": "S2",
+      "text": "“Come here!” she cried. Nobody moved.",
+      "sentences": [
+        "“Come here!” she cried.",
+        "Nobody moved."
+      ]
+    },
+    {
+      "id": "S3",
+      "text": "“Where is he?” asked Mara. “Gone.”",
+      "sentences": [
+        "“Where is he?” asked Mara.",
+        "“Gone.”"
+      ]
+    },
+    {
+      "id": "S4",
+      "text": "“I only meant—” “I know what you meant,” Mara said.",
+      "sentences": [
+        "“I only meant—”",
+        "“I know what you meant,” Mara said."
+      ]
+    },
+    {
+      "id": "S5",
+      "text": "“I wonder…” she began, and stopped.",
+      "sentences": [
+        "“I wonder…” she began, and stopped."
+      ]
+    },
+    {
+      "id": "S6",
+      "text": "He waited... The door never opened.",
+      "sentences": [
+        "He waited...",
+        "The door never opened."
+      ]
+    },
+    {
+      "id": "S7",
+      "text": "She said it was nothing... nothing at all.",
+      "sentences": [
+        "She said it was nothing... nothing at all."
+      ]
+    },
+    {
+      "id": "S8",
+      "text": "Dr. J. R. Abernathy lived on the hill. He kept bees.",
+      "sentences": [
+        "Dr. J. R. Abernathy lived on the hill.",
+        "He kept bees."
+      ]
+    },
+    {
+      "id": "S9",
+      "text": "The train left at 3 p.m. on Tuesday.",
+      "sentences": [
+        "The train left at 3 p.m. on Tuesday."
+      ]
+    },
+    {
+      "id": "S10",
+      "text": "“Don’t,” said Edith. “You’ll wake Father.”",
+      "sentences": [
+        "“Don’t,” said Edith.",
+        "“You’ll wake Father.”"
+      ],
+      "tokens": [
+        "“",
+        "Don’t",
+        ",",
+        "”",
+        "said",
+        "Edith",
+        ".",
+        "“",
+        "You’ll",
+        "wake",
+        "Father",
+        ".",
+        "”"
+      ]
+    },
+    {
+      "id": "S11",
+      "text": "Mara’s coat was wet. The boys’ boots were wetter.",
+      "sentences": [
+        "Mara’s coat was wet.",
+        "The boys’ boots were wetter."
+      ],
+      "tokens": [
+        "Mara",
+        "’s",
+        "coat",
+        "was",
+        "wet",
+        ".",
+        "The",
+        "boys",
+        "’",
+        "boots",
+        "were",
+        "wetter",
+        "."
+      ]
+    },
+    {
+      "id": "S12",
+      "text": "It cost 3.50 shillings. She paid it.",
+      "sentences": [
+        "It cost 3.50 shillings.",
+        "She paid it."
+      ]
+    },
+    {
+      "id": "S13",
+      "text": "“Tell me,” he said, “what you saw.”",
+      "sentences": [
+        "“Tell me,” he said, “what you saw.”"
+      ]
+    },
+    {
+      "id": "S14",
+      "text": "The sign read 月見屋. She went in.",
+      "sentences": [
+        "The sign read 月見屋.",
+        "She went in."
+      ]
+    },
+    {
+      "id": "S15",
+      "text": "宿は満室だ。仕方がない。",
+      "sentences": [
+        "宿は満室だ。",
+        "仕方がない。"
+      ]
+    },
+    {
+      "id": "S16",
+      "text": "She laughed 😀 and left. He stayed.",
+      "sentences": [
+        "She laughed 😀 and left.",
+        "He stayed."
+      ]
+    },
+    {
+      "id": "S17",
+      "text": "Line one ends here\r\nand continues. Next sentence.",
+      "sentences": [
+        "Line one ends here\r\nand continues.",
+        "Next sentence."
+      ]
+    },
+    {
+      "id": "S18",
+      "text": "“Stop!” “Why?” “Because.”",
+      "sentences": [
+        "“Stop!”",
+        "“Why?”",
+        "“Because.”"
+      ]
+    },
+    {
+      "id": "S19",
+      "text": "’Tis late, and the fire’s out.",
+      "sentences": [
+        "’Tis late, and the fire’s out."
+      ],
+      "tokens": [
+        "’Tis",
+        "late",
+        ",",
+        "and",
+        "the",
+        "fire",
+        "’s",
+        "out",
+        "."
+      ]
+    },
+    {
+      "id": "S20",
+      "text": "St. Agnes’ Eve came cold. The owl was a-cold.",
+      "sentences": [
+        "St. Agnes’ Eve came cold.",
+        "The owl was a-cold."
+      ]
+    },
+    {
+      "id": "S21",
+      "text": "“Are you—are you sure?” “Yes.”",
+      "sentences": [
+        "“Are you—are you sure?”",
+        "“Yes.”"
+      ]
+    },
+    {
+      "id": "S22",
+      "text": "He was born in 1801. At seventy he still climbed.",
+      "sentences": [
+        "He was born in 1801.",
+        "At seventy he still climbed."
+      ]
+    },
+    {
+      "id": "S23",
+      "text": "She whispered, “Go.” Then she was gone.",
+      "sentences": [
+        "She whispered, “Go.”",
+        "Then she was gone."
+      ]
+    },
+    {
+      "id": "S24",
+      "text": "The ferryman—if he was a ferryman—said nothing.",
+      "sentences": [
+        "The ferryman—if he was a ferryman—said nothing."
+      ]
+    },
+    {
+      "id": "S25",
+      "text": "“Is it you?” “It is,” said Tomas.",
+      "sentences": [
+        "“Is it you?”",
+        "“It is,” said Tomas."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "literarynlp.setting.v1",
+  "documentId": "confirm-salt-clerk",
+  "note": "Author-supplied story bible. It is author knowledge: editorial checks may use it, first-reading journals must not.",
+  "calendar": "GREGORIAN",
+  "places": [
+    {"name": "Port Senna", "hemisphere": "NORTH", "climate": "TEMPERATE"},
+    {"name": "Calder", "hemisphere": "NORTH", "climate": "TEMPERATE"}
+  ],
+  "travel": [
+    {"from": "Port Senna", "to": "Calder", "minimumDays": 4, "mode": "sea", "bidirectional": true}
+  ],
+  "approvedSpellings": ["Ines", "Oskar", "Greta", "Rui", "Renée", "Biscuit", "Calder", "Port Senna"],
+  "approvedAliases": [
+    {"alias": "the Admiral", "canonical": "Greta Lind"}
+  ],
+  "approvedVariants": []
+}

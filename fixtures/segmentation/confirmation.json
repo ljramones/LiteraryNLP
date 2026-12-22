@@ -1,0 +1,225 @@
+{
+  "schema": "literarynlp.segmentation-labels.v1",
+  "set": "confirmation",
+  "note": "Held-out segmentation cases with different names, single-quote dialogue and unseen abbreviations. Frozen before tuning.",
+  "cases": [
+    {
+      "id": "C1",
+      "text": "Capt. Shore was late. Mrs. Lind was not.",
+      "sentences": [
+        "Capt. Shore was late.",
+        "Mrs. Lind was not."
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "‘Wait!’ Greta called. The boat drifted on.",
+      "sentences": [
+        "‘Wait!’ Greta called.",
+        "The boat drifted on."
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "‘Who’s there?’ asked Rui. ‘Only me.’",
+      "sentences": [
+        "‘Who’s there?’ asked Rui.",
+        "‘Only me.’"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "‘You can’t—’ ‘I can,’ said Oskar.",
+      "sentences": [
+        "‘You can’t—’",
+        "‘I can,’ said Oskar."
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The wind dropped… and rose again.",
+      "sentences": [
+        "The wind dropped… and rose again."
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "She counted the crates... Twelve were missing.",
+      "sentences": [
+        "She counted the crates...",
+        "Twelve were missing."
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "Prof. A. N. Okada wrote the report. It was short.",
+      "sentences": [
+        "Prof. A. N. Okada wrote the report.",
+        "It was short."
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "They sailed at 6 a.m. and landed by dusk.",
+      "sentences": [
+        "They sailed at 6 a.m. and landed by dusk."
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "‘Don’t touch it,’ said Ines. ‘It’s hot.’",
+      "sentences": [
+        "‘Don’t touch it,’ said Ines.",
+        "‘It’s hot.’"
+      ],
+      "tokens": [
+        "‘",
+        "Don’t",
+        "touch",
+        "it",
+        ",",
+        "’",
+        "said",
+        "Ines",
+        ".",
+        "‘",
+        "It’s",
+        "hot",
+        ".",
+        "’"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "Greta’s oars lay idle. The sailors’ wives watched.",
+      "sentences": [
+        "Greta’s oars lay idle.",
+        "The sailors’ wives watched."
+      ],
+      "tokens": [
+        "Greta",
+        "’s",
+        "oars",
+        "lay",
+        "idle",
+        ".",
+        "The",
+        "sailors",
+        "’",
+        "wives",
+        "watched",
+        "."
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The price was 1.25 pounds. Nobody paid.",
+      "sentences": [
+        "The price was 1.25 pounds.",
+        "Nobody paid."
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "‘Listen,’ she said, ‘to the bell.’",
+      "sentences": [
+        "‘Listen,’ she said, ‘to the bell.’"
+      ]
+    },
+    {
+      "id": "C13",
+      "text": "The crate read 塩屋. It was empty.",
+      "sentences": [
+        "The crate read 塩屋.",
+        "It was empty."
+      ]
+    },
+    {
+      "id": "C14",
+      "text": "港は静かだった。誰もいない。",
+      "sentences": [
+        "港は静かだった。",
+        "誰もいない。"
+      ]
+    },
+    {
+      "id": "C15",
+      "text": "He waved ⚓ and grinned. She did not.",
+      "sentences": [
+        "He waved ⚓ and grinned.",
+        "She did not."
+      ]
+    },
+    {
+      "id": "C16",
+      "text": "First line\r\nsecond line ends. Third.",
+      "sentences": [
+        "First line\r\nsecond line ends.",
+        "Third."
+      ]
+    },
+    {
+      "id": "C17",
+      "text": "‘No!’ ‘Yes!’ ‘Enough.’",
+      "sentences": [
+        "‘No!’",
+        "‘Yes!’",
+        "‘Enough.’"
+      ]
+    },
+    {
+      "id": "C18",
+      "text": "’Twas the tide’s fault.",
+      "sentences": [
+        "’Twas the tide’s fault."
+      ],
+      "tokens": [
+        "’Twas",
+        "the",
+        "tide",
+        "’s",
+        "fault",
+        "."
+      ]
+    },
+    {
+      "id": "C19",
+      "text": "Mt. Calder rose behind them. Snow capped it.",
+      "sentences": [
+        "Mt. Calder rose behind them.",
+        "Snow capped it."
+      ]
+    },
+    {
+      "id": "C20",
+      "text": "‘Is that—is that blood?’ ‘Paint.’",
+      "sentences": [
+        "‘Is that—is that blood?’",
+        "‘Paint.’"
+      ]
+    },
+    {
+      "id": "C21",
+      "text": "He said, ‘Go.’ Then he went.",
+      "sentences": [
+        "He said, ‘Go.’",
+        "Then he went."
+      ]
+    },
+    {
+      "id": "C22",
+      "text": "The pedlar—if he was one—slept.",
+      "sentences": [
+        "The pedlar—if he was one—slept."
+      ]
+    },
+    {
+      "id": "C23",
+      "text": "In 1868 Greta rowed. She was strong.",
+      "sentences": [
+        "In 1868 Greta rowed.",
+        "She was strong."
+      ]
+    }
+  ]
+}

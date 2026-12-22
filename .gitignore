@@ -1,0 +1,13 @@
+# Build output
+target/
+*.class
+
+# Isolated local work: virtual environments, model caches, staged third-party jars.
+# Never committed; see docs/SETUP.md for how each is recreated.
+.work/
+
+# Editors and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

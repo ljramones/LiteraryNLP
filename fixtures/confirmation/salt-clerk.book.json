@@ -1,0 +1,64 @@
+{
+  "schema": "literarynlp.book.v1",
+  "documentId": "confirm-salt-clerk",
+  "title": "The Salt Clerk",
+  "note": "Invented confirmation story for LiteraryNLP qualification. Held out from tuning; frozen with its labels before any extraction code existed. See fixtures/FIXTURE-HASHES.txt.",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Calder",
+      "paragraphs": [
+        {"id": "c1.p1", "text": "On 10 June 1868, Ines Varga sailed from Port Senna, and she landed at Calder on 11 June with the salt ledgers in a tin box."},
+        {"id": "c1.p2", "text": "The boarding house at Calder had a sign that read 塩屋 and a chalk anchor ⚓ scratched beside the door. Rui, the cook, let her in and took her wet coat."},
+        {"id": "c1.p3", "text": "Ines asked, ‘Is there a pilot who will take me back?’"},
+        {"id": "c1.p4", "text": "Rui shook her head. ‘Mr. Lind is the only pilot, and he does not sail on Sundays.’"},
+        {"id": "c1.p5", "text": "A pedlar was dozing on the bench under the window, his tray of buttons and thread on his knees. Nobody had asked his name."},
+        {"id": "c1.p6", "text": "Greta Lind came in from the yard with the ship’s cat, Biscuit, under one arm. The fishermen called her the Admiral, and she did not object."},
+        {"id": "c1.p7", "text": "‘My husband takes passengers when the weather allows,’ said Greta. ‘Oskar is careful.’"},
+        {"id": "c1.p8", "text": "Greta said, ‘He told me, “Never cross the bar at low water,” and he never has.’"},
+        {"id": "c1.p9", "text": ""},
+        {"id": "c1.p10", "text": "Rui Okada, the harbourmaster, kept a notice pinned by the door:\r\nNo sailing on Sundays. Pilots by arrangement."}
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "The Pedlar",
+      "paragraphs": [
+        {"id": "c2.p1", "text": "Ines saw the pedlar burn a letter in the kitchen stove. She did not see what was written on it."},
+        {"id": "c2.p2", "text": "Mrs. Lind was told that the pedlar had burned a letter. She went to the kitchen, but by then the stove was cold."},
+        {"id": "c2.p3", "text": "‘Captain Shore—’ Greta began. ‘Is dead,’ said Oskar Lind from the doorway. ‘Lost off the bar these two winters.’"},
+        {"id": "c2.p4", "text": "Rui remembered her mother’s kitchen in Port Senna, the smell of bread and tar. Now she scrubbed the salt from the pans and listened."},
+        {"id": "c2.p5", "text": "Ines and Renée Duval argued over the ledger until the candle guttered. ‘Leave it,’ she said."},
+        {"id": "c2.p6", "text": "‘I will meet you at the lighthouse on Midsummer Eve,’ Oskar promised Ines. ‘We will sail on the evening tide.’"},
+        {"id": "c2.p7", "text": "The crate by the door was stencilled with the date Bunkyū 3 in faded paint."}
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "The Bar",
+      "paragraphs": [
+        {"id": "c3.p1", "text": "The pedlar set down his tray and took off his cap. He was Captain Abel Shore, and he had not been lost off the bar."},
+        {"id": "c3.p2", "text": "‘Salt keeps, and so do secrets,’ said Captain Shore."},
+        {"id": "c3.p3", "text": "Oscar Lind went white. ‘You let them toll the bell for you,’ he said."},
+        {"id": "c3.p4", "text": "Greta Lind was born in 1848. In 1868 Greta, at thirty, still rowed the harbour every morning."},
+        {"id": "c3.p5", "text": "Rui Okada was born in 1820. At forty-eight he still walked the sea wall at dawn."},
+        {"id": "c3.p6", "text": "‘Come to the customs shed tomorrow at noon,’ Rui Okada told Ines. ‘Bring the ledger.’"},
+        {"id": "c3.p7", "text": "Biscuit slept on the warm ledger, and nobody moved her."}
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Midsummer",
+      "paragraphs": [
+        {"id": "c4.p1", "text": "At noon the next day Ines met Rui Okada at the customs shed."},
+        {"id": "c4.p2", "text": "In June, frost furred the walls of the ice house behind the customs shed, though the harbour sweltered."},
+        {"id": "c4.p3", "text": "Greta Lind left Calder on 2 July and reached Port Senna on 9 July."},
+        {"id": "c4.p4", "text": "Ines left Calder on 3 July. A few days later she reached Port Senna, though the wind was foul."},
+        {"id": "c4.p5", "text": "‘Salt keeps, and so do secrets,’ Renée said, when Ines told her the story."},
+        {"id": "c4.p6", "text": "Rene\u0301e Duval had never met Captain Shore. She knew him only from what Ines told her."},
+        {"id": "c4.p7", "text": ""},
+        {"id": "c4.p8", "text": "Oskar did not go to the lighthouse on Midsummer Eve, and Ines waited there alone."}
+      ]
+    }
+  ]
+}

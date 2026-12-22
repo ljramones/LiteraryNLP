@@ -1,0 +1,19 @@
+{
+  "schema": "literarynlp.setting.v1",
+  "documentId": "dev-lantern-ferry",
+  "note": "Author-supplied story bible. It is author knowledge: editorial checks may use it, first-reading journals must not.",
+  "calendar": "GREGORIAN",
+  "places": [
+    {"name": "Harrowgate", "hemisphere": "NORTH", "climate": "TEMPERATE"},
+    {"name": "Ostwick", "hemisphere": "NORTH", "climate": "TEMPERATE"},
+    {"name": "Mount Ashby", "hemisphere": "NORTH", "climate": "ALPINE", "features": ["PERENNIAL_SNOW_ON_SUMMIT"]}
+  ],
+  "travel": [
+    {"from": "Harrowgate", "to": "Ostwick", "minimumDays": 3, "mode": "road", "bidirectional": true}
+  ],
+  "approvedSpellings": ["Mara", "Zoë", "Kenji", "Tomas", "Edith", "Arthur", "Pell", "Harrowgate", "Ostwick"],
+  "approvedAliases": [
+    {"alias": "Old Crow", "canonical": "Arthur Hale"}
+  ],
+  "approvedVariants": []
+}
