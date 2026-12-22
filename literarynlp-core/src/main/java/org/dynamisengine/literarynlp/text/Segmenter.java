@@ -22,29 +22,35 @@ public final class Segmenter {
      * @param style      dialogue style chosen from this book's own text
      * @param paragraphs segmented paragraphs in reading order, empty ones included
      */
-    public record SegmentedBook(QuoteDetector.Style style, List<SegmentedParagraph> paragraphs) {
-        /** Defensive copy. */
+    public record SegmentedBook(QuoteDetector.Style style, List<SegmentedParagraph> paragraphs,
+                                Map<String, SegmentedParagraph> index) {
+        /** Defensive copies; the index is rebuilt from the paragraphs. */
         public SegmentedBook {
             paragraphs = List.copyOf(paragraphs);
-        }
-
-        /** Looks up a paragraph. */
-        public SegmentedParagraph paragraph(String id) {
-            for (SegmentedParagraph p : paragraphs) {
-                if (p.paragraphId().equals(id)) {
-                    return p;
-                }
-            }
-            throw new IllegalArgumentException("unknown paragraph " + id);
-        }
-
-        /** Paragraphs keyed by id, in reading order. */
-        public Map<String, SegmentedParagraph> byId() {
             Map<String, SegmentedParagraph> m = new LinkedHashMap<>();
             for (SegmentedParagraph p : paragraphs) {
                 m.put(p.paragraphId(), p);
             }
-            return Collections.unmodifiableMap(m);
+            index = Collections.unmodifiableMap(m);
+        }
+
+        /** A segmented book from its paragraphs in reading order. */
+        public SegmentedBook(QuoteDetector.Style style, List<SegmentedParagraph> paragraphs) {
+            this(style, paragraphs, Map.of());
+        }
+
+        /** Looks up a paragraph. */
+        public SegmentedParagraph paragraph(String id) {
+            SegmentedParagraph p = index.get(id);
+            if (p == null) {
+                throw new IllegalArgumentException("unknown paragraph " + id);
+            }
+            return p;
+        }
+
+        /** Paragraphs keyed by id, in reading order. */
+        public Map<String, SegmentedParagraph> byId() {
+            return index;
         }
     }
 

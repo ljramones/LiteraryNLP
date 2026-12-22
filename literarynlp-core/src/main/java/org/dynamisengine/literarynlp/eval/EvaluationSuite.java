@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.dynamisengine.literarynlp.booknlp.BookNlpImport;
 import org.dynamisengine.literarynlp.editorial.Setting;
 import org.dynamisengine.literarynlp.json.Json;
 import org.dynamisengine.literarynlp.source.Book;
@@ -27,6 +28,15 @@ public final class EvaluationSuite {
      * @param which    "dev", "confirmation" or "all"
      */
     public static Map<String, Object> run(Path fixtures, String which) throws IOException {
+        return run(fixtures, which, null);
+    }
+
+    /**
+     * Runs the suite and, when {@code reference} holds Python BookNLP runs
+     * ({@code python-booknlp/input/<doc>.txt} and {@code python-booknlp/runs/<doc>/}), scores them too.
+     * The BookNLP document names are {@code dev-<stem>} and {@code confirm-<stem>}.
+     */
+    public static Map<String, Object> run(Path fixtures, String which, Path reference) throws IOException {
         Map<String, Object> report = Json.obj();
         report.put("schema", "literarynlp.evaluation.v1");
         report.put("java", System.getProperty("java.version"));
@@ -54,8 +64,20 @@ public final class EvaluationSuite {
                         hashes.put(fixtures.relativize(p).toString(), Digests.sha256(Files.readAllBytes(p)));
                     }
                     Book book = BookJson.read(bookPath);
-                    stories.put(set + "/" + stem, StoryEvaluator.evaluate(book,
-                            Json.parseObject(BookJson.readStrictUtf8(labels)), Setting.read(setting)));
+                    Map<String, Object> labelMap = Json.parseObject(BookJson.readStrictUtf8(labels));
+                    Map<String, Object> story = StoryEvaluator.evaluate(book, labelMap, Setting.read(setting));
+                    String doc = (set.equals("dev") ? "dev-" : "confirm-") + stem;
+                    if (reference != null) {
+                        Path input = reference.resolve("python-booknlp/input/" + doc + ".txt");
+                        Path runDir = reference.resolve("python-booknlp/runs/" + doc);
+                        if (Files.exists(input) && Files.isDirectory(runDir)) {
+                            BookNlpImport.Result imported = BookNlpImport.read(book, input, runDir, doc);
+                            Map<String, Object> cmp = BookNlpComparison.score(book, imported, labelMap);
+                            cmp.put("source", "genuine Python BookNLP 1.0.7 (small) outputs, imported and verified");
+                            story.put("pythonBookNlp", cmp);
+                        }
+                    }
+                    stories.put(set + "/" + stem, story);
                 }
             }
         }

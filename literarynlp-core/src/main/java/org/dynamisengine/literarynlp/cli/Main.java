@@ -14,7 +14,9 @@ import org.dynamisengine.literarynlp.analysis.Analysis;
 import org.dynamisengine.literarynlp.analysis.Analyzer;
 import org.dynamisengine.literarynlp.cast.CastAnalyzer;
 import org.dynamisengine.literarynlp.editorial.Finding;
+import org.dynamisengine.literarynlp.booknlp.BookNlpImport;
 import org.dynamisengine.literarynlp.editorial.Setting;
+import org.dynamisengine.literarynlp.eval.BookNlpComparison;
 import org.dynamisengine.literarynlp.eval.EvaluationSuite;
 import org.dynamisengine.literarynlp.interview.Decision;
 import org.dynamisengine.literarynlp.interview.DecisionLog;
@@ -64,7 +66,9 @@ public final class Main {
               export-text <book> <out.txt>                               plain text plus manifest
 
             Qualification
-              eval <fixtures-dir> [--out file] [--stories dev|confirmation|all]
+              eval <fixtures-dir> [--out file] [--stories dev|confirmation|all] [--reference dir]
+              import-booknlp <book> <input.txt> <booknlp-output-dir> <book-id> [--labels file]
+              benchmark [--words 100000] [--chapters 20] [--seed 42] [--warm 5] [--effects 10] [--out file]
 
             <book> is a literarynlp.book.v1 JSON file, or a .txt file (paragraphs separated by blank
             lines; a line starting with '#' or 'Chapter' starts a chapter).
@@ -118,6 +122,8 @@ public final class Main {
             case "verify" -> verify(a);
             case "export-text" -> exportText(a);
             case "eval" -> eval(a);
+            case "import-booknlp" -> importBookNlp(a);
+            case "benchmark" -> benchmark(a);
             default -> throw new IllegalArgumentException("unknown command '" + command + "'\n" + USAGE);
         };
     }
@@ -358,9 +364,33 @@ public final class Main {
 
     private int eval(Args a) throws IOException {
         Path fixtures = Path.of(a.positional(0));
-        Map<String, Object> report = EvaluationSuite.run(fixtures, a.option("stories", "dev"));
+        Path reference = a.has("reference") ? Path.of(a.option("reference", null)) : null;
+        Map<String, Object> report = EvaluationSuite.run(fixtures, a.option("stories", "dev"), reference);
         emit(a, Json.writePretty(report));
         return 0;
+    }
+
+    private int benchmark(Args a) throws IOException {
+        Map<String, Object> report = org.dynamisengine.literarynlp.bench.Benchmark.run(
+                Long.parseLong(a.option("seed", "42")), Integer.parseInt(a.option("words", "100000")),
+                Integer.parseInt(a.option("chapters", "20")), Integer.parseInt(a.option("warm", "5")),
+                Integer.parseInt(a.option("effects", "10")));
+        emit(a, Json.writePretty(report));
+        return 0;
+    }
+
+    private int importBookNlp(Args a) throws IOException {
+        Book book = book(a.positional(0));
+        BookNlpImport.Result r = BookNlpImport.read(book, Path.of(a.positional(1)), Path.of(a.positional(2)), a.positional(3));
+        out.println("input " + r.inputSha256() + " matches a fresh export: " + r.exportMatches());
+        out.println("tokens verified " + r.tokensVerified() + "/" + r.tokens().size());
+        r.tokenProblems().forEach(p -> out.println("  " + p));
+        out.println("entities " + r.entities().size() + ", quotations " + r.quotes().size());
+        if (a.has("labels")) {
+            out.println(Json.writePretty(BookNlpComparison.score(book, r,
+                    Json.parseObject(BookJson.readStrictUtf8(Path.of(a.option("labels", null)))))));
+        }
+        return r.valid() ? 0 : 4;
     }
 
     // ------------------------------------------------------------------------------------ helpers

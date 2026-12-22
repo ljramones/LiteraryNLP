@@ -207,16 +207,38 @@ public final class Tokenizer {
         if (Lexicon.TITLE_ABBREVIATIONS.contains(key) || Lexicon.OTHER_ABBREVIATIONS.contains(key)) {
             return end + 1;
         }
-        if (word.length() == 1 && Character.isUpperCase(word.charAt(0)) && !word.equals("I") && !word.equals("A")) {
+        if (word.length() == 1 && Character.isUpperCase(word.charAt(0))) {
             int k = end + 1;
             while (k < n && text.charAt(k) == ' ') {
                 k++;
             }
-            if (k < n && k > end + 1 && Character.isUpperCase(text.charAt(k))) {
+            boolean capitalFollows = k < n && k > end + 1 && Character.isUpperCase(text.charAt(k));
+            // "A." and "I." are usually a word and a full stop ("He got an A."). They are initials only
+            // after a title ("Prof. A. N. Okada") or before another initial ("A. N. Okada").
+            boolean english = word.equals("I") || word.equals("A");
+            boolean initialFollows = capitalFollows && k + 1 < n && text.charAt(k + 1) == '.'
+                    && (k + 2 >= n || !Character.isLetter(text.charAt(k + 2)));
+            if (capitalFollows && (!english || initialFollows || titleBefore(text, start))) {
                 return end + 1;
             }
         }
         return end;
+    }
+
+    /** True when the text just before {@code start} is a title abbreviation with its full stop. */
+    private static boolean titleBefore(String text, int start) {
+        int k = start - 1;
+        while (k >= 0 && text.charAt(k) == ' ') {
+            k--;
+        }
+        if (k < 1 || k == start - 1 || text.charAt(k) != '.') {
+            return false;
+        }
+        int e = k;
+        while (k > 0 && Character.isLetter(text.charAt(k - 1))) {
+            k--;
+        }
+        return Lexicon.TITLE_ABBREVIATIONS.contains(Lexicon.key(text.substring(k, e)));
     }
 
     private static boolean isNumber(String text, int start, int end) {

@@ -59,6 +59,13 @@ public final class CastAnalyzer {
     private static final Set<String> SUBJECT_PRONOUNS = Set.of("he", "she");
     private static final Set<String> DEFINITE = Set.of("the", "this", "that");
     private static final Set<String> INDEFINITE = Set.of("a", "an", "another", "one", "some");
+    /**
+     * Titles that address a family name rather than one person: "Mr. Lind" and "Mrs. Lind" may be any
+     * Lind, so an entity known only by such a title and surname never absorbs a new given name.
+     */
+    private static final Set<String> FAMILY_TITLES = Set.of("mr", "mrs", "ms", "miss", "mx", "mister", "missus",
+            "madam", "madame", "mme", "mlle", "monsieur", "mademoiselle", "herr", "frau", "fräulein", "señor",
+            "señora", "señorita", "signor", "signora", "signorina");
     private static final Set<String> KINSHIP_TITLES = Set.of("father", "mother", "uncle", "aunt", "auntie", "granny",
             "grandpa", "grandma", "brother", "sister");
 
@@ -72,7 +79,24 @@ public final class CastAnalyzer {
 
     /** Analyses a book in the given mode. */
     public static Cast analyze(Book book, Segmenter.SegmentedBook segmented, Mode mode) {
-        return new Run(book, segmented, mode).run();
+        if (mode != Mode.CAUTIOUS) {
+            return new Run(book, segmented, mode, Map.of()).run();
+        }
+        // A name extension ("Rui" -> "Rui Okada") is undone when pronouns contradict it: the short form is
+        // "she" and the long form "he", or the reverse. The cast is read again with that extension blocked,
+        // so the long form becomes its own character with a cited proposal, and later short forms abstain.
+        Map<String, List<Evidence>> blocked = new LinkedHashMap<>();
+        for (int round = 0; round < 4; round++) {
+            Run r = new Run(book, segmented, mode, blocked);
+            Cast c = r.run();
+            Map<String, List<Evidence>> more = r.genderConflicts();
+            more.keySet().removeAll(blocked.keySet());
+            if (more.isEmpty()) {
+                return c;
+            }
+            blocked.putAll(more);
+        }
+        return new Run(book, segmented, mode, blocked).run();
     }
 
     // ---------------------------------------------------------------------------------------- state
@@ -91,6 +115,8 @@ public final class CastAnalyzer {
         final Set<String> heads = new HashSet<>();
         final List<GenderCue> cues = new ArrayList<>();
         String epithet;
+        /** Known so far only as family title + surname, e.g. "Mr. Lind". */
+        boolean familySurnameOnly;
         String relation;
         String relatedTo;
         String label;
@@ -148,7 +174,13 @@ public final class CastAnalyzer {
         final Map<String, ProposalDraft> proposals = new LinkedHashMap<>();
         final List<Mention> deferredRelational = new ArrayList<>();
 
-        Run(Book book, Segmenter.SegmentedBook seg, Mode mode) {
+        /** Name extensions not to make, keyed "mentionId|entityId", with the pronouns that contradict them. */
+        final Map<String, List<Evidence>> blocked;
+        /** For pronouns linked by a sole-person rule: the mention they refer back to. */
+        final Map<String, Mention> antecedent = new LinkedHashMap<>();
+
+        Run(Book book, Segmenter.SegmentedBook seg, Mode mode, Map<String, List<Evidence>> blocked) {
+            this.blocked = blocked;
             this.book = book;
             this.seg = seg;
             this.mode = mode;
@@ -518,6 +550,10 @@ public final class CastAnalyzer {
                     shared.add(e);
                     continue;
                 }
+                if (!variant && (e.familySurnameOnly || blocked.containsKey(m.id() + "|" + e.id))) {
+                    shared.add(e);
+                    continue;
+                }
                 if (e.origin == CastEntity.Origin.EPITHET && epithet && !mod.equals(e.epithet)) {
                     continue;
                 }
@@ -527,6 +563,11 @@ public final class CastAnalyzer {
                 }
                 candidates.add(e);
                 extension.put(e.id, !variant);
+            }
+            if (candidates.stream().anyMatch(e -> !extension.get(e.id))
+                    && candidates.stream().anyMatch(e -> extension.get(e.id))) {
+                // An exact match on the full name ("Rui Okada" = "Rui Okada") outranks a shorter name it would extend.
+                candidates.removeIf(e -> extension.get(e.id));
             }
             if (other) {
                 List<Ent> distinguished = new ArrayList<>();
@@ -572,8 +613,25 @@ public final class CastAnalyzer {
                 ev.addAll(excluded);
                 if (ext) {
                     e.nameTokens.addAll(parts);
+                    e.familySurnameOnly = false;
                 }
                 attach(m, e, basis, ev);
+                for (Ent s : shared) {
+                    List<Evidence> contradiction = blocked.get(m.id() + "|" + s.id);
+                    if (contradiction != null && s != e) {
+                        ProposalDraft d = draft(s, e, IdentityProposal.Polarity.SAME, IdentityProposal.Basis.SHARED_NAME);
+                        d.evidence.add(Evidence.supports("SHARED_NAME", "'" + m.text() + "' extends the name of "
+                                + labelOf(s), cite(s.first)));
+                        d.evidence.addAll(contradiction);
+                    } else if (s.familySurnameOnly && s != e) {
+                        ProposalDraft d = draft(s, e, IdentityProposal.Polarity.SAME, IdentityProposal.Basis.SHARED_NAME);
+                        d.evidence.add(Evidence.supports("SHARED_NAME", "both are called '"
+                                + String.join(" ", e.nameTokens.stream().filter(s.nameTokens::contains).toList())
+                                + "'", cite(s.first)));
+                        d.evidence.add(Evidence.against("FAMILY_TITLE", "'" + s.first.text()
+                                + "' may name any member of the family", cite(s.first)));
+                    }
+                }
             } else if (candidates.size() > 1) {
                 List<MentionLink.Candidate> cs = new ArrayList<>();
                 for (Ent e : candidates) {
@@ -586,17 +644,75 @@ public final class CastAnalyzer {
                 Ent e = newEntity(m, epithet ? CastEntity.Origin.EPITHET : CastEntity.Origin.NAMED, m.kind());
                 e.nameTokens.addAll(parts);
                 e.epithet = epithet ? mod : null;
+                e.familySurnameOnly = parts.size() == 1 && m.honorific() != null
+                        && FAMILY_TITLES.contains(m.honorific().toLowerCase(java.util.Locale.ROOT).replace(".", ""));
                 attach(m, e, "NEW_NAME", excluded);
                 for (Ent s : shared) {
                     ProposalDraft d = draft(s, e, IdentityProposal.Polarity.SAME, IdentityProposal.Basis.SHARED_NAME);
                     d.evidence.add(Evidence.supports("SHARED_NAME", "both are called '"
-                            + String.join(" ", parts) + "'", cite(s.first)));
+                            + String.join(" ", parts.stream().filter(s.nameTokens::contains).toList()) + "'",
+                            cite(s.first)));
+                    if (s.familySurnameOnly) {
+                        d.evidence.add(Evidence.against("FAMILY_TITLE", "'" + s.first.text()
+                                + "' may name any member of the family", cite(s.first)));
+                    }
+                    d.evidence.addAll(blocked.getOrDefault(m.id() + "|" + s.id, List.of()));
                     if (epithet) {
                         d.evidence.add(Evidence.against("EPITHET", "'" + mod + "' may distinguish a second "
                                 + m.text(), cite(m)));
                     }
                 }
             }
+        }
+
+        /**
+         * Name extensions contradicted by pronouns: before the extension the short form is referred to by one
+         * gender only, and from the extension on the long form by the other gender only. Only pronouns linked by
+         * a sole-person rule to a proper name count.
+         */
+        Map<String, List<Evidence>> genderConflicts() {
+            Map<String, List<Evidence>> out = new LinkedHashMap<>();
+            for (Ent e : entities.values()) {
+                if (!e.isNamed()) {
+                    continue;
+                }
+                for (String mid : e.mentionIds) {
+                    MentionLink l = links.get(mid);
+                    if (l == null || !"NAME_EXTENSION".equals(l.basis())) {
+                        continue;
+                    }
+                    Mention x = byId.get(mid);
+                    List<String> xParts = NameKeys.parts(x);
+                    Map<Lexicon.Gender, Evidence> before = new java.util.EnumMap<>(Lexicon.Gender.class);
+                    Map<Lexicon.Gender, Evidence> after = new java.util.EnumMap<>(Lexicon.Gender.class);
+                    for (Map.Entry<String, Mention> a : antecedent.entrySet()) {
+                        Mention pr = byId.get(a.getKey());
+                        Mention ant = a.getValue();
+                        if (ant.type() != Mention.Type.PROPER || linkedEntity(ant) != e) {
+                            continue;
+                        }
+                        Lexicon.Gender g = Lexicon.PRONOUNS.get(pr.head());
+                        if (g != Lexicon.Gender.MALE && g != Lexicon.Gender.FEMALE) {
+                            continue;
+                        }
+                        List<String> aParts = NameKeys.parts(ant);
+                        Evidence ev = Evidence.against("PRONOUN_GENDER", "'" + pr.text() + "' refers back to '"
+                                + ant.text() + "'", ant.paragraphId().equals(pr.paragraphId())
+                                ? citeTokens(paragraphs.get(pr.paragraphId()), ant.tokenStart(), pr.tokenEnd())
+                                : cite(pr));
+                        if (pos(ant) < pos(x) && aParts.size() < xParts.size()) {
+                            before.putIfAbsent(g, ev);
+                        } else if (pos(ant) >= pos(x) && aParts.containsAll(xParts)) {
+                            after.putIfAbsent(g, ev);
+                        }
+                    }
+                    if (before.size() == 1 && after.size() == 1 && !before.keySet().equals(after.keySet())) {
+                        out.put(mid + "|" + e.id, List.of(before.values().iterator().next(),
+                                after.values().iterator().next()));
+                    }
+                }
+            }
+            return out;
         }
 
         // -------------------------------------------------------------------------------- nominals
@@ -801,6 +917,7 @@ public final class CastAnalyzer {
                 if (prev.size() == 1 && personsInPreviousSentence(p, m).size() == 1
                         && !otherPronounInSentence(p, m.sentence() - 1, m, prev.getFirst())) {
                     Ent e = prev.getFirst();
+                    antecedent.put(m.id(), personsInPreviousSentence(p, m).getFirst());
                     attach(m, e, "SOLE_PERSON_IN_PREVIOUS_SENTENCE", List.of(Evidence.supports(
                             "SOLE_PERSON_IN_PREVIOUS_SENTENCE", "'" + m.text() + "' follows a sentence naming only "
                                     + labelOf(e), citeSentence(p, p.sentences().get(m.sentence() - 1)))));
@@ -812,6 +929,7 @@ public final class CastAnalyzer {
                 if (before.size() == 1) {
                     Ent e = linkedEntity(before.getFirst());
                     if (e != null && !exclude.contains(e.id) && compatible(genderAt(e, pos(m)), g)) {
+                        antecedent.put(m.id(), before.getFirst());
                         attach(m, e, "SOLE_PERSON_EARLIER_IN_SENTENCE", List.of(Evidence.supports(
                                 "SOLE_PERSON_EARLIER_IN_SENTENCE", "'" + m.text() + "' follows '" + before.getFirst().text()
                                         + "', the only person named earlier in the sentence", cite(before.getFirst()))));

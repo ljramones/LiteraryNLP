@@ -11,7 +11,7 @@ import org.dynamisengine.literarynlp.source.Evidence;
  * confirms. Text-asserted identities ("He was Tomas Hale") are applied in the retrospective reading
  * only, and remain open to the author's correction.
  *
- * @param id       deterministic id from the basis, the two entities and the first cited passage
+ * @param id       deterministic id "same:<a>|<b>" from the two entity ids (whatever the polarity)
  * @param a        first entity, the earlier introduced
  * @param b        second entity
  * @param polarity whether the text suggests the same or different individuals

@@ -264,7 +264,10 @@ public final class EventExtractor {
             String object = null;
             String objectText = null;
             int o = v + 1;
-            if (o < s.tokenEnd() && OBJECT_PREPOSITIONS.contains(ts.get(o).key()) && !Verbs.HEARING.contains(lemma)) {
+            if (o < s.tokenEnd() && (OBJECT_PREPOSITIONS.contains(ts.get(o).key()) && !Verbs.HEARING.contains(lemma)
+                    || Verbs.DEPART.contains(lemma) && ts.get(o).key().equals("from")
+                    || Verbs.ARRIVE.contains(lemma) && ts.get(o).key().equals("in"))) {
+                // "sailed from Port Senna", "arrived in Kell": the place is the travel object.
                 o++;
             }
             Mention om = mentionAt(ms, o);
@@ -300,7 +303,8 @@ public final class EventExtractor {
                 for (TimeExpression t : times) {
                     int tStart = p.tokenStartingAt(t.citation().start());
                     if (t.sentenceIndex() == s.index() && tStart < v && tStart >= s.tokenStart()
-                            && (subject == null || tStart < subject.tokenStart()) && t.kind() == TimeExpression.Kind.RELATIVE) {
+                            && (subject == null || tStart < subject.tokenStart())
+                            && (t.kind() == TimeExpression.Kind.RELATIVE || fronted(ts, s, tStart, t))) {
                         time = t;
                     }
                 }
@@ -414,6 +418,18 @@ public final class EventExtractor {
             }
         }
         return best;
+    }
+
+    /**
+     * A date that opens the sentence ("On 10 June 1868, Ines sailed …"), alone or after one preposition, dates
+     * the clause it opens.
+     */
+    private static boolean fronted(List<Token> ts, Sentence s, int tStart, TimeExpression t) {
+        if (t.kind() == TimeExpression.Kind.DURATION) {
+            return false;
+        }
+        return tStart == s.tokenStart() || tStart == s.tokenStart() + 1
+                && Set.of("on", "in", "by", "at").contains(ts.get(s.tokenStart()).key());
     }
 
     private static Mention mentionAt(List<Mention> ms, int token) {

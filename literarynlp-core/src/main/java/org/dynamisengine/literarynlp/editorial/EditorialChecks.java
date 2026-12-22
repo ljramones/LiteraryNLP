@@ -313,12 +313,21 @@ public final class EditorialChecks {
             } else if (time.kind() == TimeExpression.Kind.RELATIVE && time.minDays() != null && time.direction() > 0) {
                 int pi = in.seg().paragraph(time.citation().paragraphId()).globalIndex();
                 Timeline.Resolved anchor = timeline.latestBefore(pi, time.citation().start(), in.seg());
+                Timeline.Resolved nearest = timeline.nearestBefore(pi, time.citation().start());
                 if (anchor != null) {
-                    earliest = anchor.date().plusDays(time.minDays());
+                    // The text does not say which date "later" counts from. When the date just before it and
+                    // the latest date so far differ, the span covers both readings.
+                    Timeline.Resolved from = nearest != null && nearest.date().isBefore(anchor.date()) ? nearest : anchor;
+                    earliest = from.date().plusDays(time.minDays());
                     latest = anchor.date().plusDays(time.maxDays());
                     ev.add(Evidence.supports("RELATIVE_TIME", "'" + time.citation().text() + "' counts from '"
-                            + anchor.expression().citation().text() + "' (" + time.minDays() + "–" + time.maxDays()
+                            + from.expression().citation().text() + "'"
+                            + (from == anchor ? "" : " or '" + anchor.expression().citation().text() + "'")
+                            + " (" + time.minDays() + "–" + time.maxDays()
                             + " days" + (time.exact() ? "" : ", a vague span") + ")", time.citation()));
+                    if (from != anchor) {
+                        ev.add(Evidence.supports("ANCHOR_DATE", "the date just before it", from.expression().citation()));
+                    }
                     ev.add(Evidence.supports("ANCHOR_DATE", "the latest date before it", anchor.expression().citation()));
                 }
             }

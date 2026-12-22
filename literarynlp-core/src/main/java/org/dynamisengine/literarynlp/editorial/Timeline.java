@@ -33,8 +33,26 @@ public final class Timeline {
     private final Map<TimeExpression, Integer> narrativeYear = new IdentityHashMap<>();
     private final Map<TimeExpression, TimeExpression> narrativeYearSource = new IdentityHashMap<>();
 
+    /** Reading-order position of each expression: paragraph index and offset packed into a long. */
+    private final long[] position;
+    /** For each i, the expression that sets the narrative year among the first i expressions, or null. */
+    private final TimeExpression[] yearSourceUpTo;
+    /** For each i, the latest story-clock date among the first i expressions, or null. */
+    private final Resolved[] latestUpTo;
+    /** For each i, the last story-clock date in reading order among the first i expressions, or null. */
+    private final Resolved[] nearestUpTo;
+
+    private static long pos(int paragraphIndex, int offset) {
+        return ((long) paragraphIndex << 32) | (offset & 0xffffffffL);
+    }
+
     private Timeline(List<TimeExpression> expressions, Segmenter.SegmentedBook seg) {
         this.expressions = List.copyOf(expressions);
+        int n = this.expressions.size();
+        this.position = new long[n];
+        this.yearSourceUpTo = new TimeExpression[n + 1];
+        this.latestUpTo = new Resolved[n + 1];
+        this.nearestUpTo = new Resolved[n + 1];
         Integer year = null;
         TimeExpression source = null;
         for (TimeExpression t : expressions) {
@@ -54,6 +72,47 @@ public final class Timeline {
                         narrativeYearSource.get(t)));
             }
         }
+        TimeExpression yearSetter = null;
+        Resolved best = null;
+        Resolved last = null;
+        for (int i = 0; i < n; i++) {
+            TimeExpression t = this.expressions.get(i);
+            position[i] = pos(seg.paragraph(t.citation().paragraphId()).globalIndex(), t.citation().start());
+            yearSourceUpTo[i] = yearSetter;
+            latestUpTo[i] = best;
+            nearestUpTo[i] = last;
+            if (t.year() != null && (t.kind() == TimeExpression.Kind.ABSOLUTE || t.kind() == TimeExpression.Kind.MONTH)
+                    || t.kind() == TimeExpression.Kind.YEAR && !isBirth(t, seg)) {
+                yearSetter = t;
+            }
+            Resolved r = resolve(t);
+            if (r != null && !isDocumentDate(t, seg) && !inDialogue(t, seg)
+                    && (best == null || !r.date().isBefore(best.date()))) {
+                best = r;
+            }
+            if (r != null && !isDocumentDate(t, seg) && !inDialogue(t, seg)) {
+                last = r;
+            }
+        }
+        yearSourceUpTo[n] = yearSetter;
+        latestUpTo[n] = best;
+        nearestUpTo[n] = last;
+    }
+
+    /** Number of expressions strictly before a reading position (expressions are in reading order). */
+    private int countBefore(int paragraphIndex, int offset) {
+        long key = pos(paragraphIndex, offset);
+        int lo = 0;
+        int hi = position.length;
+        while (lo < hi) {
+            int mid = (lo + hi) >>> 1;
+            if (position[mid] < key) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        return lo;
     }
 
     /** Builds a timeline over expressions in reading order. */
@@ -91,18 +150,7 @@ public final class Timeline {
 
     /** The narrative year in force at a paragraph position, with the expression that set it, or null. */
     public TimeExpression yearSourceBefore(int paragraphIndex, int offset, Segmenter.SegmentedBook seg) {
-        TimeExpression source = null;
-        for (TimeExpression t : expressions) {
-            int pi = seg.paragraph(t.citation().paragraphId()).globalIndex();
-            if (pi > paragraphIndex || pi == paragraphIndex && t.citation().start() >= offset) {
-                break;
-            }
-            if (t.year() != null && (t.kind() == TimeExpression.Kind.ABSOLUTE || t.kind() == TimeExpression.Kind.MONTH)
-                    || t.kind() == TimeExpression.Kind.YEAR && !isBirth(t, seg)) {
-                source = t;
-            }
-        }
-        return source;
+        return yearSourceUpTo[countBefore(paragraphIndex, offset)];
     }
 
     /**
@@ -111,19 +159,16 @@ public final class Timeline {
      * documents ("a letter dated 2 March"), or null.
      */
     public Resolved latestBefore(int paragraphIndex, int offset, Segmenter.SegmentedBook seg) {
-        Resolved best = null;
-        for (TimeExpression t : expressions) {
-            int pi = seg.paragraph(t.citation().paragraphId()).globalIndex();
-            if (pi > paragraphIndex || pi == paragraphIndex && t.citation().start() >= offset) {
-                break;
-            }
-            Resolved r = resolve(t);
-            if (r != null && !isDocumentDate(t, seg) && !inDialogue(t, seg)
-                    && (best == null || !r.date().isBefore(best.date()))) {
-                best = r;
-            }
-        }
-        return best;
+        return latestUpTo[countBefore(paragraphIndex, offset)];
+    }
+
+    /**
+     * The last story-clock date before a position in reading order, leaving out document dates and dates
+     * in dialogue; null when there is none. It differs from {@link #latestBefore} after a flashback or when
+     * another character's later date was mentioned in between.
+     */
+    public Resolved nearestBefore(int paragraphIndex, int offset) {
+        return nearestUpTo[countBefore(paragraphIndex, offset)];
     }
 
     /** Whether an expression sits inside a quotation. */
