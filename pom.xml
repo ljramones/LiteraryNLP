@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.dynamisengine</groupId>
+    <artifactId>literarynlp-parent</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>LiteraryNLP (parent)</name>
+    <description>Local literary intelligence for English fiction: cited evidence for novelists.</description>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <project.build.outputTimestamp>2026-12-22T00:00:00Z</project.build.outputTimestamp>
+        <junit.version>5.11.4</junit.version>
+    </properties>
+
+    <!-- The default build is the dependency-free core only. Optional modules are opt-in profiles. -->
+    <modules>
+        <module>literarynlp-core</module>
+    </modules>
+
+    <profiles>
+        <profile>
+            <!-- Needs the staged BurrToken 1.1.0 jars in .work/burrtoken-repo: run scripts/setup-burrtoken.sh first. -->
+            <id>burrtoken</id>
+            <modules><module>literarynlp-burrtoken</module></modules>
+        </profile>
+        <profile>
+            <!-- Fetches ONNX Runtime from Maven Central; reads a local all-MiniLM-L6-v2 export. -->
+            <id>onnx</id>
+            <modules><module>literarynlp-onnx</module></modules>
+        </profile>
+        <profile>
+            <!-- Comparison harness against OpenNLP, LanguageTool, Lucene and JGraphT. Never distributed. -->
+            <id>eval</id>
+            <modules><module>literarynlp-eval</module></modules>
+        </profile>
+    </profiles>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <artifactId>maven-clean-plugin</artifactId>
+                    <version>3.2.0</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.3.1</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.14.1</version>
+                    <configuration>
+                        <compilerArgs>
+                            <arg>-Xlint:all,-serial</arg>
+                        </compilerArgs>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.5.4</version>
+                    <configuration>
+                        <useModulePath>false</useModulePath>
+                        <trimStackTrace>false</trimStackTrace>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>3.1.4</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>3.11.2</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>3.3.1</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

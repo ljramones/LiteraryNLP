@@ -1,0 +1,70 @@
+package org.dynamisengine.literarynlp.eval;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import org.dynamisengine.literarynlp.editorial.Setting;
+import org.dynamisengine.literarynlp.json.Json;
+import org.dynamisengine.literarynlp.source.Book;
+import org.dynamisengine.literarynlp.source.BookJson;
+import org.dynamisengine.literarynlp.source.Digests;
+
+/**
+ * Runs the qualification fixtures: segmentation cases, labelled stories and minimal pairs. The
+ * fixture files are hashed into the report so a score can be tied to the exact labels it used.
+ */
+public final class EvaluationSuite {
+    private EvaluationSuite() {
+    }
+
+    /**
+     * Runs the suite.
+     *
+     * @param fixtures the fixtures directory
+     * @param which    "dev", "confirmation" or "all"
+     */
+    public static Map<String, Object> run(Path fixtures, String which) throws IOException {
+        Map<String, Object> report = Json.obj();
+        report.put("schema", "literarynlp.evaluation.v1");
+        report.put("java", System.getProperty("java.version"));
+        List<String> sets = switch (which) {
+            case "dev" -> List.of("dev");
+            case "confirmation" -> List.of("confirmation");
+            case "all" -> List.of("dev", "confirmation");
+            default -> throw new IllegalArgumentException("--stories must be dev, confirmation or all");
+        };
+        Map<String, Object> hashes = Json.obj();
+        Map<String, Object> segmentation = Json.obj();
+        Map<String, Object> stories = Json.obj();
+        for (String set : sets) {
+            Path seg = fixtures.resolve("segmentation").resolve(set + ".json");
+            hashes.put(fixtures.relativize(seg).toString(), Digests.sha256(Files.readAllBytes(seg)));
+            segmentation.put(set, SegmentationScorer.score(Json.parseObject(BookJson.readStrictUtf8(seg))));
+            try (var files = Files.list(fixtures.resolve(set))) {
+                List<Path> books = new ArrayList<>(files.filter(p -> p.getFileName().toString().endsWith(".book.json")).sorted()
+                        .toList());
+                for (Path bookPath : books) {
+                    String stem = bookPath.getFileName().toString().replace(".book.json", "");
+                    Path labels = bookPath.resolveSibling(stem + ".labels.json");
+                    Path setting = bookPath.resolveSibling(stem + ".setting.json");
+                    for (Path p : List.of(bookPath, labels, setting)) {
+                        hashes.put(fixtures.relativize(p).toString(), Digests.sha256(Files.readAllBytes(p)));
+                    }
+                    Book book = BookJson.read(bookPath);
+                    stories.put(set + "/" + stem, StoryEvaluator.evaluate(book,
+                            Json.parseObject(BookJson.readStrictUtf8(labels)), Setting.read(setting)));
+                }
+            }
+        }
+        Path pairs = fixtures.resolve("pairs").resolve("pairs.json");
+        hashes.put(fixtures.relativize(pairs).toString(), Digests.sha256(Files.readAllBytes(pairs)));
+        report.put("fixtureHashes", hashes);
+        report.put("segmentation", segmentation);
+        report.put("stories", stories);
+        report.put("pairs", PairRunner.summary(PairRunner.run(Json.parseObject(BookJson.readStrictUtf8(pairs)))));
+        return report;
+    }
+}
