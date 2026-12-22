@@ -1,0 +1,5 @@
+# Hugging Face base models resolved from revision "main" when the reference was set up.
+# repo_id commit_sha
+google/bert_uncased_L-4_H-256_A-4 387825ce42dbb39b87911cdf8e383ee3b25184f8
+google/bert_uncased_L-2_H-256_A-4 4e937a8675e5afd9a4836735c186ec01695bc3ea
+google/bert_uncased_L-8_H-256_A-4 fff21c203abcc9365418f2e46bb6801a2b98e3da

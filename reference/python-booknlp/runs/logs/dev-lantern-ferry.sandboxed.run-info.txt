@@ -1,0 +1,6 @@
+cwd=<repo>
+command=/usr/bin/time -l -o .work/python-booknlp/out/dev-lantern-ferry/sandboxed/dev-lantern-ferry.time.txt .work/python-booknlp/.venv/bin/python -I -X utf8 reference/python-booknlp/run_small.py .work/python-booknlp/models reference/python-booknlp/input/dev-lantern-ferry.txt .work/python-booknlp/out/dev-lantern-ferry/sandboxed dev-lantern-ferry
+started_utc=2026-12-22T20:01:13Z
+ended_utc=2026-12-22T20:01:16Z
+exit_status=0
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1

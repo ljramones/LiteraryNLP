@@ -1,0 +1,31 @@
+{
+  "input": "reference/python-booknlp/input/dev-lantern-ferry.txt",
+  "tokens_file": "reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.tokens",
+  "input_utf8_bytes": 3591,
+  "input_code_points_raw": 3472,
+  "input_code_points_translated": 3471,
+  "input_utf16_units_translated": 3472,
+  "carriage_returns": [
+    {
+      "raw_code_point_index": 1141,
+      "line": 19,
+      "followed_by_lf": true
+    }
+  ],
+  "tokens": 805,
+  "match_translated_codepoints": 805,
+  "match_raw_codepoints": 268,
+  "match_utf8_byte_slices": 23,
+  "offset_minus_onset_equals_len_word": 805,
+  "tokens_after_crlf": 537,
+  "tokens_after_crlf_matching_raw_when_shifted_by_crlf_count": 537,
+  "first_raw_mismatch": {
+    "token": 268,
+    "word": "Arrived",
+    "onset": 1142,
+    "offset": 1149,
+    "raw_slice": "\nArrive"
+  },
+  "tokens_whose_utf16_onset_differs_from_codepoint_onset": 770,
+  "mismatches_translated": []
+}

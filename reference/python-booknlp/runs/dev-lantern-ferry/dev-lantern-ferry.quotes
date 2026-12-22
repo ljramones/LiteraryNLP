@@ -1,0 +1,25 @@
+quote_start	quote_end	mention_start	mention_end	mention_phrase	char_id	quote
+77	84	85	85	Kenji	6	“ You ’ll want the crossing , ”
+88	98	85	85	Kenji	6	“ He takes the ferry over at first light . ”
+99	108	109	110	the ferryman	22	“ I ’ll take you across at dawn , ”
+148	156	157	157	Edith	8	“ Are you looking for my brother ? ”
+160	170	157	157	Edith	8	“ Everyone who comes asking is looking for Tomas . ”
+171	179	180	180	Mara	5	“ I am looking for Arthur Hale , ”
+183	202	203	203	She	8	“ Father is upstairs . Half the valley calls him Old Crow , and he answers to it . ”
+209	235	203	203	She	8	“ Tomas drowned last winter . He told me once , ‘ The river keeps what it takes , ’ and then it took him . ”
+350	356	357	358	the ferryman	22	“ Mind the third plank , ”
+361	370	357	358	the ferryman	22	“ It has been loose since the flood . ”
+371	377	378	378	Mara	5	“ You knew Tomas Hale ? ”
+381	389	357	358	the ferryman	22	“ Everyone on this river knew him . ”
+390	396	357	358	the ferryman	22	“ Edith says he drowned . ”
+397	405	406	407	The ferryman	22	“ Edith hears a great many things . ”
+480	494	495	495	Edith	8	“ I will meet you at the mill on the first of May , ”
+505	510	495	495	Edith	8	“ Bring the letters . ”
+555	566	567	567	Zoë	14	“ Mr. Hale wants the survey finished before the thaw , ”
+570	574	575	575	Marra	16	“ Does he ? ”
+578	587	575	575	Marra	16	“ He wanted it finished last year too . ”
+658	662	663	663	she	5	“ Not tonight , ”
+715	723	724	724	Tomas	9	“ The river keeps what it takes , ”
+727	734	724	724	Tomas	9	“ It did not want me . ”
+746	753	754	754	Edith	8	“ You let me mourn you , ”
+798	804	775	776	Kenji Mori	6	“ the ferry is open . ”

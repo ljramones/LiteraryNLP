@@ -1,0 +1,43 @@
+[setup] RUN=.work/python-booknlp (downloads allowed: no)
+[setup] booknlp source already exported at 3d900fc2224e55960c3363826ae28539b77b4204
+[setup] venv present (Python 3.10.22)
+Using Python 3.10.22 environment at: .work/python-booknlp/.venv
+Resolved 56 packages in 3ms
+Uninstalled 2 packages in 484ms
+Installed 1 package in 78ms
+ - booknlp==1.0.7 (from file://$RUN/src)
+ ~ torch==2.1.2
+Using Python 3.10.22 environment at: .work/python-booknlp/.venv
+Resolved 1 package in 88ms
+   Building booknlp @ file://$RUN/src
+      Built booknlp @ file://$RUN/src
+Prepared 1 package in 305ms
+Installed 1 package in 1ms
+ + booknlp==1.0.7 (from file://$RUN/src)
+entities_google_bert_uncased_L-4_H-256_A-4-v1.0.model: OK
+coref_google_bert_uncased_L-2_H-256_A-4-v1.0.model: OK
+speaker_google_bert_uncased_L-8_H-256_A-4-v1.0.1.model: OK
+models--google--bert_uncased_L-4_H-256_A-4/snapshots/387825ce42dbb39b87911cdf8e383ee3b25184f8/config.json: OK
+models--google--bert_uncased_L-4_H-256_A-4/snapshots/387825ce42dbb39b87911cdf8e383ee3b25184f8/vocab.txt: OK
+models--google--bert_uncased_L-4_H-256_A-4/snapshots/387825ce42dbb39b87911cdf8e383ee3b25184f8/pytorch_model.bin: OK
+models--google--bert_uncased_L-2_H-256_A-4/snapshots/4e937a8675e5afd9a4836735c186ec01695bc3ea/config.json: OK
+models--google--bert_uncased_L-2_H-256_A-4/snapshots/4e937a8675e5afd9a4836735c186ec01695bc3ea/vocab.txt: OK
+models--google--bert_uncased_L-2_H-256_A-4/snapshots/4e937a8675e5afd9a4836735c186ec01695bc3ea/pytorch_model.bin: OK
+models--google--bert_uncased_L-8_H-256_A-4/snapshots/fff21c203abcc9365418f2e46bb6801a2b98e3da/config.json: OK
+models--google--bert_uncased_L-8_H-256_A-4/snapshots/fff21c203abcc9365418f2e46bb6801a2b98e3da/vocab.txt: OK
+models--google--bert_uncased_L-8_H-256_A-4/snapshots/fff21c203abcc9365418f2e46bb6801a2b98e3da/pytorch_model.bin: OK
+[setup] offline smoke test
+$RUN/.venv/lib/python3.10/site-packages/booknlp/booknlp.py:50: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if __name__ is "__main__":
+using device cpu
+python 3.10.22 arm64
+  booknlp 1.0.7
+  torch 2.1.2
+  transformers 4.30.2
+  tokenizers 0.13.3
+  huggingface-hub 0.16.4
+  numpy 1.26.4
+  spacy 3.7.5
+  en-core-web-sm 3.7.1
+  setuptools 69.5.1
+[setup] ok: $RUN is ready; run reference/python-booknlp/run.sh <input.txt> <outdir>

@@ -1,0 +1,643 @@
+{
+  "schema": "literarynlp.evaluation.v1",
+  "java": "25.0.4",
+  "fixtureHashes": {
+    "segmentation/dev.json": "sha256:1cc4dffbaa8f87896503ef398980a536c355c78a7d65d005224318448cfcf49e",
+    "dev/lantern-ferry.book.json": "sha256:57908c9900ff7b2a2138cca1614f760ca3184d3c059876aafa12996730ba5650",
+    "dev/lantern-ferry.labels.json": "sha256:9be4ded921c5451f30808c89d9be53bd6ab0031d9380518281f1156d689827b0",
+    "dev/lantern-ferry.setting.json": "sha256:988b9cddcb9912b6592447abd4eb29fcd00b585d6ce658354c2e02dcb4c15209",
+    "pairs/pairs.json": "sha256:9a3d25689506203632306da454d3de932464cde8b34e3cf0a2debd2d8aa262e4"
+  },
+  "segmentation": {
+    "dev": {
+      "literarynlp": {
+        "cases": 25,
+        "casesAllSentencesRight": 25,
+        "goldBoundaries": 45,
+        "systemBoundaries": 45,
+        "boundariesRight": 45,
+        "tokenCases": 3,
+        "tokenCasesRight": 3,
+        "errors": []
+      },
+      "baseline": {
+        "cases": 25,
+        "casesAllSentencesRight": 16,
+        "goldBoundaries": 45,
+        "systemBoundaries": 53,
+        "boundariesRight": 43,
+        "tokenCases": 3,
+        "tokenCasesRight": 0,
+        "errors": ["S1 sentences: expected [Mr. Hale arrived at noon., Mrs. Hale did not.], got [Mr., Hale arrived at noon., Mrs., Hale did not.]", "S2 sentences: expected [“Come here!” she cried., Nobody moved.], got [“Come here!”, she cried., Nobody moved.]", "S3 sentences: expected [“Where is he?” asked Mara., “Gone.”], got [“Where is he?”, asked Mara., “Gone.”]", "S4 sentences: expected [“I only meant—”, “I know what you meant,” Mara said.], got [“I only meant—” “I know what you meant,” Mara said.]", "S7 sentences: expected [She said it was nothing... nothing at all.], got [She said it was nothing..., nothing at all.]", "S8 sentences: expected [Dr. J. R. Abernathy lived on the hill., He kept bees.], got [Dr., J., R., Abernathy lived on the hill., He kept bees.]", "S9 sentences: expected [The train left at 3 p.m. on Tuesday.], got [The train left at 3 p.m., on Tuesday.]", "S10 tokens: expected [“, Don’t, ,, ”, said, Edith, ., “, You’ll, wake, Father, ., ”], got [“, Don, ’, t, ,, ”, said, Edith, ., “, You, ’, ll, wake, Father, ., ”]", "S11 tokens: expected [Mara, ’s, coat, was, wet, ., The, boys, ’, boots, were, wetter, .], got [Mara, ’, s, coat, was, wet, ., The, boys, ’, boots, were, wetter, .]", "S15 sentences: expected [宿は満室だ。, 仕方がない。], got [宿は満室だ。仕方がない。]", "S19 tokens: expected [’Tis, late, ,, and, the, fire, ’s, out, .], got [’, Tis, late, ,, and, the, fire, ’, s, out, .]", "S20 sentences: expected [St. Agnes’ Eve came cold., The owl was a-cold.], got [St., Agnes’ Eve came cold., The owl was a-cold.]"]
+      }
+    }
+  },
+  "stories": {
+    "dev/lantern-ferry": {
+      "documentId": "dev-lantern-ferry",
+      "bookRevision": "sha256:d446ec8def8a2a2d6fe384e0bc33ab17180d628ecf00c9224049a46cc2e3679f",
+      "cast": {
+        "mentions": {
+          "goldMentions": 64,
+          "spanMatched": 64,
+          "linked": 63,
+          "linkedToWrongCharacter": 0,
+          "ambiguous": 1,
+          "ambiguousIncludingTruth": 1,
+          "unresolved": 0,
+          "goldSamePersonPairs": 255,
+          "systemSamePersonPairs": 142,
+          "correctSamePersonPairs": 142,
+          "wrongLinks": []
+        },
+        "speakers": {
+          "goldQuotes": 25,
+          "matchedQuotes": 25,
+          "correct": 24,
+          "wrong": 0,
+          "abstained": 0,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 1,
+          "goldUnknownAttributed": 0,
+          "inferredCorrect": 5,
+          "inferredWrong": 0,
+          "errors": []
+        },
+        "speakersBaseline": {
+          "goldQuotes": 25,
+          "matchedQuotes": 25,
+          "correct": 15,
+          "wrong": 9,
+          "abstained": 0,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "errors": ["ch1.p4:1-30 -> Kenji Mori (gold TOMAS)", "ch1.p8:1-78 -> Mara Quill (gold EDITH)", "ch1.p8:104-202 -> Mara Quill (gold EDITH)", "ch1.p8:149-179 -> Mara Quill (gold TOMAS)", "ch2.p3:1-22 -> Arthur Hale (gold TOMAS)", "ch2.p3:44-78 -> Arthur Hale (gold TOMAS)", "ch2.p5:1-33 -> Mara Quill (gold TOMAS)", "ch2.p7:1-33 -> Mara Quill (gold TOMAS)", "ch2.p10:95-113 -> Mara Quill (gold EDITH)", "ch3.p8:64-76 -> Mara Quill (text does not establish a speaker)"]
+        },
+        "addressees": {
+          "truePositive": 7,
+          "falsePositive": 0,
+          "falseNegative": 3
+        },
+        "hearers": {
+          "goldNotHearers": 2,
+          "notHearersFound": 2,
+          "notHearersListedAsPossible": 0,
+          "goldPossibleHearers": 4,
+          "possibleHearersFound": 4
+        }
+      },
+      "castBookNlpFaithful": {
+        "mentions": {
+          "goldMentions": 64,
+          "spanMatched": 64,
+          "linked": 64,
+          "linkedToWrongCharacter": 3,
+          "ambiguous": 0,
+          "ambiguousIncludingTruth": 0,
+          "unresolved": 0,
+          "goldSamePersonPairs": 255,
+          "systemSamePersonPairs": 148,
+          "correctSamePersonPairs": 136,
+          "wrongLinks": ["ch1.p9 'Kenji' -> Kenji Mori", "ch2.p8 'Kenji' -> Kenji Mori", "ch2.p8 'Kenji' -> Kenji Mori"]
+        },
+        "speakers": {
+          "goldQuotes": 25,
+          "matchedQuotes": 25,
+          "correct": 22,
+          "wrong": 2,
+          "abstained": 0,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "inferredCorrect": 3,
+          "inferredWrong": 2,
+          "errors": ["ch1.p8:1-78 -> Mara Quill (gold EDITH)", "ch1.p8:104-202 -> Mara Quill (gold EDITH)", "ch3.p8:64-76 -> Mara Quill (text does not establish a speaker)"]
+        },
+        "addressees": {
+          "truePositive": 3,
+          "falsePositive": 0,
+          "falseNegative": 7
+        },
+        "hearers": {
+          "goldNotHearers": 2,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 0,
+          "goldPossibleHearers": 4,
+          "possibleHearersFound": 2
+        }
+      },
+      "events": {
+        "goldEvents": 18,
+        "triggersFound": 18,
+        "systemEvents": 88,
+        "polarity": {
+          "labelled": 18,
+          "correct": 18,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "modality": {
+          "labelled": 18,
+          "correct": 18,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "stance": {
+          "labelled": 18,
+          "correct": 17,
+          "wrong": 1,
+          "abstained": 0
+        },
+        "subject": {
+          "labelled": 18,
+          "correct": 14,
+          "wrong": 0,
+          "abstained": 4
+        },
+        "source": {
+          "labelled": 18,
+          "correct": 18,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "time": {
+          "labelled": 5,
+          "correct": 5,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "disagreements": ["EV3 stance: expected NARRATED, got WITNESSED", "EV8 subject: expected MARA, abstained", "EV11 subject: expected EDITH, abstained", "EV16 subject: expected TOMAS, abstained", "EV18 subject: expected EDITH, abstained"]
+      },
+      "dates": {
+        "labelled": 13,
+        "found": 13,
+        "kindCorrect": 13,
+        "unlabelledFound": 0,
+        "notes": []
+      },
+      "editorial": {
+        "temporal": {
+          "total": 6,
+          "items": [
+            {
+              "id": "T1",
+              "expected": "WARNING",
+              "got": "WARNING",
+              "passed": true,
+              "finding": "Marra travels Harrowgate to Ostwick in 1 day(s); the setting needs at least 3"
+            },
+            {
+              "id": "T2",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "Zoë Brandt travels Ostwick to Harrowgate in 4 day(s); at least 3 needed: consistent"
+            },
+            {
+              "id": "T3",
+              "expected": "UNCERTAIN",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T4",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "Arthur Hale is 70 in 1871; born 1801 gives 70: consistent"
+            },
+            {
+              "id": "T5",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "'Snow' in July at Mount Ashby is at altitude, not a seasonal error"
+            },
+            {
+              "id": "T6",
+              "expected": "PRESERVED_AS_WRITTEN",
+              "got": "PRESERVED_AS_WRITTEN",
+              "passed": true,
+              "finding": "'Meiji 4' is kept as written; it is not converted to the gregorian calendar"
+            }
+          ],
+          "passed": 5
+        },
+        "promises": {
+          "total": 2,
+          "items": [
+            {
+              "id": "PR1",
+              "expected": "FULFILLED",
+              "got": "FULFILLED",
+              "fulfilledAtCited": true,
+              "passed": true
+            },
+            {
+              "id": "PR2",
+              "expected": "OUTSTANDING",
+              "got": "OUTSTANDING",
+              "fulfilledAtCited": true,
+              "passed": true
+            }
+          ],
+          "passed": 2
+        },
+        "spelling": {
+          "expected": 1,
+          "expectedFound": 1,
+          "flagged": 1,
+          "mustNotFlag": 3,
+          "mustNotFlagViolations": 0
+        }
+      },
+      "editorialAfterSpellingAnswers": {
+        "temporal": {
+          "total": 6,
+          "items": [
+            {
+              "id": "T1",
+              "expected": "WARNING",
+              "got": "WARNING",
+              "passed": true,
+              "finding": "Mara Quill travels Harrowgate to Ostwick in 1 day(s); the setting needs at least 3"
+            },
+            {
+              "id": "T2",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "Zoë Brandt travels Ostwick to Harrowgate in 4 day(s); at least 3 needed: consistent"
+            },
+            {
+              "id": "T3",
+              "expected": "UNCERTAIN",
+              "got": "UNCERTAIN",
+              "passed": true,
+              "finding": "Mara Quill travels Ostwick to Harrowgate in between 2 and 10 days; at least 3 needed: the text does not settle it"
+            },
+            {
+              "id": "T4",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "Arthur Hale is 70 in 1871; born 1801 gives 70: consistent"
+            },
+            {
+              "id": "T5",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "'Snow' in July at Mount Ashby is at altitude, not a seasonal error"
+            },
+            {
+              "id": "T6",
+              "expected": "PRESERVED_AS_WRITTEN",
+              "got": "PRESERVED_AS_WRITTEN",
+              "passed": true,
+              "finding": "'Meiji 4' is kept as written; it is not converted to the gregorian calendar"
+            }
+          ],
+          "passed": 6
+        },
+        "promises": {
+          "total": 2,
+          "items": [
+            {
+              "id": "PR1",
+              "expected": "FULFILLED",
+              "got": "FULFILLED",
+              "fulfilledAtCited": true,
+              "passed": true
+            },
+            {
+              "id": "PR2",
+              "expected": "OUTSTANDING",
+              "got": "OUTSTANDING",
+              "fulfilledAtCited": true,
+              "passed": true
+            }
+          ],
+          "passed": 2
+        },
+        "spelling": {
+          "expected": 1,
+          "expectedFound": 1,
+          "flagged": 1,
+          "mustNotFlag": 3,
+          "mustNotFlagViolations": 0
+        },
+        "note": "after the author answers each labelled spelling question as a typo (simulated answers from the labels)"
+      },
+      "relationships": {
+        "labelled": 3,
+        "found": 3,
+        "system": 3,
+        "notes": []
+      },
+      "revelations": {
+        "total": 1,
+        "items": [
+          {
+            "surface": "the ferryman",
+            "entity": "TOMAS",
+            "revealedAt": "ch4.p2",
+            "describedEntityFound": true,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": true,
+            "retrospectiveReinterpretation": true,
+            "passed": true
+          }
+        ],
+        "passed": 1
+      },
+      "ambiguities": {
+        "total": 4,
+        "items": [
+          {
+            "id": "A1",
+            "kind": "SPEAKER",
+            "got": "AMBIGUOUS [MARA, ZOE]",
+            "passed": true
+          },
+          {
+            "id": "A2",
+            "kind": "IDENTITY",
+            "got": "LINKED",
+            "passed": true
+          },
+          {
+            "id": "A3",
+            "kind": "IDENTITY",
+            "got": "AMBIGUOUS [TOMAS, ARTHUR]",
+            "passed": true
+          },
+          {
+            "id": "A4",
+            "kind": "SAME_NAME",
+            "got": "2 distinct characters in the retrospective view",
+            "passed": true
+          }
+        ],
+        "passed": 4
+      },
+      "properties": {
+        "identityProposals": 7,
+        "proposalsApprovedWithoutAuthor": 0,
+        "authorIdentityAssertionsWithoutDecisions": 0,
+        "entitiesMergedInAnalysis": 0
+      },
+      "pythonBookNlp": {
+        "inputSha256": "sha256:797ecab22740cd3055ebfb282e0a290fd2eed4ab705f42ab93bbb72f020c138c",
+        "tokens": 805,
+        "tokensVerified": 805,
+        "entityRows": 147,
+        "quotes": 24,
+        "mentions": {
+          "goldMentions": 64,
+          "spanMatched": 57,
+          "linked": 57,
+          "linkedToWrongCharacter": 0,
+          "ambiguous": 0,
+          "goldSamePersonPairs": 255,
+          "systemSamePersonPairs": 123,
+          "correctSamePersonPairs": 123,
+          "wrongLinks": []
+        },
+        "speakers": {
+          "goldQuotes": 25,
+          "matchedQuotes": 24,
+          "correct": 22,
+          "wrong": 1,
+          "abstained": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "errors": ["ch2.p6:1-23 -> the ferryman [cluster 22 = TOMAS] (gold MARA)", "ch3.p8:64-76 -> she (text does not establish a speaker)"]
+        },
+        "source": "genuine Python BookNLP 1.0.7 (small) outputs, imported and verified"
+      }
+    }
+  },
+  "pairs": {
+    "passed": 29,
+    "total": 30,
+    "outcomes": [
+      {
+        "pair": "PAIR-STANCE",
+        "side": "a",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected WITNESSED, got WITNESSED"
+      },
+      {
+        "pair": "PAIR-STANCE",
+        "side": "b",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected HEARSAY, got HEARSAY"
+      },
+      {
+        "pair": "PAIR-NEGATION",
+        "side": "a",
+        "feature": "events.polarity",
+        "passed": true,
+        "detail": "polarity expected POSITIVE, got POSITIVE"
+      },
+      {
+        "pair": "PAIR-NEGATION",
+        "side": "b",
+        "feature": "events.polarity",
+        "passed": true,
+        "detail": "polarity expected NEGATIVE, got NEGATIVE"
+      },
+      {
+        "pair": "PAIR-RECOLLECTION",
+        "side": "a",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected RECOLLECTION, got RECOLLECTION"
+      },
+      {
+        "pair": "PAIR-RECOLLECTION",
+        "side": "b",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected WITNESSED, got WITNESSED"
+      },
+      {
+        "pair": "PAIR-SPECULATION",
+        "side": "a",
+        "feature": "events.modality",
+        "passed": true,
+        "detail": "modality expected ACTUAL, got ACTUAL"
+      },
+      {
+        "pair": "PAIR-SPECULATION",
+        "side": "b",
+        "feature": "events.modality",
+        "passed": true,
+        "detail": "modality expected SPECULATIVE, got SPECULATIVE"
+      },
+      {
+        "pair": "PAIR-SPEAKER",
+        "side": "a",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected Ito, got Ito"
+      },
+      {
+        "pair": "PAIR-SPEAKER",
+        "side": "b",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected Hana, got Hana"
+      },
+      {
+        "pair": "PAIR-HONORIFIC",
+        "side": "a",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected Ito Sato, got Ito Sato"
+      },
+      {
+        "pair": "PAIR-HONORIFIC",
+        "side": "b",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected Hana Sato, got Hana Sato"
+      },
+      {
+        "pair": "PAIR-PRONOUN",
+        "side": "a",
+        "feature": "speaker",
+        "passed": false,
+        "detail": "expected Ito, got AMBIGUOUS"
+      },
+      {
+        "pair": "PAIR-PRONOUN",
+        "side": "b",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected abstention among [Aya, Hana], got AMBIGUOUS [Aya, Hana]"
+      },
+      {
+        "pair": "PAIR-LISTENER",
+        "side": "a",
+        "feature": "hearers",
+        "passed": true,
+        "detail": "expected addressee Hana, got addressees [Hana] not-hearers []"
+      },
+      {
+        "pair": "PAIR-LISTENER",
+        "side": "b",
+        "feature": "hearers",
+        "passed": true,
+        "detail": "expected addressee null and not-hearer Hana, got addressees [] not-hearers [Hana]"
+      },
+      {
+        "pair": "PAIR-REVELATION",
+        "side": "a",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected SAME proposal [the stranger, Ito Sato], got SAME TEXT_ASSERTED"
+      },
+      {
+        "pair": "PAIR-REVELATION",
+        "side": "b",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected DIFFERENT proposal [the stranger, Ito Sato], got DIFFERENT TEXT_ASSERTED"
+      },
+      {
+        "pair": "PAIR-SPELLING",
+        "side": "a",
+        "feature": "editorial.spelling",
+        "passed": true,
+        "detail": "expected 0 candidates, got 0"
+      },
+      {
+        "pair": "PAIR-SPELLING",
+        "side": "b",
+        "feature": "editorial.spelling",
+        "passed": true,
+        "detail": "expected 1 candidates, got 1"
+      },
+      {
+        "pair": "PAIR-TRAVEL",
+        "side": "a",
+        "feature": "editorial.travel",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-TRAVEL",
+        "side": "b",
+        "feature": "editorial.travel",
+        "passed": true,
+        "detail": "expected INFEASIBLE_TRAVEL, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-AGE",
+        "side": "a",
+        "feature": "editorial.age",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-AGE",
+        "side": "b",
+        "feature": "editorial.age",
+        "passed": true,
+        "detail": "expected AGE_INCONSISTENT, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-SEASON",
+        "side": "a",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected SEASON_MISMATCH, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-SEASON",
+        "side": "b",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-HEMISPHERE",
+        "side": "a",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected SEASON_MISMATCH, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-HEMISPHERE",
+        "side": "b",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-PROMISE",
+        "side": "a",
+        "feature": "promises",
+        "passed": true,
+        "detail": "expected FULFILLED, got FULFILLED"
+      },
+      {
+        "pair": "PAIR-PROMISE",
+        "side": "b",
+        "feature": "promises",
+        "passed": true,
+        "detail": "expected OUTSTANDING, got OUTSTANDING"
+      }
+    ]
+  }
+}

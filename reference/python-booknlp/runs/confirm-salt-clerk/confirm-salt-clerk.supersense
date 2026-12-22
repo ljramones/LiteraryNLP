@@ -1,0 +1,234 @@
+start_token	end_token	supersense_category	text
+2	2	noun.time	June
+5	6	noun.person	Ines Varga
+7	7	verb.motion	sailed
+9	10	noun.location	Port Senna
+14	14	verb.motion	landed
+16	16	noun.person	Calder
+19	19	noun.time	June
+22	22	noun.substance	salt
+23	23	noun.artifact	ledgers
+26	26	noun.substance	tin
+27	27	noun.artifact	box
+30	31	noun.artifact	boarding house
+33	33	noun.location	Calder
+34	34	verb.possession	had
+36	36	noun.communication	sign
+38	38	verb.stative	read
+42	42	noun.substance	chalk
+43	43	noun.artifact	anchor
+45	45	verb.contact	scratched
+48	48	noun.artifact	door
+50	50	noun.person	Rui
+53	53	noun.person	cook
+55	55	verb.social	let
+59	59	verb.contact	took
+62	62	noun.artifact	coat
+64	64	noun.person	Ines
+65	65	verb.communication	asked
+68	68	verb.stative	Is
+71	71	noun.person	pilot
+74	74	verb.motion	take
+79	79	noun.person	Rui
+80	80	verb.motion	shook
+82	82	noun.body	head
+85	86	noun.person	Mr. Lind
+87	87	verb.stative	is
+90	90	noun.person	pilot
+96	96	verb.motion	sail
+98	98	noun.time	Sundays
+102	102	noun.person	pedlar
+104	104	verb.body	dozing
+107	107	noun.artifact	bench
+110	110	noun.artifact	window
+113	113	noun.artifact	tray
+115	115	noun.artifact	buttons
+117	117	noun.artifact	thread
+120	120	noun.body	knees
+122	122	noun.person	Nobody
+124	124	verb.communication	asked
+126	126	noun.communication	name
+128	129	noun.person	Greta Lind
+130	131	verb.motion	came in
+134	134	noun.artifact	yard
+137	137	noun.artifact	ship
+139	139	noun.animal	cat
+145	145	noun.body	arm
+148	148	noun.person	fishermen
+149	149	verb.communication	called
+152	152	noun.person	Admiral
+158	158	verb.communication	object
+162	162	noun.person	husband
+163	163	verb.social	takes
+164	164	noun.person	passengers
+167	167	noun.phenomenon	weather
+168	168	verb.communication	allows
+171	171	verb.communication	said
+172	172	noun.person	Greta
+175	175	noun.person	Oskar
+176	176	verb.stative	is
+180	180	noun.person	Greta
+181	181	verb.communication	said
+185	185	verb.communication	told
+190	190	verb.motion	cross
+192	192	noun.artifact	bar
+194	195	noun.location	low water
+204	205	noun.person	Rui Okada
+208	208	noun.person	harbourmaster
+210	210	verb.stative	kept
+212	212	noun.communication	notice
+213	213	verb.contact	pinned
+216	216	noun.artifact	door
+219	219	noun.act	sailing
+221	221	noun.time	Sundays
+223	223	noun.person	Pilots
+225	225	noun.act	arrangement
+228	228	verb.perception	saw
+230	230	noun.person	pedlar
+231	231	verb.change	burn
+233	233	noun.communication	letter
+236	236	noun.artifact	kitchen
+237	237	noun.artifact	stove
+242	242	verb.cognition	see
+245	245	verb.creation	written
+249	250	noun.person	Mrs. Lind
+252	252	verb.communication	told
+255	255	noun.person	pedlar
+257	257	verb.contact	burned
+259	259	noun.communication	letter
+262	262	verb.motion	went
+265	265	noun.artifact	kitchen
+271	271	noun.artifact	stove
+272	272	verb.stative	was
+276	277	noun.person	Captain Shore
+280	280	noun.person	Greta
+281	281	verb.change	began
+288	288	verb.communication	said
+289	290	noun.person	Oskar Lind
+293	293	noun.artifact	doorway
+299	299	noun.artifact	bar
+302	302	noun.time	winters
+305	305	noun.person	Rui
+306	306	verb.cognition	remembered
+308	308	noun.person	mother
+310	310	noun.artifact	kitchen
+312	313	noun.location	Port Senna
+316	316	noun.attribute	smell
+318	318	noun.food	bread
+320	320	noun.food	tar
+324	324	verb.contact	scrubbed
+326	326	noun.substance	salt
+329	329	noun.artifact	pans
+331	331	verb.perception	listened
+335	336	noun.person	Renée Duval
+337	337	verb.communication	argued
+340	340	noun.possession	ledger
+343	343	noun.artifact	candle
+344	344	verb.communication	guttered
+347	347	verb.motion	Leave
+352	352	verb.communication	said
+357	357	verb.motion	meet
+361	361	noun.artifact	lighthouse
+363	364	noun.location	Midsummer Eve
+367	367	noun.person	Oskar
+368	368	verb.communication	promised
+369	369	noun.person	Ines
+374	374	verb.motion	sail
+377	377	noun.time	evening
+378	378	noun.event	tide
+382	382	noun.artifact	crate
+385	385	noun.artifact	door
+390	390	noun.time	date
+395	395	noun.artifact	paint
+398	398	noun.person	pedlar
+399	400	verb.contact	set down
+402	402	noun.artifact	tray
+404	405	verb.contact	took off
+407	407	noun.artifact	cap
+410	410	verb.stative	was
+411	413	noun.person	Captain Abel Shore
+420	420	verb.possession	lost
+423	423	noun.artifact	bar
+426	426	noun.substance	Salt
+432	432	noun.attribute	secrets
+435	435	verb.communication	said
+436	437	noun.person	Captain Shore
+439	440	noun.person	Oscar Lind
+441	441	verb.motion	went
+446	446	verb.social	let
+448	448	verb.contact	toll
+450	450	noun.artifact	bell
+456	456	verb.communication	said
+458	459	noun.person	Greta Lind
+461	461	verb.body	born
+467	467	noun.person	Greta
+473	473	verb.motion	rowed
+475	475	noun.location	harbour
+477	477	noun.time	morning
+479	480	noun.person	Rui Okada
+482	482	verb.body	born
+492	492	verb.motion	walked
+494	494	noun.substance	sea
+495	495	noun.artifact	wall
+497	497	noun.time	dawn
+500	500	verb.motion	Come
+503	504	noun.artifact	customs shed
+505	505	noun.time	tomorrow
+507	507	noun.time	noon
+510	511	noun.person	Rui Okada
+512	512	verb.communication	told
+513	513	noun.person	Ines
+516	516	verb.motion	Bring
+518	518	noun.possession	ledger
+521	521	noun.person	Biscuit
+522	522	verb.body	slept
+526	526	noun.possession	ledger
+530	530	verb.motion	moved
+534	534	noun.time	noon
+537	537	noun.time	day
+538	538	noun.person	Ines
+539	539	verb.motion	met
+540	541	noun.person	Rui Okada
+544	545	noun.artifact	customs shed
+548	548	noun.time	June
+550	550	noun.substance	frost
+551	551	verb.contact	furred
+553	553	noun.artifact	walls
+556	557	noun.artifact	ice house
+560	561	noun.artifact	customs shed
+565	565	noun.location	harbour
+566	566	verb.contact	sweltered
+568	569	noun.person	Greta Lind
+570	570	verb.motion	left
+571	571	noun.person	Calder
+574	574	noun.time	July
+576	576	verb.motion	reached
+577	578	noun.location	Port Senna
+581	581	noun.time	July
+583	583	noun.person	Ines
+584	584	verb.motion	left
+585	585	noun.person	Calder
+588	588	noun.time	July
+592	592	noun.time	days
+595	595	verb.motion	reached
+596	597	noun.location	Port Senna
+601	601	noun.phenomenon	wind
+602	602	verb.stative	was
+612	612	noun.communication	secrets
+615	615	noun.person	Renée
+616	616	verb.communication	said
+619	619	noun.person	Ines
+620	620	verb.communication	told
+623	623	noun.communication	story
+625	626	noun.person	Renée Duval
+629	629	verb.motion	met
+630	631	noun.person	Captain Shore
+634	634	verb.cognition	knew
+639	639	noun.person	Ines
+640	640	verb.communication	told
+643	643	noun.person	Oskar
+646	646	verb.motion	go
+649	649	noun.artifact	lighthouse
+651	652	noun.event	Midsummer Eve
+655	655	noun.person	Ines
+656	656	verb.stative	waited

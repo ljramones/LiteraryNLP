@@ -1,0 +1,658 @@
+{
+  "schema": "literarynlp.evaluation.v1",
+  "java": "25.0.4",
+  "fixtureHashes": {
+    "segmentation/confirmation.json": "sha256:86ac3bfd94ba4d3f651cb60db067d2aa313ab2f205a4dc5b8f364bc69900e5a4",
+    "confirmation/salt-clerk.book.json": "sha256:04a47d56b8e26e62f720aea31b65c6984d81c781d01b3b112961e6d5ef798e68",
+    "confirmation/salt-clerk.labels.json": "sha256:519de6f4a3af12d6567bd65bd888db06ea1bcae94d2d41a16b8aa939d23e1dcd",
+    "confirmation/salt-clerk.setting.json": "sha256:437396039973744d2263ed020564f2645011e8c873ab87f7806092e91ed05af5",
+    "pairs/pairs.json": "sha256:9a3d25689506203632306da454d3de932464cde8b34e3cf0a2debd2d8aa262e4"
+  },
+  "segmentation": {
+    "confirmation": {
+      "literarynlp": {
+        "cases": 23,
+        "casesAllSentencesRight": 23,
+        "goldBoundaries": 42,
+        "systemBoundaries": 42,
+        "boundariesRight": 42,
+        "tokenCases": 3,
+        "tokenCasesRight": 3,
+        "errors": []
+      },
+      "baseline": {
+        "cases": 23,
+        "casesAllSentencesRight": 15,
+        "goldBoundaries": 42,
+        "systemBoundaries": 49,
+        "boundariesRight": 40,
+        "tokenCases": 3,
+        "tokenCasesRight": 0,
+        "errors": ["C1 sentences: expected [Capt. Shore was late., Mrs. Lind was not.], got [Capt., Shore was late., Mrs., Lind was not.]", "C2 sentences: expected [‘Wait!’ Greta called., The boat drifted on.], got [‘Wait!’, Greta called., The boat drifted on.]", "C3 sentences: expected [‘Who’s there?’ asked Rui., ‘Only me.’], got [‘Who’s there?’, asked Rui., ‘Only me.’]", "C4 sentences: expected [‘You can’t—’, ‘I can,’ said Oskar.], got [‘You can’t—’ ‘I can,’ said Oskar.]", "C7 sentences: expected [Prof. A. N. Okada wrote the report., It was short.], got [Prof., A., N., Okada wrote the report., It was short.]", "C8 sentences: expected [They sailed at 6 a.m. and landed by dusk.], got [They sailed at 6 a.m., and landed by dusk.]", "C9 tokens: expected [‘, Don’t, touch, it, ,, ’, said, Ines, ., ‘, It’s, hot, ., ’], got [‘, Don, ’, t, touch, it, ,, ’, said, Ines, ., ‘, It, ’, s, hot, ., ’]", "C10 tokens: expected [Greta, ’s, oars, lay, idle, ., The, sailors, ’, wives, watched, .], got [Greta, ’, s, oars, lay, idle, ., The, sailors, ’, wives, watched, .]", "C14 sentences: expected [港は静かだった。, 誰もいない。], got [港は静かだった。誰もいない。]", "C18 tokens: expected [’Twas, the, tide, ’s, fault, .], got [’, Twas, the, tide, ’, s, fault, .]", "C19 sentences: expected [Mt. Calder rose behind them., Snow capped it.], got [Mt., Calder rose behind them., Snow capped it.]"]
+      }
+    }
+  },
+  "stories": {
+    "confirmation/salt-clerk": {
+      "documentId": "confirm-salt-clerk",
+      "bookRevision": "sha256:eab3c36c1bd066225ae244d26a7c8938ce8343ba2e240e554e74dfce2f60157c",
+      "cast": {
+        "mentions": {
+          "goldMentions": 51,
+          "spanMatched": 51,
+          "linked": 50,
+          "linkedToWrongCharacter": 0,
+          "ambiguous": 1,
+          "ambiguousIncludingTruth": 1,
+          "unresolved": 0,
+          "goldSamePersonPairs": 162,
+          "systemSamePersonPairs": 118,
+          "correctSamePersonPairs": 118,
+          "wrongLinks": []
+        },
+        "speakers": {
+          "goldQuotes": 17,
+          "matchedQuotes": 17,
+          "correct": 15,
+          "wrong": 0,
+          "abstained": 1,
+          "abstainedIncludingTruth": 1,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 1,
+          "goldUnknownAttributed": 0,
+          "inferredCorrect": 1,
+          "inferredWrong": 0,
+          "errors": []
+        },
+        "speakersBaseline": {
+          "goldQuotes": 17,
+          "matchedQuotes": 17,
+          "correct": 13,
+          "wrong": 3,
+          "abstained": 0,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "errors": ["c1.p8:26-59 -> Greta Lind (gold OSKAR)", "c2.p5:72-81 -> Renée Duval (text does not establish a speaker)", "c2.p6:76-109 -> Ines Varga (gold OSKAR)", "c3.p6:67-84 -> Ines Varga (gold RUI_OKADA)"]
+        },
+        "addressees": {
+          "truePositive": 2,
+          "falsePositive": 0,
+          "falseNegative": 2
+        },
+        "hearers": {
+          "goldNotHearers": 1,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 0,
+          "goldPossibleHearers": 0,
+          "possibleHearersFound": 0
+        }
+      },
+      "castBookNlpFaithful": {
+        "mentions": {
+          "goldMentions": 51,
+          "spanMatched": 51,
+          "linked": 51,
+          "linkedToWrongCharacter": 3,
+          "ambiguous": 0,
+          "ambiguousIncludingTruth": 0,
+          "unresolved": 0,
+          "goldSamePersonPairs": 162,
+          "systemSamePersonPairs": 116,
+          "correctSamePersonPairs": 104,
+          "wrongLinks": ["c1.p2 'Rui' -> Rui Okada", "c1.p4 'Rui' -> Rui Okada", "c2.p4 'Rui' -> Rui Okada"]
+        },
+        "speakers": {
+          "goldQuotes": 17,
+          "matchedQuotes": 17,
+          "correct": 15,
+          "wrong": 1,
+          "abstained": 0,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "inferredCorrect": 0,
+          "inferredWrong": 1,
+          "errors": ["c1.p4:21-81 -> Rui Okada (gold RUI_COOK)", "c2.p5:72-81 -> Renée Duval (text does not establish a speaker)"]
+        },
+        "addressees": {
+          "truePositive": 2,
+          "falsePositive": 0,
+          "falseNegative": 2
+        },
+        "hearers": {
+          "goldNotHearers": 1,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 0,
+          "goldPossibleHearers": 0,
+          "possibleHearersFound": 0
+        }
+      },
+      "events": {
+        "goldEvents": 18,
+        "triggersFound": 16,
+        "systemEvents": 59,
+        "polarity": {
+          "labelled": 16,
+          "correct": 16,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "modality": {
+          "labelled": 16,
+          "correct": 16,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "stance": {
+          "labelled": 16,
+          "correct": 14,
+          "wrong": 2,
+          "abstained": 0
+        },
+        "subject": {
+          "labelled": 16,
+          "correct": 14,
+          "wrong": 0,
+          "abstained": 2
+        },
+        "source": {
+          "labelled": 16,
+          "correct": 15,
+          "wrong": 1,
+          "abstained": 0
+        },
+        "time": {
+          "labelled": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "disagreements": ["CE4 stance: expected WITNESSED, got NARRATED", "CE6 stance: expected HEARSAY, got NARRATED", "CE7 source: expected UNKNOWN, got GRETA", "CE8 trigger 'Is dead' not found", "CE9 subject: expected RUI_COOK, abstained", "CE10 trigger 'scrubbed' not found", "CE11 subject: expected ABEL, abstained"]
+      },
+      "dates": {
+        "labelled": 16,
+        "found": 12,
+        "kindCorrect": 12,
+        "unlabelledFound": 0,
+        "notes": ["c2.p3 'these two winters' not found", "c2.p6 'Midsummer Eve' not found", "c3.p6 'tomorrow' not found", "c4.p8 'Midsummer Eve' not found"]
+      },
+      "editorial": {
+        "temporal": {
+          "total": 7,
+          "items": [
+            {
+              "id": "CT1",
+              "expected": "WARNING",
+              "got": "WARNING",
+              "passed": true,
+              "finding": "Ines Varga travels Port Senna to Calder in 1 day(s); the setting needs at least 4"
+            },
+            {
+              "id": "CT2",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "Greta Lind travels Calder to Port Senna in 7 day(s); at least 4 needed: consistent"
+            },
+            {
+              "id": "CT3",
+              "expected": "UNCERTAIN",
+              "got": "UNCERTAIN",
+              "passed": true,
+              "finding": "Ines Varga travels Calder to Port Senna in between 2 and 11 days; at least 4 needed: the text does not settle it"
+            },
+            {
+              "id": "CT4",
+              "expected": "WARNING",
+              "got": "WARNING",
+              "passed": true,
+              "finding": "Greta Lind is 30 in 1868; born 1848 gives 20"
+            },
+            {
+              "id": "CT5",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "Rui Okada is 48 in 1868; born 1820 gives 48: consistent"
+            },
+            {
+              "id": "CT6",
+              "expected": "NO_WARNING",
+              "got": "UNCERTAIN",
+              "passed": false,
+              "finding": "'frost' in June: no place from the setting is named, so the season cannot be checked"
+            },
+            {
+              "id": "CT7",
+              "expected": "PRESERVED_AS_WRITTEN",
+              "got": "PRESERVED_AS_WRITTEN",
+              "passed": true,
+              "finding": "'Bunkyū 3' is kept as written; it is not converted to the gregorian calendar"
+            }
+          ],
+          "passed": 6
+        },
+        "promises": {
+          "total": 2,
+          "items": [
+            {
+              "id": "CP1",
+              "expected": "BROKEN",
+              "got": "OUTSTANDING",
+              "fulfilledAtCited": true,
+              "passed": false
+            },
+            {
+              "id": "CP2",
+              "expected": "FULFILLED",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            }
+          ],
+          "passed": 0
+        },
+        "spelling": {
+          "expected": 1,
+          "expectedFound": 1,
+          "flagged": 1,
+          "mustNotFlag": 3,
+          "mustNotFlagViolations": 0
+        }
+      },
+      "editorialAfterSpellingAnswers": {
+        "temporal": {
+          "total": 7,
+          "items": [
+            {
+              "id": "CT1",
+              "expected": "WARNING",
+              "got": "WARNING",
+              "passed": true,
+              "finding": "Ines Varga travels Port Senna to Calder in 1 day(s); the setting needs at least 4"
+            },
+            {
+              "id": "CT2",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "Greta Lind travels Calder to Port Senna in 7 day(s); at least 4 needed: consistent"
+            },
+            {
+              "id": "CT3",
+              "expected": "UNCERTAIN",
+              "got": "UNCERTAIN",
+              "passed": true,
+              "finding": "Ines Varga travels Calder to Port Senna in between 2 and 11 days; at least 4 needed: the text does not settle it"
+            },
+            {
+              "id": "CT4",
+              "expected": "WARNING",
+              "got": "WARNING",
+              "passed": true,
+              "finding": "Greta Lind is 30 in 1868; born 1848 gives 20"
+            },
+            {
+              "id": "CT5",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "Rui Okada is 48 in 1868; born 1820 gives 48: consistent"
+            },
+            {
+              "id": "CT6",
+              "expected": "NO_WARNING",
+              "got": "UNCERTAIN",
+              "passed": false,
+              "finding": "'frost' in June: no place from the setting is named, so the season cannot be checked"
+            },
+            {
+              "id": "CT7",
+              "expected": "PRESERVED_AS_WRITTEN",
+              "got": "PRESERVED_AS_WRITTEN",
+              "passed": true,
+              "finding": "'Bunkyū 3' is kept as written; it is not converted to the gregorian calendar"
+            }
+          ],
+          "passed": 6
+        },
+        "promises": {
+          "total": 2,
+          "items": [
+            {
+              "id": "CP1",
+              "expected": "BROKEN",
+              "got": "OUTSTANDING",
+              "fulfilledAtCited": true,
+              "passed": false
+            },
+            {
+              "id": "CP2",
+              "expected": "FULFILLED",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            }
+          ],
+          "passed": 0
+        },
+        "spelling": {
+          "expected": 1,
+          "expectedFound": 1,
+          "flagged": 1,
+          "mustNotFlag": 3,
+          "mustNotFlagViolations": 0
+        },
+        "note": "after the author answers each labelled spelling question as a typo (simulated answers from the labels)"
+      },
+      "relationships": {
+        "labelled": 3,
+        "found": 1,
+        "system": 1,
+        "notes": ["CR2 GRETA ALIAS the Admiral not found", "CR3 RUI_COOK CHILD_OF RUI_MOTHER not found"]
+      },
+      "revelations": {
+        "total": 1,
+        "items": [
+          {
+            "surface": "the pedlar",
+            "entity": "ABEL",
+            "revealedAt": "c3.p1",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          }
+        ],
+        "passed": 0
+      },
+      "ambiguities": {
+        "total": 4,
+        "items": [
+          {
+            "id": "CA1",
+            "kind": "SPEAKER",
+            "got": "AMBIGUOUS [INES, OSKAR, GRETA, RENEE]",
+            "passed": true
+          },
+          {
+            "id": "CA2",
+            "kind": "GENDER_CONFLICT",
+            "got": "unknown kind",
+            "passed": false
+          },
+          {
+            "id": "CA3",
+            "kind": "IDENTITY",
+            "got": "LINKED GRETA",
+            "passed": true
+          },
+          {
+            "id": "CA4",
+            "kind": "SAME_NAME",
+            "got": "2 distinct characters in the retrospective view",
+            "passed": true
+          }
+        ],
+        "passed": 3
+      },
+      "properties": {
+        "identityProposals": 8,
+        "proposalsApprovedWithoutAuthor": 0,
+        "authorIdentityAssertionsWithoutDecisions": 0,
+        "entitiesMergedInAnalysis": 0
+      },
+      "pythonBookNlp": {
+        "inputSha256": "sha256:8587d4378a902a3bc0f185e6328626215d091bbc377621d26ce287b884f96ab1",
+        "tokens": 660,
+        "tokensVerified": 660,
+        "entityRows": 113,
+        "quotes": 16,
+        "mentions": {
+          "goldMentions": 51,
+          "spanMatched": 45,
+          "linked": 45,
+          "linkedToWrongCharacter": 3,
+          "ambiguous": 0,
+          "goldSamePersonPairs": 162,
+          "systemSamePersonPairs": 84,
+          "correctSamePersonPairs": 72,
+          "wrongLinks": ["c1.p2:101-104 'Rui' in cluster 7 (mostly RUI_OKADA, gold RUI_COOK)", "c1.p4:0-3 'Rui' in cluster 7 (mostly RUI_OKADA, gold RUI_COOK)", "c2.p4:0-3 'Rui' in cluster 7 (mostly RUI_OKADA, gold RUI_COOK)"]
+        },
+        "speakers": {
+          "goldQuotes": 17,
+          "matchedQuotes": 16,
+          "correct": 12,
+          "wrong": 3,
+          "abstained": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "errors": ["c1.p4:21-81 -> Rui [cluster 7 = RUI_OKADA] (gold RUI_COOK)", "c2.p3:31-39 -> Greta [cluster 10 = GRETA] (gold OSKAR)", "c2.p5:72-81 -> she (text does not establish a speaker)", "c3.p3:24-59 -> he [cluster 30 = ABEL] (gold OSKAR)"]
+        },
+        "source": "genuine Python BookNLP 1.0.7 (small) outputs, imported and verified"
+      }
+    }
+  },
+  "pairs": {
+    "passed": 29,
+    "total": 30,
+    "outcomes": [
+      {
+        "pair": "PAIR-STANCE",
+        "side": "a",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected WITNESSED, got WITNESSED"
+      },
+      {
+        "pair": "PAIR-STANCE",
+        "side": "b",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected HEARSAY, got HEARSAY"
+      },
+      {
+        "pair": "PAIR-NEGATION",
+        "side": "a",
+        "feature": "events.polarity",
+        "passed": true,
+        "detail": "polarity expected POSITIVE, got POSITIVE"
+      },
+      {
+        "pair": "PAIR-NEGATION",
+        "side": "b",
+        "feature": "events.polarity",
+        "passed": true,
+        "detail": "polarity expected NEGATIVE, got NEGATIVE"
+      },
+      {
+        "pair": "PAIR-RECOLLECTION",
+        "side": "a",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected RECOLLECTION, got RECOLLECTION"
+      },
+      {
+        "pair": "PAIR-RECOLLECTION",
+        "side": "b",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected WITNESSED, got WITNESSED"
+      },
+      {
+        "pair": "PAIR-SPECULATION",
+        "side": "a",
+        "feature": "events.modality",
+        "passed": true,
+        "detail": "modality expected ACTUAL, got ACTUAL"
+      },
+      {
+        "pair": "PAIR-SPECULATION",
+        "side": "b",
+        "feature": "events.modality",
+        "passed": true,
+        "detail": "modality expected SPECULATIVE, got SPECULATIVE"
+      },
+      {
+        "pair": "PAIR-SPEAKER",
+        "side": "a",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected Ito, got Ito"
+      },
+      {
+        "pair": "PAIR-SPEAKER",
+        "side": "b",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected Hana, got Hana"
+      },
+      {
+        "pair": "PAIR-HONORIFIC",
+        "side": "a",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected Ito Sato, got Ito Sato"
+      },
+      {
+        "pair": "PAIR-HONORIFIC",
+        "side": "b",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected Hana Sato, got Hana Sato"
+      },
+      {
+        "pair": "PAIR-PRONOUN",
+        "side": "a",
+        "feature": "speaker",
+        "passed": false,
+        "detail": "expected Ito, got AMBIGUOUS"
+      },
+      {
+        "pair": "PAIR-PRONOUN",
+        "side": "b",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected abstention among [Aya, Hana], got AMBIGUOUS [Aya, Hana]"
+      },
+      {
+        "pair": "PAIR-LISTENER",
+        "side": "a",
+        "feature": "hearers",
+        "passed": true,
+        "detail": "expected addressee Hana, got addressees [Hana] not-hearers []"
+      },
+      {
+        "pair": "PAIR-LISTENER",
+        "side": "b",
+        "feature": "hearers",
+        "passed": true,
+        "detail": "expected addressee null and not-hearer Hana, got addressees [] not-hearers [Hana]"
+      },
+      {
+        "pair": "PAIR-REVELATION",
+        "side": "a",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected SAME proposal [the stranger, Ito Sato], got SAME TEXT_ASSERTED"
+      },
+      {
+        "pair": "PAIR-REVELATION",
+        "side": "b",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected DIFFERENT proposal [the stranger, Ito Sato], got DIFFERENT TEXT_ASSERTED"
+      },
+      {
+        "pair": "PAIR-SPELLING",
+        "side": "a",
+        "feature": "editorial.spelling",
+        "passed": true,
+        "detail": "expected 0 candidates, got 0"
+      },
+      {
+        "pair": "PAIR-SPELLING",
+        "side": "b",
+        "feature": "editorial.spelling",
+        "passed": true,
+        "detail": "expected 1 candidates, got 1"
+      },
+      {
+        "pair": "PAIR-TRAVEL",
+        "side": "a",
+        "feature": "editorial.travel",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-TRAVEL",
+        "side": "b",
+        "feature": "editorial.travel",
+        "passed": true,
+        "detail": "expected INFEASIBLE_TRAVEL, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-AGE",
+        "side": "a",
+        "feature": "editorial.age",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-AGE",
+        "side": "b",
+        "feature": "editorial.age",
+        "passed": true,
+        "detail": "expected AGE_INCONSISTENT, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-SEASON",
+        "side": "a",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected SEASON_MISMATCH, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-SEASON",
+        "side": "b",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-HEMISPHERE",
+        "side": "a",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected SEASON_MISMATCH, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-HEMISPHERE",
+        "side": "b",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-PROMISE",
+        "side": "a",
+        "feature": "promises",
+        "passed": true,
+        "detail": "expected FULFILLED, got FULFILLED"
+      },
+      {
+        "pair": "PAIR-PROMISE",
+        "side": "b",
+        "feature": "promises",
+        "passed": true,
+        "detail": "expected OUTSTANDING, got OUTSTANDING"
+      }
+    ]
+  }
+}

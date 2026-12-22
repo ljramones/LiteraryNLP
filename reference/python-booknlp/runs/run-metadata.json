@@ -1,0 +1,560 @@
+{
+  "statement": "Genuine, unmodified outputs of Python BookNLP 1.0.7 (git 3d900fc2224e55960c3363826ae28539b77b4204), small model, pipeline entity,quote,supersense,event,coref, run on CPU on the machine below.",
+  "generated_utc": "2026-12-22T20:07:56Z",
+  "booknlp": {
+    "version": "1.0.7",
+    "git_commit": "3d900fc2224e55960c3363826ae28539b77b4204",
+    "git_tree": "4306de19517c234574e64000bd1d4d61121324da",
+    "source": "git archive of the commit from a clone of https://github.com/booknlp/booknlp",
+    "install": "uv pip install --no-deps --no-build-isolation $RUN/src (tensorflow not installed)",
+    "model_params": {
+      "pipeline": "entity,quote,supersense,event,coref",
+      "model": "small",
+      "model_path": "$RUN/models"
+    }
+  },
+  "python": {
+    "python": "3.10.22",
+    "implementation": "CPython",
+    "build": "3.10.22 (main, Oct  9 2026, 15:10:41) [Clang 22.1.3 ]",
+    "machine": "arm64",
+    "torch_num_threads": 16,
+    "torch_cuda_available": false,
+    "source": "uv-managed CPython (python-build-standalone) in $RUN/python",
+    "invocation_flags": "-I -X utf8"
+  },
+  "uv_version": "uv 0.14.0 (Homebrew 2026-12-17 aarch64-apple-darwin)",
+  "packages_freeze": [
+    "annotated-doc==0.0.6",
+    "annotated-types==0.8.0",
+    "blis==0.7.11",
+    "booknlp @ file://$RUN/src",
+    "catalogue==2.0.10",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "click==8.5.1",
+    "cloudpathlib==0.26.0",
+    "confection==0.1.5",
+    "cymem==2.0.16",
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl",
+    "filelock==4.1.0",
+    "fsspec==2026.9.0",
+    "huggingface-hub==0.16.4",
+    "idna==3.22",
+    "jinja2==3.1.6",
+    "langcodes==3.5.2",
+    "markdown-it-py==4.4.0",
+    "markupsafe==3.0.4",
+    "mdurl==0.1.2",
+    "mpmath==1.3.0",
+    "murmurhash==1.0.16",
+    "networkx==3.4.2",
+    "numpy==1.26.4",
+    "packaging==26.4",
+    "preshed==3.0.16",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pygments==2.21.1",
+    "pyyaml==6.0.5",
+    "regex==2026.9.29",
+    "requests==2.34.2",
+    "rich==15.0.0",
+    "safetensors==0.3.3",
+    "setuptools==69.5.1",
+    "shellingham==1.5.4",
+    "smart-open==7.7.1",
+    "spacy==3.7.5",
+    "spacy-legacy==3.0.12",
+    "spacy-loggers==1.0.5",
+    "srsly==2.5.6",
+    "sympy==1.14.0",
+    "thinc==8.2.5",
+    "tokenizers==0.13.3",
+    "torch==2.1.2",
+    "tqdm==4.70.2",
+    "transformers==4.30.2",
+    "typer==0.12.5",
+    "typer-slim==0.21.2",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+    "urllib3==2.8.1",
+    "wasabi==1.1.3",
+    "weasel==0.4.3",
+    "wheel==0.48.0",
+    "wrapt==2.5.2"
+  ],
+  "requirements_lock_vs_freeze_differences": {
+    "booknlp": [
+      null,
+      "file://$RUN/src"
+    ]
+  },
+  "booknlp_models": [
+    {
+      "file": "entities_google_bert_uncased_L-4_H-256_A-4-v1.0.model",
+      "url": "https://people.ischool.berkeley.edu/~dbamman/booknlp_models/entities_google_bert_uncased_L-4_H-256_A-4-v1.0.model",
+      "bytes": 61979735,
+      "sha256": "0620eed33c32c9b15dcbf3303bb3809b4f7ea29eef5311ba55db361a848cda5a",
+      "sha256_matches_models.sha256": true
+    },
+    {
+      "file": "coref_google_bert_uncased_L-2_H-256_A-4-v1.0.model",
+      "url": "https://people.ischool.berkeley.edu/~dbamman/booknlp_models/coref_google_bert_uncased_L-2_H-256_A-4-v1.0.model",
+      "bytes": 40831851,
+      "sha256": "eadd62a0b5d6f1d8908ee31c9949f863b731046e0e64df8c0c46bedf07a56116",
+      "sha256_matches_models.sha256": true
+    },
+    {
+      "file": "speaker_google_bert_uncased_L-8_H-256_A-4-v1.0.1.model",
+      "url": "https://people.ischool.berkeley.edu/~dbamman/booknlp_models/speaker_google_bert_uncased_L-8_H-256_A-4-v1.0.1.model",
+      "bytes": 57586985,
+      "sha256": "1f530622219b8d6d90881f0d2eaeeec08ff6b73287d9eac66a1505ee0e6887e5",
+      "sha256_matches_models.sha256": true
+    }
+  ],
+  "hf_base_models": [
+    {
+      "repo": "google/bert_uncased_L-4_H-256_A-4",
+      "revision_requested": "main",
+      "commit": "387825ce42dbb39b87911cdf8e383ee3b25184f8",
+      "commit_matches_pin": true,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 383,
+          "sha256": "61716a972c73e9cc1d6f1165e27e577c1f4012a3cc480e431f427a78d5071ece"
+        },
+        {
+          "file": "pytorch_model.bin",
+          "bytes": 45088961,
+          "sha256": "01671831dfec6818302153919efbfd6ee4ad91dd9fba7f3649bdd6cb7b0f16e4"
+        },
+        {
+          "file": "vocab.txt",
+          "bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      ],
+      "absent_on_hub_(.no_exist)": [
+        "added_tokens.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "special_tokens_map.json",
+        "tokenizer_config.json"
+      ]
+    },
+    {
+      "repo": "google/bert_uncased_L-2_H-256_A-4",
+      "revision_requested": "main",
+      "commit": "4e937a8675e5afd9a4836735c186ec01695bc3ea",
+      "commit_matches_pin": true,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 383,
+          "sha256": "ba873b4875d069697fa5bab011ea9e3f63b7f8186701bdf5356b4d8622d8f5c1"
+        },
+        {
+          "file": "pytorch_model.bin",
+          "bytes": 38763567,
+          "sha256": "67b710645b099510dba08b7605a60859fff59714628e1d9d1ffa9e0956b51783"
+        },
+        {
+          "file": "vocab.txt",
+          "bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      ],
+      "absent_on_hub_(.no_exist)": [
+        "added_tokens.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "special_tokens_map.json",
+        "tokenizer_config.json"
+      ]
+    },
+    {
+      "repo": "google/bert_uncased_L-8_H-256_A-4",
+      "revision_requested": "main",
+      "commit": "fff21c203abcc9365418f2e46bb6801a2b98e3da",
+      "commit_matches_pin": true,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 383,
+          "sha256": "786e6029b075a1bb4af66edcb09fa8b1e7df095b931829ab684a3e55e5dcb5c0"
+        },
+        {
+          "file": "pytorch_model.bin",
+          "bytes": 57739749,
+          "sha256": "ea6b153cc5310ac3c59193dc30048a941533d96a86320579a6d5a9f2d0fd05b4"
+        },
+        {
+          "file": "vocab.txt",
+          "bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      ],
+      "absent_on_hub_(.no_exist)": [
+        "added_tokens.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "special_tokens_map.json",
+        "tokenizer_config.json"
+      ]
+    }
+  ],
+  "spacy_model": {
+    "name": "en_core_web_sm",
+    "version": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl",
+    "wheel": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl"
+  },
+  "hardware": {
+    "cpu": "Apple M4 Max",
+    "memory_bytes": 137438953472,
+    "logical_cpus": 16,
+    "performance_cores": 12,
+    "efficiency_cores": 4
+  },
+  "os": {
+    "product": "macOS",
+    "version": "27.0.1",
+    "build": "26A434",
+    "kernel": "27.0.0",
+    "arch": "arm64"
+  },
+  "tools": {
+    "git": "git version 2.98.0",
+    "curl": "curl 8.7.1 (x86_64-apple-darwin26.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.69.0"
+  },
+  "commands": {
+    "setup_first_time": "LITNLP_ALLOW_DOWNLOADS=1 reference/python-booknlp/setup.sh",
+    "setup_verify_offline": "reference/python-booknlp/setup.sh",
+    "run": [
+      "reference/python-booknlp/run.sh reference/python-booknlp/input/dev-lantern-ferry.txt .work/python-booknlp/out/dev-lantern-ferry/run1",
+      "reference/python-booknlp/run.sh reference/python-booknlp/input/dev-lantern-ferry.txt .work/python-booknlp/out/dev-lantern-ferry/run2",
+      "reference/python-booknlp/run.sh reference/python-booknlp/input/confirm-salt-clerk.txt .work/python-booknlp/out/confirm-salt-clerk/run1",
+      "reference/python-booknlp/run.sh reference/python-booknlp/input/confirm-salt-clerk.txt .work/python-booknlp/out/confirm-salt-clerk/run2"
+    ],
+    "offset_check": [
+      "$RUN/.venv/bin/python -I -X utf8 reference/python-booknlp/check_offsets.py reference/python-booknlp/input/dev-lantern-ferry.txt reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.tokens",
+      "$RUN/.venv/bin/python -I -X utf8 reference/python-booknlp/check_offsets.py reference/python-booknlp/input/confirm-salt-clerk.txt reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.tokens"
+    ]
+  },
+  "run_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "UV_OFFLINE": "1",
+    "HF_HOME": "$RUN/hf-cache",
+    "TORCH_HOME": "$RUN/torch-cache",
+    "HOME": "$RUN/home",
+    "TMPDIR": "$RUN/tmp",
+    "XDG_CACHE_HOME": "$RUN/xdg/cache",
+    "UV_CACHE_DIR": "$RUN/uv-cache"
+  },
+  "inputs": [
+    {
+      "file": "reference/python-booknlp/input/dev-lantern-ferry.txt",
+      "bytes": 3591,
+      "sha256": "797ecab22740cd3055ebfb282e0a290fd2eed4ab705f42ab93bbb72f020c138c",
+      "code_points": 3472,
+      "crlf_count": 1
+    },
+    {
+      "file": "reference/python-booknlp/input/confirm-salt-clerk.txt",
+      "bytes": 2925,
+      "sha256": "8587d4378a902a3bc0f185e6328626215d091bbc377621d26ce287b884f96ab1",
+      "code_points": 2841,
+      "crlf_count": 1
+    }
+  ],
+  "outputs": [
+    {
+      "file": "reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.tokens",
+      "bytes": 40304,
+      "sha256": "5d84951b375be14ad926b4524cb020ea53b9a04de3f2444423710cb6c3ac1a2c"
+    },
+    {
+      "file": "reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.entities",
+      "bytes": 4000,
+      "sha256": "8a8587b5ea71eabd9d9552b0ef1b3bc51ad3b97fce2313a049f6f91df5283ac8"
+    },
+    {
+      "file": "reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.quotes",
+      "bytes": 1745,
+      "sha256": "e59937d9c539845af92c264e41c8d6239118bd016fbba82112aba2fb05f876c6"
+    },
+    {
+      "file": "reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.supersense",
+      "bytes": 7935,
+      "sha256": "f441e8bc3f5099bac44a6d79c5ecd771ec94a2309f33200423f4e268d47b5769"
+    },
+    {
+      "file": "reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.book",
+      "bytes": 8133,
+      "sha256": "0a0bb41445275c120aef367e81db583d958b623c3a6ba28158279921aa3e73ee"
+    },
+    {
+      "file": "reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.book.html",
+      "bytes": 22921,
+      "sha256": "3dbc71b9a74151221ea75513d3cff4d02a712355607bf9d4ff3fec2c5560d9de"
+    },
+    {
+      "file": "reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.tokens",
+      "bytes": 32946,
+      "sha256": "b220a92c22fa3d9a65c47e7df0b4dc85155ea74a5328d2cb0d13f45efbf5e797"
+    },
+    {
+      "file": "reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.entities",
+      "bytes": 3216,
+      "sha256": "9323b114dd010f4dcea21680bdb32270accce18322c059d00655d530b03ad7ce"
+    },
+    {
+      "file": "reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.quotes",
+      "bytes": 1189,
+      "sha256": "402e191dd8400756c9377d801bd57d934f0b485e47bc05d1fe13857af5be6fdd"
+    },
+    {
+      "file": "reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.supersense",
+      "bytes": 6537,
+      "sha256": "2d5ee7ad2441b0b7ab134ca024f98ab109055a904f385cb624cd5ca964dbac33"
+    },
+    {
+      "file": "reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.book",
+      "bytes": 7332,
+      "sha256": "d578dfdd3837348a6ee1b4629ce94dce474dbdc8aad178361592643df9ecfaa1"
+    },
+    {
+      "file": "reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.book.html",
+      "bytes": 18113,
+      "sha256": "d028e589200ac7dd556b833ccac1f883bc0d6597f64a2860275d580302bd74b2"
+    }
+  ],
+  "runs": [
+    {
+      "document": "dev-lantern-ferry",
+      "run": "run1",
+      "role": "first process for this document after the final setup.sh (cold-ish: new process, but the OS file cache was already warm from setup's smoke test)",
+      "wall_seconds": 3.1,
+      "user_seconds": 3.29,
+      "sys_seconds": 4.44,
+      "max_rss_bytes": 752877568,
+      "peak_memory_footprint_bytes": 683820472,
+      "instructions_retired": 58836752559,
+      "booknlp_stage_seconds": {
+        "startup": 0.773,
+        "spacy": 0.065,
+        "entities": 0.372,
+        "quotes": 0.0,
+        "attribution": 0.11,
+        "name coref": 0.001,
+        "coref": 0.812,
+        "TOTAL (excl. startup)": 1.361
+      },
+      "words": 805,
+      "started_utc": "2026-12-22T20:07:43Z",
+      "ended_utc": "2026-12-22T20:07:46Z",
+      "exit_status": 0,
+      "command": "/usr/bin/time -l -o .work/python-booknlp/out/dev-lantern-ferry/run1/dev-lantern-ferry.time.txt .work/python-booknlp/.venv/bin/python -I -X utf8 reference/python-booknlp/run_small.py .work/python-booknlp/models reference/python-booknlp/input/dev-lantern-ferry.txt .work/python-booknlp/out/dev-lantern-ferry/run1 dev-lantern-ferry",
+      "offline_env": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1",
+      "stdout_log": "reference/python-booknlp/runs/logs/dev-lantern-ferry.run1.stdout.log",
+      "stderr_log": "reference/python-booknlp/runs/logs/dev-lantern-ferry.run1.stderr.log",
+      "stderr_bytes": 0,
+      "time_report": "reference/python-booknlp/runs/logs/dev-lantern-ferry.run1.time.txt"
+    },
+    {
+      "document": "dev-lantern-ferry",
+      "run": "run2",
+      "role": "immediate repeat (warm process start)",
+      "wall_seconds": 3.07,
+      "user_seconds": 3.29,
+      "sys_seconds": 4.68,
+      "max_rss_bytes": 750223360,
+      "peak_memory_footprint_bytes": 681149856,
+      "instructions_retired": 57539685543,
+      "booknlp_stage_seconds": {
+        "startup": 0.772,
+        "spacy": 0.066,
+        "entities": 0.371,
+        "quotes": 0.0,
+        "attribution": 0.112,
+        "name coref": 0.001,
+        "coref": 0.771,
+        "TOTAL (excl. startup)": 1.323
+      },
+      "words": 805,
+      "started_utc": "2026-12-22T20:07:46Z",
+      "ended_utc": "2026-12-22T20:07:49Z",
+      "exit_status": 0,
+      "command": "/usr/bin/time -l -o .work/python-booknlp/out/dev-lantern-ferry/run2/dev-lantern-ferry.time.txt .work/python-booknlp/.venv/bin/python -I -X utf8 reference/python-booknlp/run_small.py .work/python-booknlp/models reference/python-booknlp/input/dev-lantern-ferry.txt .work/python-booknlp/out/dev-lantern-ferry/run2 dev-lantern-ferry",
+      "offline_env": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1",
+      "stdout_log": "reference/python-booknlp/runs/logs/dev-lantern-ferry.run2.stdout.log",
+      "stderr_log": "reference/python-booknlp/runs/logs/dev-lantern-ferry.run2.stderr.log",
+      "stderr_bytes": 0,
+      "time_report": "reference/python-booknlp/runs/logs/dev-lantern-ferry.run2.time.txt"
+    },
+    {
+      "document": "dev-lantern-ferry",
+      "run": "sandboxed",
+      "role": "extra verification run (not a measured run) under sandbox-exec denying all network access and file writes outside $RUN",
+      "wall_seconds": 3.15,
+      "user_seconds": 3.36,
+      "sys_seconds": 4.59,
+      "max_rss_bytes": 751534080,
+      "peak_memory_footprint_bytes": 682247632,
+      "instructions_retired": 58901682106,
+      "booknlp_stage_seconds": {
+        "startup": 0.788,
+        "spacy": 0.065,
+        "entities": 0.37,
+        "quotes": 0.0,
+        "attribution": 0.115,
+        "name coref": 0.001,
+        "coref": 0.837,
+        "TOTAL (excl. startup)": 1.391
+      },
+      "words": 805,
+      "started_utc": "2026-12-22T20:01:13Z",
+      "ended_utc": "2026-12-22T20:01:16Z",
+      "exit_status": 0,
+      "command": "/usr/bin/time -l -o .work/python-booknlp/out/dev-lantern-ferry/sandboxed/dev-lantern-ferry.time.txt .work/python-booknlp/.venv/bin/python -I -X utf8 reference/python-booknlp/run_small.py .work/python-booknlp/models reference/python-booknlp/input/dev-lantern-ferry.txt .work/python-booknlp/out/dev-lantern-ferry/sandboxed dev-lantern-ferry",
+      "offline_env": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1",
+      "stdout_log": "reference/python-booknlp/runs/logs/dev-lantern-ferry.sandboxed.stdout.log",
+      "stderr_log": "reference/python-booknlp/runs/logs/dev-lantern-ferry.sandboxed.stderr.log",
+      "stderr_bytes": 0,
+      "time_report": "reference/python-booknlp/runs/logs/dev-lantern-ferry.sandboxed.time.txt"
+    },
+    {
+      "document": "confirm-salt-clerk",
+      "run": "run1",
+      "role": "first process for this document after the final setup.sh (cold-ish: new process, but the OS file cache was already warm from setup's smoke test)",
+      "wall_seconds": 3.01,
+      "user_seconds": 3.22,
+      "sys_seconds": 4.59,
+      "max_rss_bytes": 693321728,
+      "peak_memory_footprint_bytes": 623691120,
+      "instructions_retired": 55696479224,
+      "booknlp_stage_seconds": {
+        "startup": 0.78,
+        "spacy": 0.054,
+        "entities": 0.342,
+        "quotes": 0.0,
+        "attribution": 0.077,
+        "name coref": 0.001,
+        "coref": 0.767,
+        "TOTAL (excl. startup)": 1.242
+      },
+      "words": 660,
+      "started_utc": "2026-12-22T20:07:49Z",
+      "ended_utc": "2026-12-22T20:07:52Z",
+      "exit_status": 0,
+      "command": "/usr/bin/time -l -o .work/python-booknlp/out/confirm-salt-clerk/run1/confirm-salt-clerk.time.txt .work/python-booknlp/.venv/bin/python -I -X utf8 reference/python-booknlp/run_small.py .work/python-booknlp/models reference/python-booknlp/input/confirm-salt-clerk.txt .work/python-booknlp/out/confirm-salt-clerk/run1 confirm-salt-clerk",
+      "offline_env": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1",
+      "stdout_log": "reference/python-booknlp/runs/logs/confirm-salt-clerk.run1.stdout.log",
+      "stderr_log": "reference/python-booknlp/runs/logs/confirm-salt-clerk.run1.stderr.log",
+      "stderr_bytes": 0,
+      "time_report": "reference/python-booknlp/runs/logs/confirm-salt-clerk.run1.time.txt"
+    },
+    {
+      "document": "confirm-salt-clerk",
+      "run": "run2",
+      "role": "immediate repeat (warm process start)",
+      "wall_seconds": 2.99,
+      "user_seconds": 3.16,
+      "sys_seconds": 4.52,
+      "max_rss_bytes": 691535872,
+      "peak_memory_footprint_bytes": 622478728,
+      "instructions_retired": 55233338298,
+      "booknlp_stage_seconds": {
+        "startup": 0.779,
+        "spacy": 0.054,
+        "entities": 0.342,
+        "quotes": 0.0,
+        "attribution": 0.076,
+        "name coref": 0.001,
+        "coref": 0.763,
+        "TOTAL (excl. startup)": 1.238
+      },
+      "words": 660,
+      "started_utc": "2026-12-22T20:07:52Z",
+      "ended_utc": "2026-12-22T20:07:55Z",
+      "exit_status": 0,
+      "command": "/usr/bin/time -l -o .work/python-booknlp/out/confirm-salt-clerk/run2/confirm-salt-clerk.time.txt .work/python-booknlp/.venv/bin/python -I -X utf8 reference/python-booknlp/run_small.py .work/python-booknlp/models reference/python-booknlp/input/confirm-salt-clerk.txt .work/python-booknlp/out/confirm-salt-clerk/run2 confirm-salt-clerk",
+      "offline_env": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1",
+      "stdout_log": "reference/python-booknlp/runs/logs/confirm-salt-clerk.run2.stdout.log",
+      "stderr_log": "reference/python-booknlp/runs/logs/confirm-salt-clerk.run2.stderr.log",
+      "stderr_bytes": 0,
+      "time_report": "reference/python-booknlp/runs/logs/confirm-salt-clerk.run2.time.txt"
+    }
+  ],
+  "offset_check": {
+    "dev-lantern-ferry": {
+      "input": "reference/python-booknlp/input/dev-lantern-ferry.txt",
+      "tokens_file": "reference/python-booknlp/runs/dev-lantern-ferry/dev-lantern-ferry.tokens",
+      "input_utf8_bytes": 3591,
+      "input_code_points_raw": 3472,
+      "input_code_points_translated": 3471,
+      "input_utf16_units_translated": 3472,
+      "carriage_returns": [
+        {
+          "raw_code_point_index": 1141,
+          "line": 19,
+          "followed_by_lf": true
+        }
+      ],
+      "tokens": 805,
+      "match_translated_codepoints": 805,
+      "match_raw_codepoints": 268,
+      "match_utf8_byte_slices": 23,
+      "offset_minus_onset_equals_len_word": 805,
+      "tokens_after_crlf": 537,
+      "tokens_after_crlf_matching_raw_when_shifted_by_crlf_count": 537,
+      "first_raw_mismatch": {
+        "token": 268,
+        "word": "Arrived",
+        "onset": 1142,
+        "offset": 1149,
+        "raw_slice": "\nArrive"
+      },
+      "tokens_whose_utf16_onset_differs_from_codepoint_onset": 770,
+      "mismatches_translated_count": 0
+    },
+    "confirm-salt-clerk": {
+      "input": "reference/python-booknlp/input/confirm-salt-clerk.txt",
+      "tokens_file": "reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.tokens",
+      "input_utf8_bytes": 2925,
+      "input_code_points_raw": 2841,
+      "input_code_points_translated": 2840,
+      "input_utf16_units_translated": 2840,
+      "carriage_returns": [
+        {
+          "raw_code_point_index": 912,
+          "line": 17,
+          "followed_by_lf": true
+        }
+      ],
+      "tokens": 660,
+      "match_translated_codepoints": 660,
+      "match_raw_codepoints": 218,
+      "match_utf8_byte_slices": 42,
+      "offset_minus_onset_equals_len_word": 660,
+      "tokens_after_crlf": 442,
+      "tokens_after_crlf_matching_raw_when_shifted_by_crlf_count": 442,
+      "first_raw_mismatch": {
+        "token": 218,
+        "word": "No",
+        "onset": 913,
+        "offset": 915,
+        "raw_slice": "\nN"
+      },
+      "tokens_whose_utf16_onset_differs_from_codepoint_onset": 0,
+      "mismatches_translated_count": 0
+    }
+  },
+  "warnings_in_logs": [
+    {
+      "log": "reference/python-booknlp/runs/logs/setup-verify-offline.log",
+      "line": "$RUN/.venv/lib/python3.10/site-packages/booknlp/booknlp.py:50: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?"
+    }
+  ]
+}

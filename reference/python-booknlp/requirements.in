@@ -1,0 +1,30 @@
+# Top-level pins for running Python BookNLP 1.0.7 (git 3d900fc) as an isolated reference.
+# Compiled into requirements.lock (exact versions + sha256 hashes) with:
+#   uv pip compile --python "$RUN/.venv/bin/python" --generate-hashes --no-header \
+#       reference/python-booknlp/requirements.in -o reference/python-booknlp/requirements.lock
+#
+# Why these pins:
+#  - transformers < 4.31: BookNLP state_dicts contain bert.embeddings.position_ids; newer
+#    transformers make it a non-persistent buffer and strict load_state_dict fails.
+#  - numpy < 2 for torch 2.1 / spaCy 3.7 binary compatibility.
+#  - setuptools < 70 because BookNLP imports pkg_resources; wheel is needed to build the
+#    editable BookNLP install without build isolation.
+#  - en_core_web_sm must match the spaCy minor version (3.7).
+#  - tensorflow is declared by BookNLP's setup.py but never imported: deliberately omitted
+#    (BookNLP itself is installed with --no-deps).
+#  - typer < 0.13 (added after the first attempt): unconstrained, the resolver picked
+#    typer 0.29.1, which no longer depends on click, and `import spacy` (3.7.5) then fails
+#    with "ModuleNotFoundError: No module named 'click'" (spacy/cli/_util.py imports click).
+#    typer 0.12.x is contemporary with spaCy 3.7.5 and still depends on click.
+torch==2.1.2
+numpy==1.26.4
+transformers==4.30.2
+tokenizers==0.13.3
+huggingface-hub==0.16.4
+safetensors==0.3.3
+spacy==3.7.5
+typer<0.13
+setuptools<70
+wheel
+tqdm
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl

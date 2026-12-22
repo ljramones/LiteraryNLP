@@ -1,0 +1,3 @@
+# The Python BookNLP inputs are the exact bytes of PlainTextExport, including a deliberate CRLF inside
+# a paragraph. BookNlpImport refuses any input whose bytes differ, so git must never normalise them.
+reference/python-booknlp/input/*.txt -text

@@ -1,0 +1,31 @@
+{
+  "input": "reference/python-booknlp/input/confirm-salt-clerk.txt",
+  "tokens_file": "reference/python-booknlp/runs/confirm-salt-clerk/confirm-salt-clerk.tokens",
+  "input_utf8_bytes": 2925,
+  "input_code_points_raw": 2841,
+  "input_code_points_translated": 2840,
+  "input_utf16_units_translated": 2840,
+  "carriage_returns": [
+    {
+      "raw_code_point_index": 912,
+      "line": 17,
+      "followed_by_lf": true
+    }
+  ],
+  "tokens": 660,
+  "match_translated_codepoints": 660,
+  "match_raw_codepoints": 218,
+  "match_utf8_byte_slices": 42,
+  "offset_minus_onset_equals_len_word": 660,
+  "tokens_after_crlf": 442,
+  "tokens_after_crlf_matching_raw_when_shifted_by_crlf_count": 442,
+  "first_raw_mismatch": {
+    "token": 218,
+    "word": "No",
+    "onset": 913,
+    "offset": 915,
+    "raw_slice": "\nN"
+  },
+  "tokens_whose_utf16_onset_differs_from_codepoint_onset": 0,
+  "mismatches_translated": []
+}

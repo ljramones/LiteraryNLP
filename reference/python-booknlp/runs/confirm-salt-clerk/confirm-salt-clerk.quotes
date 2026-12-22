@@ -1,0 +1,17 @@
+quote_start	quote_end	mention_start	mention_end	mention_phrase	char_id	quote
+67	78	64	64	Ines	5	‘ Is there a pilot who will take me back ? ’
+84	100	79	79	Rui	7	‘ Mr. Lind is the only pilot , and he does not sail on Sundays . ’
+160	170	172	172	Greta	10	‘ My husband takes passengers when the weather allows , ’
+174	179	172	172	Greta	10	‘ Oskar is careful . ’
+183	203	180	180	Greta	10	‘ He told me , “ Never cross the bar at low water , ” and he never has . ’
+275	279	280	280	Greta	10	‘ Captain Shore — ’
+283	287	280	280	Greta	10	‘ Is dead , ’
+295	304	289	290	Oskar Lind	12	‘ Lost off the bar these two winters . ’
+346	350	351	351	she	7	‘ Leave it , ’
+354	366	367	367	Oskar	12	‘ I will meet you at the lighthouse on Midsummer Eve , ’
+371	380	367	367	Oskar	12	‘ We will sail on the evening tide . ’
+425	434	436	437	Captain Shore	14	‘ Salt keeps , and so do secrets , ’
+444	454	455	455	he	30	‘ You let them toll the bell for you , ’
+499	509	510	511	Rui Okada	7	‘ Come to the customs shed tomorrow at noon , ’
+515	520	510	511	Rui Okada	7	‘ Bring the ledger . ’
+605	614	615	615	Renée	15	‘ Salt keeps , and so do secrets , ’
