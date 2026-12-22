@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.dynamisengine</groupId>
+        <artifactId>literarynlp-parent</artifactId>
+        <version>0.1.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>literarynlp-eval</artifactId>
+    <name>LiteraryNLP comparison harness</name>
+    <description>Compares the dependency-free core with OpenNLP, spaCy (recorded outputs), LanguageTool, Lucene and
+        JGraphT on the labelled fixtures, and records the evidence behind docs/TOOL-DECISIONS.md. Test-only; never
+        distributed: nothing here is a runtime dependency of the core.</description>
+
+    <properties>
+        <opennlp.version>2.5.14</opennlp.version>
+        <languagetool.version>6.8</languagetool.version>
+        <lucene.version>10.6.1</lucene.version>
+        <jgrapht.version>1.5.3</jgrapht.version>
+        <!-- Where scripts/setup-opennlp-models.sh puts the models; override with -Dliterarynlp.opennlpModels=... -->
+        <literarynlp.opennlpModels>${project.basedir}/../.work/opennlp-models</literarynlp.opennlpModels>
+        <maven.deploy.skip>true</maven.deploy.skip>
+        <maven.install.skip>true</maven.install.skip>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.dynamisengine</groupId>
+            <artifactId>literarynlp</artifactId>
+            <version>0.1.0</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Task 1: OpenNLP sentence detector and tokenizer (Apache-2.0). Models come from
+             scripts/setup-opennlp-models.sh into .work/opennlp-models, never from the build. -->
+        <dependency>
+            <groupId>org.apache.opennlp</groupId>
+            <artifactId>opennlp-tools</artifactId>
+            <version>${opennlp.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Task 3: LanguageTool English (LGPL-2.1+). LanguageTool 6.8 was built against Lucene 5.5.5 for
+             its n-gram index, which this harness never opens; its Lucene jars are excluded so that they
+             cannot shadow Lucene 10 below (lucene-backward-codecs 5.x would register codecs Lucene 10
+             cannot load). Its OpenNLP 1.9.4 is mediated to 2.5.14 by the direct dependency above. -->
+        <dependency>
+            <groupId>org.languagetool</groupId>
+            <artifactId>language-en</artifactId>
+            <version>${languagetool.version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.lucene</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- Task 4: Lucene (Apache-2.0). -->
+        <dependency>
+            <groupId>org.apache.lucene</groupId>
+            <artifactId>lucene-core</artifactId>
+            <version>${lucene.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.lucene</groupId>
+            <artifactId>lucene-analysis-common</artifactId>
+            <version>${lucene.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Task 5: JGraphT (EPL-2.0 or LGPL-2.1+). -->
+        <dependency>
+            <groupId>org.jgrapht</groupId>
+            <artifactId>jgrapht-core</artifactId>
+            <version>${jgrapht.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <testResources>
+            <testResource>
+                <directory>src/test/resources</directory>
+            </testResource>
+        </testResources>
+        <plugins>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Test output (the JSON reports echoed by EvalSupport) goes to target/surefire-reports/*-output.txt;
+                         the reports themselves are in target/eval-reports. -->
+                    <redirectTestOutputToFile>true</redirectTestOutputToFile>
+                    <systemPropertyVariables>
+                        <literarynlp.root>${project.basedir}/..</literarynlp.root>
+                        <literarynlp.fixtures>${project.basedir}/../fixtures</literarynlp.fixtures>
+                        <literarynlp.opennlpModels>${literarynlp.opennlpModels}</literarynlp.opennlpModels>
+                        <literarynlp.peers>${project.basedir}/../..</literarynlp.peers>
+                        <literarynlp.evalReports>${project.build.directory}/eval-reports</literarynlp.evalReports>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

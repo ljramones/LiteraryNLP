@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.dynamisengine</groupId>
+        <artifactId>literarynlp-parent</artifactId>
+        <version>0.1.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>literarynlp-onnx</artifactId>
+    <name>LiteraryNLP ONNX (optional)</name>
+    <description>Optional learned component: a BERT WordPiece tokenizer with exact Hugging Face parity, an
+        all-MiniLM-L6-v2 sentence embedder on ONNX Runtime, and a passage finder that proposes (never
+        confirms) cited candidates for an author's paraphrase. The model is read from a local directory
+        supplied at runtime; no weights are bundled.</description>
+
+    <properties>
+        <!-- Newest ONNX Runtime on Maven Central (2026-11-13); its jar carries the osx-aarch64 native library. -->
+        <onnxruntime.version>1.32.0</onnxruntime.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.dynamisengine</groupId>
+            <artifactId>literarynlp</artifactId>
+            <version>0.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.microsoft.onnxruntime</groupId>
+            <artifactId>onnxruntime</artifactId>
+            <version>${onnxruntime.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- ONNX Runtime loads its JNI library with System.load: allow it without a warning, and
+                         let it extract that library under target/ rather than the system temp directory. -->
+                    <argLine>--enable-native-access=ALL-UNNAMED -Djava.io.tmpdir=${project.build.directory}</argLine>
+                    <!-- One JVM per test class, so the measurement class sees a cold model load. -->
+                    <reuseForks>false</reuseForks>
+                    <systemPropertyVariables>
+                        <literarynlp.fixtures>${project.basedir}/../fixtures</literarynlp.fixtures>
+                        <literarynlp.onnx.reportDir>${project.build.directory}/onnx-reports</literarynlp.onnx.reportDir>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+            <plugin>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals><goal>jar-no-fork</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <quiet>true</quiet>
+                    <doclint>all,-missing</doclint>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals><goal>jar</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

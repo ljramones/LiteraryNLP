@@ -1,0 +1,3535 @@
+{
+ "schema": "literarynlp.eval.spacy-segmentation.v1",
+ "note": "Derived from invented fixture text only. Regenerate with scripts/eval-spacy/run.sh.",
+ "python": "3.10.22",
+ "machine": "arm64",
+ "spacy": "3.7.5",
+ "model": "en_core_web_sm",
+ "modelVersion": "3.7.1",
+ "modelLicense": "MIT",
+ "modelSources": [
+  "OntoNotes 5",
+  "ClearNLP Constituent-to-Dependency Conversion",
+  "WordNet 3.0"
+ ],
+ "inputs": {
+  "fixtures/segmentation/dev.json": "1cc4dffbaa8f87896503ef398980a536c355c78a7d65d005224318448cfcf49e",
+  "fixtures/segmentation/confirmation.json": "86ac3bfd94ba4d3f651cb60db067d2aa313ab2f205a4dc5b8f364bc69900e5a4",
+  "fixtures/dev/lantern-ferry.book.json": "57908c9900ff7b2a2138cca1614f760ca3184d3c059876aafa12996730ba5650",
+  "fixtures/confirmation/salt-clerk.book.json": "04a47d56b8e26e62f720aea31b65c6984d81c781d01b3b112961e6d5ef798e68"
+ },
+ "configs": {
+  "parser": {
+   "pipeline": [
+    "tok2vec",
+    "parser"
+   ],
+   "segmentation": {
+    "dev": [
+     {
+      "id": "S1",
+      "sentences": [
+       "Mr. Hale arrived at noon.",
+       "Mrs. Hale did not."
+      ],
+      "tokens": [
+       "Mr.",
+       "Hale",
+       "arrived",
+       "at",
+       "noon",
+       ".",
+       "Mrs.",
+       "Hale",
+       "did",
+       "not",
+       "."
+      ]
+     },
+     {
+      "id": "S2",
+      "sentences": [
+       "“Come here!”",
+       "she cried.",
+       "Nobody moved."
+      ],
+      "tokens": [
+       "“",
+       "Come",
+       "here",
+       "!",
+       "”",
+       "she",
+       "cried",
+       ".",
+       "Nobody",
+       "moved",
+       "."
+      ]
+     },
+     {
+      "id": "S3",
+      "sentences": [
+       "“Where is he?” asked Mara.",
+       "“Gone.”"
+      ],
+      "tokens": [
+       "“",
+       "Where",
+       "is",
+       "he",
+       "?",
+       "”",
+       "asked",
+       "Mara",
+       ".",
+       "“",
+       "Gone",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S4",
+      "sentences": [
+       "“I only meant—” “I know what you meant,” Mara said."
+      ],
+      "tokens": [
+       "“",
+       "I",
+       "only",
+       "meant",
+       "—",
+       "”",
+       "“",
+       "I",
+       "know",
+       "what",
+       "you",
+       "meant",
+       ",",
+       "”",
+       "Mara",
+       "said",
+       "."
+      ]
+     },
+     {
+      "id": "S5",
+      "sentences": [
+       "“I wonder…” she began, and stopped."
+      ],
+      "tokens": [
+       "“",
+       "I",
+       "wonder",
+       "…",
+       "”",
+       "she",
+       "began",
+       ",",
+       "and",
+       "stopped",
+       "."
+      ]
+     },
+     {
+      "id": "S6",
+      "sentences": [
+       "He waited...",
+       "The door never opened."
+      ],
+      "tokens": [
+       "He",
+       "waited",
+       "...",
+       "The",
+       "door",
+       "never",
+       "opened",
+       "."
+      ]
+     },
+     {
+      "id": "S7",
+      "sentences": [
+       "She said it was nothing... nothing at all."
+      ],
+      "tokens": [
+       "She",
+       "said",
+       "it",
+       "was",
+       "nothing",
+       "...",
+       "nothing",
+       "at",
+       "all",
+       "."
+      ]
+     },
+     {
+      "id": "S8",
+      "sentences": [
+       "Dr. J. R. Abernathy lived on the hill.",
+       "He kept bees."
+      ],
+      "tokens": [
+       "Dr.",
+       "J.",
+       "R.",
+       "Abernathy",
+       "lived",
+       "on",
+       "the",
+       "hill",
+       ".",
+       "He",
+       "kept",
+       "bees",
+       "."
+      ]
+     },
+     {
+      "id": "S9",
+      "sentences": [
+       "The train left at 3 p.m. on Tuesday."
+      ],
+      "tokens": [
+       "The",
+       "train",
+       "left",
+       "at",
+       "3",
+       "p.m.",
+       "on",
+       "Tuesday",
+       "."
+      ]
+     },
+     {
+      "id": "S10",
+      "sentences": [
+       "“Don’t,” said Edith.",
+       "“You’ll wake Father.”"
+      ],
+      "tokens": [
+       "“",
+       "Do",
+       "n’t",
+       ",",
+       "”",
+       "said",
+       "Edith",
+       ".",
+       "“",
+       "You",
+       "’ll",
+       "wake",
+       "Father",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S11",
+      "sentences": [
+       "Mara’s coat was wet.",
+       "The boys’ boots were wetter."
+      ],
+      "tokens": [
+       "Mara",
+       "’s",
+       "coat",
+       "was",
+       "wet",
+       ".",
+       "The",
+       "boys",
+       "’",
+       "boots",
+       "were",
+       "wetter",
+       "."
+      ]
+     },
+     {
+      "id": "S12",
+      "sentences": [
+       "It cost 3.50 shillings.",
+       "She paid it."
+      ],
+      "tokens": [
+       "It",
+       "cost",
+       "3.50",
+       "shillings",
+       ".",
+       "She",
+       "paid",
+       "it",
+       "."
+      ]
+     },
+     {
+      "id": "S13",
+      "sentences": [
+       "“Tell me,” he said, “what you saw.”"
+      ],
+      "tokens": [
+       "“",
+       "Tell",
+       "me",
+       ",",
+       "”",
+       "he",
+       "said",
+       ",",
+       "“",
+       "what",
+       "you",
+       "saw",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S14",
+      "sentences": [
+       "The sign read 月見屋.",
+       "She went in."
+      ],
+      "tokens": [
+       "The",
+       "sign",
+       "read",
+       "月見屋",
+       ".",
+       "She",
+       "went",
+       "in",
+       "."
+      ]
+     },
+     {
+      "id": "S15",
+      "sentences": [
+       "宿は満室だ。仕方がない。"
+      ],
+      "tokens": [
+       "宿は満室だ。仕方がない",
+       "。"
+      ]
+     },
+     {
+      "id": "S16",
+      "sentences": [
+       "She laughed 😀 and left.",
+       "He stayed."
+      ],
+      "tokens": [
+       "She",
+       "laughed",
+       "😀",
+       "and",
+       "left",
+       ".",
+       "He",
+       "stayed",
+       "."
+      ]
+     },
+     {
+      "id": "S17",
+      "sentences": [
+       "Line one ends here\r\nand continues.",
+       "Next sentence."
+      ],
+      "tokens": [
+       "Line",
+       "one",
+       "ends",
+       "here",
+       "and",
+       "continues",
+       ".",
+       "Next",
+       "sentence",
+       "."
+      ]
+     },
+     {
+      "id": "S18",
+      "sentences": [
+       "“Stop!”",
+       "“Why?”",
+       "“Because.”"
+      ],
+      "tokens": [
+       "“",
+       "Stop",
+       "!",
+       "”",
+       "“",
+       "Why",
+       "?",
+       "”",
+       "“",
+       "Because",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S19",
+      "sentences": [
+       "’Tis late, and the fire’s out."
+      ],
+      "tokens": [
+       "’",
+       "Tis",
+       "late",
+       ",",
+       "and",
+       "the",
+       "fire",
+       "’s",
+       "out",
+       "."
+      ]
+     },
+     {
+      "id": "S20",
+      "sentences": [
+       "St. Agnes’ Eve came cold.",
+       "The owl was a-cold."
+      ],
+      "tokens": [
+       "St.",
+       "Agnes",
+       "’",
+       "Eve",
+       "came",
+       "cold",
+       ".",
+       "The",
+       "owl",
+       "was",
+       "a",
+       "-",
+       "cold",
+       "."
+      ]
+     },
+     {
+      "id": "S21",
+      "sentences": [
+       "“Are you—are you sure?”",
+       "“Yes.”"
+      ],
+      "tokens": [
+       "“",
+       "Are",
+       "you",
+       "—",
+       "are",
+       "you",
+       "sure",
+       "?",
+       "”",
+       "“",
+       "Yes",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S22",
+      "sentences": [
+       "He was born in 1801.",
+       "At seventy he still climbed."
+      ],
+      "tokens": [
+       "He",
+       "was",
+       "born",
+       "in",
+       "1801",
+       ".",
+       "At",
+       "seventy",
+       "he",
+       "still",
+       "climbed",
+       "."
+      ]
+     },
+     {
+      "id": "S23",
+      "sentences": [
+       "She whispered, “Go.”",
+       "Then she was gone."
+      ],
+      "tokens": [
+       "She",
+       "whispered",
+       ",",
+       "“",
+       "Go",
+       ".",
+       "”",
+       "Then",
+       "she",
+       "was",
+       "gone",
+       "."
+      ]
+     },
+     {
+      "id": "S24",
+      "sentences": [
+       "The ferryman—if he was a ferryman—said nothing."
+      ],
+      "tokens": [
+       "The",
+       "ferryman",
+       "—",
+       "if",
+       "he",
+       "was",
+       "a",
+       "ferryman",
+       "—",
+       "said",
+       "nothing",
+       "."
+      ]
+     },
+     {
+      "id": "S25",
+      "sentences": [
+       "“Is it you?”",
+       "“It is,” said Tomas."
+      ],
+      "tokens": [
+       "“",
+       "Is",
+       "it",
+       "you",
+       "?",
+       "”",
+       "“",
+       "It",
+       "is",
+       ",",
+       "”",
+       "said",
+       "Tomas",
+       "."
+      ]
+     }
+    ],
+    "confirmation": [
+     {
+      "id": "C1",
+      "sentences": [
+       "Capt. Shore was late.",
+       "Mrs. Lind was not."
+      ],
+      "tokens": [
+       "Capt",
+       ".",
+       "Shore",
+       "was",
+       "late",
+       ".",
+       "Mrs.",
+       "Lind",
+       "was",
+       "not",
+       "."
+      ]
+     },
+     {
+      "id": "C2",
+      "sentences": [
+       "‘Wait!’",
+       "Greta called.",
+       "The boat drifted on."
+      ],
+      "tokens": [
+       "‘",
+       "Wait",
+       "!",
+       "’",
+       "Greta",
+       "called",
+       ".",
+       "The",
+       "boat",
+       "drifted",
+       "on",
+       "."
+      ]
+     },
+     {
+      "id": "C3",
+      "sentences": [
+       "‘Who’s there?’ asked Rui.",
+       "‘Only me.’"
+      ],
+      "tokens": [
+       "‘",
+       "Who",
+       "’s",
+       "there",
+       "?",
+       "’",
+       "asked",
+       "Rui",
+       ".",
+       "‘",
+       "Only",
+       "me",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C4",
+      "sentences": [
+       "‘You can’t—’ ‘I can,’ said Oskar."
+      ],
+      "tokens": [
+       "‘",
+       "You",
+       "ca",
+       "n’t",
+       "—",
+       "’",
+       "‘",
+       "I",
+       "can",
+       ",",
+       "’",
+       "said",
+       "Oskar",
+       "."
+      ]
+     },
+     {
+      "id": "C5",
+      "sentences": [
+       "The wind dropped… and rose again."
+      ],
+      "tokens": [
+       "The",
+       "wind",
+       "dropped",
+       "…",
+       "and",
+       "rose",
+       "again",
+       "."
+      ]
+     },
+     {
+      "id": "C6",
+      "sentences": [
+       "She counted the crates...",
+       "Twelve were missing."
+      ],
+      "tokens": [
+       "She",
+       "counted",
+       "the",
+       "crates",
+       "...",
+       "Twelve",
+       "were",
+       "missing",
+       "."
+      ]
+     },
+     {
+      "id": "C7",
+      "sentences": [
+       "Prof. A. N. Okada wrote the report.",
+       "It was short."
+      ],
+      "tokens": [
+       "Prof.",
+       "A.",
+       "N.",
+       "Okada",
+       "wrote",
+       "the",
+       "report",
+       ".",
+       "It",
+       "was",
+       "short",
+       "."
+      ]
+     },
+     {
+      "id": "C8",
+      "sentences": [
+       "They sailed at 6 a.m. and landed by dusk."
+      ],
+      "tokens": [
+       "They",
+       "sailed",
+       "at",
+       "6",
+       "a.m.",
+       "and",
+       "landed",
+       "by",
+       "dusk",
+       "."
+      ]
+     },
+     {
+      "id": "C9",
+      "sentences": [
+       "‘Don’t touch it,’ said Ines.",
+       "‘It’s hot.’"
+      ],
+      "tokens": [
+       "‘",
+       "Do",
+       "n’t",
+       "touch",
+       "it",
+       ",",
+       "’",
+       "said",
+       "Ines",
+       ".",
+       "‘",
+       "It",
+       "’s",
+       "hot",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C10",
+      "sentences": [
+       "Greta’s oars lay idle.",
+       "The sailors’ wives watched."
+      ],
+      "tokens": [
+       "Greta",
+       "’s",
+       "oars",
+       "lay",
+       "idle",
+       ".",
+       "The",
+       "sailors",
+       "’",
+       "wives",
+       "watched",
+       "."
+      ]
+     },
+     {
+      "id": "C11",
+      "sentences": [
+       "The price was 1.25 pounds.",
+       "Nobody paid."
+      ],
+      "tokens": [
+       "The",
+       "price",
+       "was",
+       "1.25",
+       "pounds",
+       ".",
+       "Nobody",
+       "paid",
+       "."
+      ]
+     },
+     {
+      "id": "C12",
+      "sentences": [
+       "‘Listen,’ she said, ‘to the bell.’"
+      ],
+      "tokens": [
+       "‘",
+       "Listen",
+       ",",
+       "’",
+       "she",
+       "said",
+       ",",
+       "‘",
+       "to",
+       "the",
+       "bell",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C13",
+      "sentences": [
+       "The crate read 塩屋.",
+       "It was empty."
+      ],
+      "tokens": [
+       "The",
+       "crate",
+       "read",
+       "塩屋",
+       ".",
+       "It",
+       "was",
+       "empty",
+       "."
+      ]
+     },
+     {
+      "id": "C14",
+      "sentences": [
+       "港は静かだった。誰もいない。"
+      ],
+      "tokens": [
+       "港は静かだった。誰もいない",
+       "。"
+      ]
+     },
+     {
+      "id": "C15",
+      "sentences": [
+       "He waved ⚓ and grinned.",
+       "She did not."
+      ],
+      "tokens": [
+       "He",
+       "waved",
+       "⚓",
+       "and",
+       "grinned",
+       ".",
+       "She",
+       "did",
+       "not",
+       "."
+      ]
+     },
+     {
+      "id": "C16",
+      "sentences": [
+       "First line\r\nsecond line ends.",
+       "Third."
+      ],
+      "tokens": [
+       "First",
+       "line",
+       "second",
+       "line",
+       "ends",
+       ".",
+       "Third",
+       "."
+      ]
+     },
+     {
+      "id": "C17",
+      "sentences": [
+       "‘No!’",
+       "‘Yes!’",
+       "‘Enough.’"
+      ],
+      "tokens": [
+       "‘",
+       "No",
+       "!",
+       "’",
+       "‘",
+       "Yes",
+       "!",
+       "’",
+       "‘",
+       "Enough",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C18",
+      "sentences": [
+       "’Twas the tide’s fault."
+      ],
+      "tokens": [
+       "’",
+       "Twas",
+       "the",
+       "tide",
+       "’s",
+       "fault",
+       "."
+      ]
+     },
+     {
+      "id": "C19",
+      "sentences": [
+       "Mt. Calder rose behind them.",
+       "Snow capped it."
+      ],
+      "tokens": [
+       "Mt.",
+       "Calder",
+       "rose",
+       "behind",
+       "them",
+       ".",
+       "Snow",
+       "capped",
+       "it",
+       "."
+      ]
+     },
+     {
+      "id": "C20",
+      "sentences": [
+       "‘Is that—is that blood?’",
+       "‘Paint.’"
+      ],
+      "tokens": [
+       "‘",
+       "Is",
+       "that",
+       "—",
+       "is",
+       "that",
+       "blood",
+       "?",
+       "’",
+       "‘",
+       "Paint",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C21",
+      "sentences": [
+       "He said, ‘Go.’",
+       "Then he went."
+      ],
+      "tokens": [
+       "He",
+       "said",
+       ",",
+       "‘",
+       "Go",
+       ".",
+       "’",
+       "Then",
+       "he",
+       "went",
+       "."
+      ]
+     },
+     {
+      "id": "C22",
+      "sentences": [
+       "The pedlar—if he was one—slept."
+      ],
+      "tokens": [
+       "The",
+       "pedlar",
+       "—",
+       "if",
+       "he",
+       "was",
+       "one",
+       "—",
+       "slept",
+       "."
+      ]
+     },
+     {
+      "id": "C23",
+      "sentences": [
+       "In 1868 Greta rowed.",
+       "She was strong."
+      ],
+      "tokens": [
+       "In",
+       "1868",
+       "Greta",
+       "rowed",
+       ".",
+       "She",
+       "was",
+       "strong",
+       "."
+      ]
+     }
+    ]
+   },
+   "stories": {
+    "dev/lantern-ferry": [
+     {
+      "p": "ch1.p1",
+      "sentences": [
+       [
+        0,
+        68
+       ],
+       [
+        69,
+        213
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p2",
+      "sentences": [
+       [
+        0,
+        69
+       ],
+       [
+        70,
+        122
+       ],
+       [
+        123,
+        145
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p3",
+      "sentences": [
+       [
+        0,
+        39
+       ],
+       [
+        40,
+        81
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p4",
+      "sentences": [
+       [
+        0,
+        70
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p5",
+      "sentences": [
+       [
+        0,
+        44
+       ],
+       [
+        45,
+        138
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p6",
+      "sentences": [
+       [
+        0,
+        33
+       ],
+       [
+        34,
+        46
+       ],
+       [
+        47,
+        96
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p7",
+      "sentences": [
+       [
+        0,
+        42
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p8",
+      "sentences": [
+       [
+        0,
+        20
+       ],
+       [
+        21,
+        79
+       ],
+       [
+        80,
+        102
+       ],
+       [
+        103,
+        130
+       ],
+       [
+        131,
+        203
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p9",
+      "sentences": [
+       [
+        0,
+        74
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p11",
+      "sentences": [
+       [
+        0,
+        79
+       ],
+       [
+        80,
+        109
+       ],
+       [
+        110,
+        133
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p1",
+      "sentences": [
+       [
+        0,
+        48
+       ],
+       [
+        49,
+        125
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p2",
+      "sentences": [
+       [
+        0,
+        132
+       ],
+       [
+        133,
+        183
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p3",
+      "sentences": [
+       [
+        0,
+        42
+       ],
+       [
+        43,
+        79
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p4",
+      "sentences": [
+       [
+        0,
+        22
+       ],
+       [
+        23,
+        34
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p5",
+      "sentences": [
+       [
+        0,
+        34
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p6",
+      "sentences": [
+       [
+        0,
+        24
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p7",
+      "sentences": [
+       [
+        0,
+        34
+       ],
+       [
+        35,
+        95
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p8",
+      "sentences": [
+       [
+        0,
+        76
+       ],
+       [
+        77,
+        99
+       ],
+       [
+        100,
+        170
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p9",
+      "sentences": [
+       [
+        0,
+        74
+       ],
+       [
+        75,
+        112
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p10",
+      "sentences": [
+       [
+        0,
+        93
+       ],
+       [
+        94,
+        114
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p1",
+      "sentences": [
+       [
+        0,
+        96
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p2",
+      "sentences": [
+       [
+        0,
+        32
+       ],
+       [
+        33,
+        101
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p3",
+      "sentences": [
+       [
+        0,
+        63
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p4",
+      "sentences": [
+       [
+        0,
+        10
+       ],
+       [
+        11,
+        23
+       ],
+       [
+        24,
+        62
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p5",
+      "sentences": [
+       [
+        0,
+        84
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p6",
+      "sentences": [
+       [
+        0,
+        70
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p7",
+      "sentences": [
+       [
+        0,
+        29
+       ],
+       [
+        30,
+        124
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p8",
+      "sentences": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        95
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p1",
+      "sentences": [
+       [
+        0,
+        29
+       ],
+       [
+        30,
+        125
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p2",
+      "sentences": [
+       [
+        0,
+        34
+       ],
+       [
+        35,
+        77
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p3",
+      "sentences": [
+       [
+        0,
+        44
+       ],
+       [
+        45,
+        66
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p4",
+      "sentences": [
+       [
+        0,
+        28
+       ],
+       [
+        29,
+        47
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p5",
+      "sentences": [
+       [
+        0,
+        43
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p6",
+      "sentences": [
+       [
+        0,
+        73
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p8",
+      "sentences": [
+       [
+        0,
+        113
+       ]
+      ]
+     }
+    ],
+    "confirmation/salt-clerk": [
+     {
+      "p": "c1.p1",
+      "sentences": [
+       [
+        0,
+        123
+       ]
+      ]
+     },
+     {
+      "p": "c1.p2",
+      "sentences": [
+       [
+        0,
+        100
+       ],
+       [
+        101,
+        149
+       ]
+      ]
+     },
+     {
+      "p": "c1.p3",
+      "sentences": [
+       [
+        0,
+        53
+       ]
+      ]
+     },
+     {
+      "p": "c1.p4",
+      "sentences": [
+       [
+        0,
+        19
+       ],
+       [
+        20,
+        82
+       ]
+      ]
+     },
+     {
+      "p": "c1.p5",
+      "sentences": [
+       [
+        0,
+        95
+       ],
+       [
+        96,
+        122
+       ]
+      ]
+     },
+     {
+      "p": "c1.p6",
+      "sentences": [
+       [
+        0,
+        77
+       ],
+       [
+        78,
+        139
+       ]
+      ]
+     },
+     {
+      "p": "c1.p7",
+      "sentences": [
+       [
+        0,
+        66
+       ],
+       [
+        67,
+        86
+       ]
+      ]
+     },
+     {
+      "p": "c1.p8",
+      "sentences": [
+       [
+        0,
+        79
+       ]
+      ]
+     },
+     {
+      "p": "c1.p10",
+      "sentences": [
+       [
+        0,
+        63
+       ],
+       [
+        65,
+        87
+       ],
+       [
+        88,
+        110
+       ]
+      ]
+     },
+     {
+      "p": "c2.p1",
+      "sentences": [
+       [
+        0,
+        55
+       ],
+       [
+        56,
+        95
+       ]
+      ]
+     },
+     {
+      "p": "c2.p2",
+      "sentences": [
+       [
+        0,
+        55
+       ],
+       [
+        56,
+        112
+       ]
+      ]
+     },
+     {
+      "p": "c2.p3",
+      "sentences": [
+       [
+        0,
+        29
+       ],
+       [
+        30,
+        74
+       ],
+       [
+        75,
+        112
+       ]
+      ]
+     },
+     {
+      "p": "c2.p4",
+      "sentences": [
+       [
+        0,
+        78
+       ],
+       [
+        79,
+        132
+       ]
+      ]
+     },
+     {
+      "p": "c2.p5",
+      "sentences": [
+       [
+        0,
+        70
+       ],
+       [
+        71,
+        92
+       ]
+      ]
+     },
+     {
+      "p": "c2.p6",
+      "sentences": [
+       [
+        0,
+        74
+       ],
+       [
+        75,
+        110
+       ]
+      ]
+     },
+     {
+      "p": "c2.p7",
+      "sentences": [
+       [
+        0,
+        75
+       ]
+      ]
+     },
+     {
+      "p": "c3.p1",
+      "sentences": [
+       [
+        0,
+        50
+       ],
+       [
+        51,
+        115
+       ]
+      ]
+     },
+     {
+      "p": "c3.p2",
+      "sentences": [
+       [
+        0,
+        52
+       ]
+      ]
+     },
+     {
+      "p": "c3.p3",
+      "sentences": [
+       [
+        0,
+        22
+       ],
+       [
+        23,
+        69
+       ]
+      ]
+     },
+     {
+      "p": "c3.p4",
+      "sentences": [
+       [
+        0,
+        28
+       ],
+       [
+        29,
+        93
+       ]
+      ]
+     },
+     {
+      "p": "c3.p5",
+      "sentences": [
+       [
+        0,
+        27
+       ],
+       [
+        28,
+        80
+       ]
+      ]
+     },
+     {
+      "p": "c3.p6",
+      "sentences": [
+       [
+        0,
+        65
+       ],
+       [
+        66,
+        85
+       ]
+      ]
+     },
+     {
+      "p": "c3.p7",
+      "sentences": [
+       [
+        0,
+        55
+       ]
+      ]
+     },
+     {
+      "p": "c4.p1",
+      "sentences": [
+       [
+        0,
+        60
+       ]
+      ]
+     },
+     {
+      "p": "c4.p2",
+      "sentences": [
+       [
+        0,
+        103
+       ]
+      ]
+     },
+     {
+      "p": "c4.p3",
+      "sentences": [
+       [
+        0,
+        66
+       ]
+      ]
+     },
+     {
+      "p": "c4.p4",
+      "sentences": [
+       [
+        0,
+        27
+       ],
+       [
+        28,
+        94
+       ]
+      ]
+     },
+     {
+      "p": "c4.p5",
+      "sentences": [
+       [
+        0,
+        74
+       ]
+      ]
+     },
+     {
+      "p": "c4.p6",
+      "sentences": [
+       [
+        0,
+        41
+       ],
+       [
+        42,
+        84
+       ]
+      ]
+     },
+     {
+      "p": "c4.p8",
+      "sentences": [
+       [
+        0,
+        81
+       ]
+      ]
+     }
+    ]
+   },
+   "timing": {
+    "modelLoadMs": 131.0,
+    "storyParagraphs": 65,
+    "storyCharacters": 6185,
+    "bestOfFivePassMs": 130.09
+   },
+   "identicalToFullPipeline": true
+  },
+  "senter": {
+   "pipeline": [
+    "tok2vec",
+    "senter"
+   ],
+   "segmentation": {
+    "dev": [
+     {
+      "id": "S1",
+      "sentences": [
+       "Mr. Hale arrived at noon.",
+       "Mrs. Hale did not."
+      ],
+      "tokens": [
+       "Mr.",
+       "Hale",
+       "arrived",
+       "at",
+       "noon",
+       ".",
+       "Mrs.",
+       "Hale",
+       "did",
+       "not",
+       "."
+      ]
+     },
+     {
+      "id": "S2",
+      "sentences": [
+       "“Come here!”",
+       "she cried.",
+       "Nobody moved."
+      ],
+      "tokens": [
+       "“",
+       "Come",
+       "here",
+       "!",
+       "”",
+       "she",
+       "cried",
+       ".",
+       "Nobody",
+       "moved",
+       "."
+      ]
+     },
+     {
+      "id": "S3",
+      "sentences": [
+       "“Where is he?” asked Mara.",
+       "“Gone.”"
+      ],
+      "tokens": [
+       "“",
+       "Where",
+       "is",
+       "he",
+       "?",
+       "”",
+       "asked",
+       "Mara",
+       ".",
+       "“",
+       "Gone",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S4",
+      "sentences": [
+       "“I only meant—” “I know what you meant,” Mara said."
+      ],
+      "tokens": [
+       "“",
+       "I",
+       "only",
+       "meant",
+       "—",
+       "”",
+       "“",
+       "I",
+       "know",
+       "what",
+       "you",
+       "meant",
+       ",",
+       "”",
+       "Mara",
+       "said",
+       "."
+      ]
+     },
+     {
+      "id": "S5",
+      "sentences": [
+       "“I wonder…” she began, and stopped."
+      ],
+      "tokens": [
+       "“",
+       "I",
+       "wonder",
+       "…",
+       "”",
+       "she",
+       "began",
+       ",",
+       "and",
+       "stopped",
+       "."
+      ]
+     },
+     {
+      "id": "S6",
+      "sentences": [
+       "He waited...",
+       "The door never opened."
+      ],
+      "tokens": [
+       "He",
+       "waited",
+       "...",
+       "The",
+       "door",
+       "never",
+       "opened",
+       "."
+      ]
+     },
+     {
+      "id": "S7",
+      "sentences": [
+       "She said it was nothing... nothing at all."
+      ],
+      "tokens": [
+       "She",
+       "said",
+       "it",
+       "was",
+       "nothing",
+       "...",
+       "nothing",
+       "at",
+       "all",
+       "."
+      ]
+     },
+     {
+      "id": "S8",
+      "sentences": [
+       "Dr. J. R. Abernathy lived on the hill.",
+       "He kept bees."
+      ],
+      "tokens": [
+       "Dr.",
+       "J.",
+       "R.",
+       "Abernathy",
+       "lived",
+       "on",
+       "the",
+       "hill",
+       ".",
+       "He",
+       "kept",
+       "bees",
+       "."
+      ]
+     },
+     {
+      "id": "S9",
+      "sentences": [
+       "The train left at 3 p.m. on Tuesday."
+      ],
+      "tokens": [
+       "The",
+       "train",
+       "left",
+       "at",
+       "3",
+       "p.m.",
+       "on",
+       "Tuesday",
+       "."
+      ]
+     },
+     {
+      "id": "S10",
+      "sentences": [
+       "“Don’t,” said Edith.",
+       "“You’ll wake Father.”"
+      ],
+      "tokens": [
+       "“",
+       "Do",
+       "n’t",
+       ",",
+       "”",
+       "said",
+       "Edith",
+       ".",
+       "“",
+       "You",
+       "’ll",
+       "wake",
+       "Father",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S11",
+      "sentences": [
+       "Mara’s coat was wet.",
+       "The boys’ boots were wetter."
+      ],
+      "tokens": [
+       "Mara",
+       "’s",
+       "coat",
+       "was",
+       "wet",
+       ".",
+       "The",
+       "boys",
+       "’",
+       "boots",
+       "were",
+       "wetter",
+       "."
+      ]
+     },
+     {
+      "id": "S12",
+      "sentences": [
+       "It cost 3.50 shillings.",
+       "She paid it."
+      ],
+      "tokens": [
+       "It",
+       "cost",
+       "3.50",
+       "shillings",
+       ".",
+       "She",
+       "paid",
+       "it",
+       "."
+      ]
+     },
+     {
+      "id": "S13",
+      "sentences": [
+       "“Tell me,” he said, “what you saw.”"
+      ],
+      "tokens": [
+       "“",
+       "Tell",
+       "me",
+       ",",
+       "”",
+       "he",
+       "said",
+       ",",
+       "“",
+       "what",
+       "you",
+       "saw",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S14",
+      "sentences": [
+       "The sign read 月見屋.",
+       "She went in."
+      ],
+      "tokens": [
+       "The",
+       "sign",
+       "read",
+       "月見屋",
+       ".",
+       "She",
+       "went",
+       "in",
+       "."
+      ]
+     },
+     {
+      "id": "S15",
+      "sentences": [
+       "宿は満室だ。仕方がない。"
+      ],
+      "tokens": [
+       "宿は満室だ。仕方がない",
+       "。"
+      ]
+     },
+     {
+      "id": "S16",
+      "sentences": [
+       "She laughed 😀 and left.",
+       "He stayed."
+      ],
+      "tokens": [
+       "She",
+       "laughed",
+       "😀",
+       "and",
+       "left",
+       ".",
+       "He",
+       "stayed",
+       "."
+      ]
+     },
+     {
+      "id": "S17",
+      "sentences": [
+       "Line one ends here\r\nand continues.",
+       "Next sentence."
+      ],
+      "tokens": [
+       "Line",
+       "one",
+       "ends",
+       "here",
+       "and",
+       "continues",
+       ".",
+       "Next",
+       "sentence",
+       "."
+      ]
+     },
+     {
+      "id": "S18",
+      "sentences": [
+       "“Stop!”",
+       "“Why?” “Because.”"
+      ],
+      "tokens": [
+       "“",
+       "Stop",
+       "!",
+       "”",
+       "“",
+       "Why",
+       "?",
+       "”",
+       "“",
+       "Because",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S19",
+      "sentences": [
+       "’Tis late, and the fire’s out."
+      ],
+      "tokens": [
+       "’",
+       "Tis",
+       "late",
+       ",",
+       "and",
+       "the",
+       "fire",
+       "’s",
+       "out",
+       "."
+      ]
+     },
+     {
+      "id": "S20",
+      "sentences": [
+       "St. Agnes’ Eve came cold.",
+       "The owl was a-cold."
+      ],
+      "tokens": [
+       "St.",
+       "Agnes",
+       "’",
+       "Eve",
+       "came",
+       "cold",
+       ".",
+       "The",
+       "owl",
+       "was",
+       "a",
+       "-",
+       "cold",
+       "."
+      ]
+     },
+     {
+      "id": "S21",
+      "sentences": [
+       "“Are you—are you sure?”",
+       "“Yes.”"
+      ],
+      "tokens": [
+       "“",
+       "Are",
+       "you",
+       "—",
+       "are",
+       "you",
+       "sure",
+       "?",
+       "”",
+       "“",
+       "Yes",
+       ".",
+       "”"
+      ]
+     },
+     {
+      "id": "S22",
+      "sentences": [
+       "He was born in 1801.",
+       "At seventy he still climbed."
+      ],
+      "tokens": [
+       "He",
+       "was",
+       "born",
+       "in",
+       "1801",
+       ".",
+       "At",
+       "seventy",
+       "he",
+       "still",
+       "climbed",
+       "."
+      ]
+     },
+     {
+      "id": "S23",
+      "sentences": [
+       "She whispered, “Go.”",
+       "Then she was gone."
+      ],
+      "tokens": [
+       "She",
+       "whispered",
+       ",",
+       "“",
+       "Go",
+       ".",
+       "”",
+       "Then",
+       "she",
+       "was",
+       "gone",
+       "."
+      ]
+     },
+     {
+      "id": "S24",
+      "sentences": [
+       "The ferryman—if he was a ferryman—said nothing."
+      ],
+      "tokens": [
+       "The",
+       "ferryman",
+       "—",
+       "if",
+       "he",
+       "was",
+       "a",
+       "ferryman",
+       "—",
+       "said",
+       "nothing",
+       "."
+      ]
+     },
+     {
+      "id": "S25",
+      "sentences": [
+       "“Is it you?”",
+       "“It is,” said Tomas."
+      ],
+      "tokens": [
+       "“",
+       "Is",
+       "it",
+       "you",
+       "?",
+       "”",
+       "“",
+       "It",
+       "is",
+       ",",
+       "”",
+       "said",
+       "Tomas",
+       "."
+      ]
+     }
+    ],
+    "confirmation": [
+     {
+      "id": "C1",
+      "sentences": [
+       "Capt.",
+       "Shore was late.",
+       "Mrs. Lind was not."
+      ],
+      "tokens": [
+       "Capt",
+       ".",
+       "Shore",
+       "was",
+       "late",
+       ".",
+       "Mrs.",
+       "Lind",
+       "was",
+       "not",
+       "."
+      ]
+     },
+     {
+      "id": "C2",
+      "sentences": [
+       "‘Wait!’",
+       "Greta called.",
+       "The boat drifted on."
+      ],
+      "tokens": [
+       "‘",
+       "Wait",
+       "!",
+       "’",
+       "Greta",
+       "called",
+       ".",
+       "The",
+       "boat",
+       "drifted",
+       "on",
+       "."
+      ]
+     },
+     {
+      "id": "C3",
+      "sentences": [
+       "‘Who’s there?’ asked Rui. ‘Only me.’"
+      ],
+      "tokens": [
+       "‘",
+       "Who",
+       "’s",
+       "there",
+       "?",
+       "’",
+       "asked",
+       "Rui",
+       ".",
+       "‘",
+       "Only",
+       "me",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C4",
+      "sentences": [
+       "‘You can’t—’ ‘I can,’ said Oskar."
+      ],
+      "tokens": [
+       "‘",
+       "You",
+       "ca",
+       "n’t",
+       "—",
+       "’",
+       "‘",
+       "I",
+       "can",
+       ",",
+       "’",
+       "said",
+       "Oskar",
+       "."
+      ]
+     },
+     {
+      "id": "C5",
+      "sentences": [
+       "The wind dropped… and rose again."
+      ],
+      "tokens": [
+       "The",
+       "wind",
+       "dropped",
+       "…",
+       "and",
+       "rose",
+       "again",
+       "."
+      ]
+     },
+     {
+      "id": "C6",
+      "sentences": [
+       "She counted the crates...",
+       "Twelve were missing."
+      ],
+      "tokens": [
+       "She",
+       "counted",
+       "the",
+       "crates",
+       "...",
+       "Twelve",
+       "were",
+       "missing",
+       "."
+      ]
+     },
+     {
+      "id": "C7",
+      "sentences": [
+       "Prof. A. N. Okada wrote the report.",
+       "It was short."
+      ],
+      "tokens": [
+       "Prof.",
+       "A.",
+       "N.",
+       "Okada",
+       "wrote",
+       "the",
+       "report",
+       ".",
+       "It",
+       "was",
+       "short",
+       "."
+      ]
+     },
+     {
+      "id": "C8",
+      "sentences": [
+       "They sailed at 6 a.m. and landed by dusk."
+      ],
+      "tokens": [
+       "They",
+       "sailed",
+       "at",
+       "6",
+       "a.m.",
+       "and",
+       "landed",
+       "by",
+       "dusk",
+       "."
+      ]
+     },
+     {
+      "id": "C9",
+      "sentences": [
+       "‘Don’t touch it,’ said Ines.",
+       "‘It’s hot.’"
+      ],
+      "tokens": [
+       "‘",
+       "Do",
+       "n’t",
+       "touch",
+       "it",
+       ",",
+       "’",
+       "said",
+       "Ines",
+       ".",
+       "‘",
+       "It",
+       "’s",
+       "hot",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C10",
+      "sentences": [
+       "Greta’s oars lay idle.",
+       "The sailors’ wives watched."
+      ],
+      "tokens": [
+       "Greta",
+       "’s",
+       "oars",
+       "lay",
+       "idle",
+       ".",
+       "The",
+       "sailors",
+       "’",
+       "wives",
+       "watched",
+       "."
+      ]
+     },
+     {
+      "id": "C11",
+      "sentences": [
+       "The price was 1.25 pounds.",
+       "Nobody paid."
+      ],
+      "tokens": [
+       "The",
+       "price",
+       "was",
+       "1.25",
+       "pounds",
+       ".",
+       "Nobody",
+       "paid",
+       "."
+      ]
+     },
+     {
+      "id": "C12",
+      "sentences": [
+       "‘Listen,’ she said, ‘to the bell.’"
+      ],
+      "tokens": [
+       "‘",
+       "Listen",
+       ",",
+       "’",
+       "she",
+       "said",
+       ",",
+       "‘",
+       "to",
+       "the",
+       "bell",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C13",
+      "sentences": [
+       "The crate read 塩屋.",
+       "It was empty."
+      ],
+      "tokens": [
+       "The",
+       "crate",
+       "read",
+       "塩屋",
+       ".",
+       "It",
+       "was",
+       "empty",
+       "."
+      ]
+     },
+     {
+      "id": "C14",
+      "sentences": [
+       "港は静かだった。誰もいない。"
+      ],
+      "tokens": [
+       "港は静かだった。誰もいない",
+       "。"
+      ]
+     },
+     {
+      "id": "C15",
+      "sentences": [
+       "He waved ⚓ and grinned.",
+       "She did not."
+      ],
+      "tokens": [
+       "He",
+       "waved",
+       "⚓",
+       "and",
+       "grinned",
+       ".",
+       "She",
+       "did",
+       "not",
+       "."
+      ]
+     },
+     {
+      "id": "C16",
+      "sentences": [
+       "First line\r\nsecond line ends.",
+       "Third."
+      ],
+      "tokens": [
+       "First",
+       "line",
+       "second",
+       "line",
+       "ends",
+       ".",
+       "Third",
+       "."
+      ]
+     },
+     {
+      "id": "C17",
+      "sentences": [
+       "‘No!’",
+       "‘Yes!’",
+       "‘Enough.’"
+      ],
+      "tokens": [
+       "‘",
+       "No",
+       "!",
+       "’",
+       "‘",
+       "Yes",
+       "!",
+       "’",
+       "‘",
+       "Enough",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C18",
+      "sentences": [
+       "’Twas the tide’s fault."
+      ],
+      "tokens": [
+       "’",
+       "Twas",
+       "the",
+       "tide",
+       "’s",
+       "fault",
+       "."
+      ]
+     },
+     {
+      "id": "C19",
+      "sentences": [
+       "Mt. Calder rose behind them.",
+       "Snow capped it."
+      ],
+      "tokens": [
+       "Mt.",
+       "Calder",
+       "rose",
+       "behind",
+       "them",
+       ".",
+       "Snow",
+       "capped",
+       "it",
+       "."
+      ]
+     },
+     {
+      "id": "C20",
+      "sentences": [
+       "‘Is that—is that blood?’",
+       "‘Paint.’"
+      ],
+      "tokens": [
+       "‘",
+       "Is",
+       "that",
+       "—",
+       "is",
+       "that",
+       "blood",
+       "?",
+       "’",
+       "‘",
+       "Paint",
+       ".",
+       "’"
+      ]
+     },
+     {
+      "id": "C21",
+      "sentences": [
+       "He said, ‘Go.’",
+       "Then he went."
+      ],
+      "tokens": [
+       "He",
+       "said",
+       ",",
+       "‘",
+       "Go",
+       ".",
+       "’",
+       "Then",
+       "he",
+       "went",
+       "."
+      ]
+     },
+     {
+      "id": "C22",
+      "sentences": [
+       "The pedlar—if he was one—slept."
+      ],
+      "tokens": [
+       "The",
+       "pedlar",
+       "—",
+       "if",
+       "he",
+       "was",
+       "one",
+       "—",
+       "slept",
+       "."
+      ]
+     },
+     {
+      "id": "C23",
+      "sentences": [
+       "In 1868 Greta rowed.",
+       "She was strong."
+      ],
+      "tokens": [
+       "In",
+       "1868",
+       "Greta",
+       "rowed",
+       ".",
+       "She",
+       "was",
+       "strong",
+       "."
+      ]
+     }
+    ]
+   },
+   "stories": {
+    "dev/lantern-ferry": [
+     {
+      "p": "ch1.p1",
+      "sentences": [
+       [
+        0,
+        68
+       ],
+       [
+        69,
+        213
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p2",
+      "sentences": [
+       [
+        0,
+        69
+       ],
+       [
+        70,
+        122
+       ],
+       [
+        123,
+        145
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p3",
+      "sentences": [
+       [
+        0,
+        39
+       ],
+       [
+        40,
+        81
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p4",
+      "sentences": [
+       [
+        0,
+        70
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p5",
+      "sentences": [
+       [
+        0,
+        44
+       ],
+       [
+        45,
+        138
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p6",
+      "sentences": [
+       [
+        0,
+        46
+       ],
+       [
+        47,
+        96
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p7",
+      "sentences": [
+       [
+        0,
+        42
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p8",
+      "sentences": [
+       [
+        0,
+        20
+       ],
+       [
+        21,
+        79
+       ],
+       [
+        80,
+        102
+       ],
+       [
+        103,
+        130
+       ],
+       [
+        131,
+        203
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p9",
+      "sentences": [
+       [
+        0,
+        74
+       ]
+      ]
+     },
+     {
+      "p": "ch1.p11",
+      "sentences": [
+       [
+        0,
+        79
+       ],
+       [
+        80,
+        109
+       ],
+       [
+        110,
+        133
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p1",
+      "sentences": [
+       [
+        0,
+        48
+       ],
+       [
+        49,
+        125
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p2",
+      "sentences": [
+       [
+        0,
+        132
+       ],
+       [
+        133,
+        183
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p3",
+      "sentences": [
+       [
+        0,
+        42
+       ],
+       [
+        43,
+        79
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p4",
+      "sentences": [
+       [
+        0,
+        22
+       ],
+       [
+        23,
+        34
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p5",
+      "sentences": [
+       [
+        0,
+        34
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p6",
+      "sentences": [
+       [
+        0,
+        24
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p7",
+      "sentences": [
+       [
+        0,
+        34
+       ],
+       [
+        35,
+        95
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p8",
+      "sentences": [
+       [
+        0,
+        76
+       ],
+       [
+        77,
+        99
+       ],
+       [
+        100,
+        170
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p9",
+      "sentences": [
+       [
+        0,
+        74
+       ],
+       [
+        75,
+        112
+       ]
+      ]
+     },
+     {
+      "p": "ch2.p10",
+      "sentences": [
+       [
+        0,
+        93
+       ],
+       [
+        94,
+        114
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p1",
+      "sentences": [
+       [
+        0,
+        96
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p2",
+      "sentences": [
+       [
+        0,
+        32
+       ],
+       [
+        33,
+        101
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p3",
+      "sentences": [
+       [
+        0,
+        63
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p4",
+      "sentences": [
+       [
+        0,
+        23
+       ],
+       [
+        24,
+        62
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p5",
+      "sentences": [
+       [
+        0,
+        84
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p6",
+      "sentences": [
+       [
+        0,
+        70
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p7",
+      "sentences": [
+       [
+        0,
+        29
+       ],
+       [
+        30,
+        124
+       ]
+      ]
+     },
+     {
+      "p": "ch3.p8",
+      "sentences": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        95
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p1",
+      "sentences": [
+       [
+        0,
+        29
+       ],
+       [
+        30,
+        125
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p2",
+      "sentences": [
+       [
+        0,
+        34
+       ],
+       [
+        35,
+        77
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p3",
+      "sentences": [
+       [
+        0,
+        44
+       ],
+       [
+        45,
+        66
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p4",
+      "sentences": [
+       [
+        0,
+        28
+       ],
+       [
+        29,
+        47
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p5",
+      "sentences": [
+       [
+        0,
+        43
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p6",
+      "sentences": [
+       [
+        0,
+        73
+       ]
+      ]
+     },
+     {
+      "p": "ch4.p8",
+      "sentences": [
+       [
+        0,
+        113
+       ]
+      ]
+     }
+    ],
+    "confirmation/salt-clerk": [
+     {
+      "p": "c1.p1",
+      "sentences": [
+       [
+        0,
+        123
+       ]
+      ]
+     },
+     {
+      "p": "c1.p2",
+      "sentences": [
+       [
+        0,
+        100
+       ],
+       [
+        101,
+        149
+       ]
+      ]
+     },
+     {
+      "p": "c1.p3",
+      "sentences": [
+       [
+        0,
+        53
+       ]
+      ]
+     },
+     {
+      "p": "c1.p4",
+      "sentences": [
+       [
+        0,
+        19
+       ],
+       [
+        20,
+        82
+       ]
+      ]
+     },
+     {
+      "p": "c1.p5",
+      "sentences": [
+       [
+        0,
+        95
+       ],
+       [
+        96,
+        122
+       ]
+      ]
+     },
+     {
+      "p": "c1.p6",
+      "sentences": [
+       [
+        0,
+        77
+       ],
+       [
+        78,
+        139
+       ]
+      ]
+     },
+     {
+      "p": "c1.p7",
+      "sentences": [
+       [
+        0,
+        66
+       ],
+       [
+        67,
+        86
+       ]
+      ]
+     },
+     {
+      "p": "c1.p8",
+      "sentences": [
+       [
+        0,
+        79
+       ]
+      ]
+     },
+     {
+      "p": "c1.p10",
+      "sentences": [
+       [
+        0,
+        87
+       ],
+       [
+        88,
+        110
+       ]
+      ]
+     },
+     {
+      "p": "c2.p1",
+      "sentences": [
+       [
+        0,
+        55
+       ],
+       [
+        56,
+        95
+       ]
+      ]
+     },
+     {
+      "p": "c2.p2",
+      "sentences": [
+       [
+        0,
+        55
+       ],
+       [
+        56,
+        112
+       ]
+      ]
+     },
+     {
+      "p": "c2.p3",
+      "sentences": [
+       [
+        0,
+        29
+       ],
+       [
+        30,
+        74
+       ],
+       [
+        75,
+        112
+       ]
+      ]
+     },
+     {
+      "p": "c2.p4",
+      "sentences": [
+       [
+        0,
+        78
+       ],
+       [
+        79,
+        132
+       ]
+      ]
+     },
+     {
+      "p": "c2.p5",
+      "sentences": [
+       [
+        0,
+        70
+       ],
+       [
+        71,
+        92
+       ]
+      ]
+     },
+     {
+      "p": "c2.p6",
+      "sentences": [
+       [
+        0,
+        74
+       ],
+       [
+        75,
+        110
+       ]
+      ]
+     },
+     {
+      "p": "c2.p7",
+      "sentences": [
+       [
+        0,
+        75
+       ]
+      ]
+     },
+     {
+      "p": "c3.p1",
+      "sentences": [
+       [
+        0,
+        50
+       ],
+       [
+        51,
+        115
+       ]
+      ]
+     },
+     {
+      "p": "c3.p2",
+      "sentences": [
+       [
+        0,
+        52
+       ]
+      ]
+     },
+     {
+      "p": "c3.p3",
+      "sentences": [
+       [
+        0,
+        22
+       ],
+       [
+        23,
+        69
+       ]
+      ]
+     },
+     {
+      "p": "c3.p4",
+      "sentences": [
+       [
+        0,
+        28
+       ],
+       [
+        29,
+        93
+       ]
+      ]
+     },
+     {
+      "p": "c3.p5",
+      "sentences": [
+       [
+        0,
+        27
+       ],
+       [
+        28,
+        80
+       ]
+      ]
+     },
+     {
+      "p": "c3.p6",
+      "sentences": [
+       [
+        0,
+        65
+       ],
+       [
+        66,
+        85
+       ]
+      ]
+     },
+     {
+      "p": "c3.p7",
+      "sentences": [
+       [
+        0,
+        55
+       ]
+      ]
+     },
+     {
+      "p": "c4.p1",
+      "sentences": [
+       [
+        0,
+        60
+       ]
+      ]
+     },
+     {
+      "p": "c4.p2",
+      "sentences": [
+       [
+        0,
+        103
+       ]
+      ]
+     },
+     {
+      "p": "c4.p3",
+      "sentences": [
+       [
+        0,
+        66
+       ]
+      ]
+     },
+     {
+      "p": "c4.p4",
+      "sentences": [
+       [
+        0,
+        27
+       ],
+       [
+        28,
+        94
+       ]
+      ]
+     },
+     {
+      "p": "c4.p5",
+      "sentences": [
+       [
+        0,
+        74
+       ]
+      ]
+     },
+     {
+      "p": "c4.p6",
+      "sentences": [
+       [
+        0,
+        41
+       ],
+       [
+        42,
+        84
+       ]
+      ]
+     },
+     {
+      "p": "c4.p8",
+      "sentences": [
+       [
+        0,
+        81
+       ]
+      ]
+     }
+    ]
+   },
+   "timing": {
+    "modelLoadMs": 109.9,
+    "storyParagraphs": 65,
+    "storyCharacters": 6185,
+    "bestOfFivePassMs": 107.47
+   }
+  }
+ }
+}

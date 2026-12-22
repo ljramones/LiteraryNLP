@@ -1,0 +1,7 @@
+# Pinned parity tooling for literarynlp-onnx; resolved into requirements.lock (with hashes) by
+# scripts/setup-onnx-parity.sh --lock.
+# tokenizers stays on 0.x: the 1.0.0 Python Encoding exposes ids, type ids and attention mask only,
+# not the offsets, pieces and word indices the parity reference needs.
+tokenizers==0.23.3
+onnxruntime==1.32.0
+numpy==2.5.5

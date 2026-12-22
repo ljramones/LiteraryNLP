@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.dynamisengine</groupId>
+        <artifactId>literarynlp-parent</artifactId>
+        <version>0.1.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>literarynlp-burrtoken</artifactId>
+    <name>LiteraryNLP BurrToken adapter</name>
+    <description>Optional: exact model-token counts and evidence-packet budgeting through BurrToken 1.1.0, for
+        tokenizer families that matched llama.cpp's reference token IDs. Never estimates.</description>
+
+    <properties>
+        <!-- Optional local test assets, read in place and never copied. Empty means "not configured": the tests
+             then try the environment variable named in docs/BURRTOKEN.md and skip with a message if that is unset too. -->
+        <!-- llama.cpp b12977's models folder: vocabulary-only test models with their .inp/.out reference pairs. -->
+        <burrtoken.vocab.dir></burrtoken.vocab.dir>
+        <!-- A Llama 3.2 GGUF: BurrToken's llama-bpe profile accepts only the Llama 3.1/3.2 vocabulary. Metadata only is read. -->
+        <burrtoken.llama32.gguf></burrtoken.llama32.gguf>
+        <!-- A vocabulary-only tokenizer oracle built against llama.cpp b12977. -->
+        <burrtoken.oracle></burrtoken.oracle>
+    </properties>
+
+    <repositories>
+        <!-- Filled by scripts/setup-burrtoken.sh from the verified staging; BurrToken is not on Maven Central. -->
+        <repository>
+            <id>burrtoken-staged</id>
+            <url>file://${project.basedir}/../.work/burrtoken-repo</url>
+            <releases><enabled>true</enabled></releases>
+            <snapshots><enabled>false</enabled></snapshots>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.dynamisengine</groupId>
+            <artifactId>literarynlp</artifactId>
+            <version>0.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.dynamisengine</groupId>
+            <artifactId>burrtoken</artifactId>
+            <version>1.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <literarynlp.fixtures>${project.basedir}/../fixtures</literarynlp.fixtures>
+                        <burrtoken.vocab.dir>${burrtoken.vocab.dir}</burrtoken.vocab.dir>
+                        <burrtoken.llama32.gguf>${burrtoken.llama32.gguf}</burrtoken.llama32.gguf>
+                        <burrtoken.oracle>${burrtoken.oracle}</burrtoken.oracle>
+                    </systemPropertyVariables>
+                </configuration>
+                <executions>
+                    <!-- The default execution runs every test on BurrToken's scalar path (java.base only). -->
+                    <execution>
+                        <!-- Parity again with the Vector API module, so both of BurrToken's fast paths are compared. -->
+                        <id>vector-path</id>
+                        <goals><goal>test</goal></goals>
+                        <configuration>
+                            <argLine>--add-modules jdk.incubator.vector</argLine>
+                            <includes><include>**/ParityTest.java</include></includes>
+                            <reportNameSuffix>vector</reportNameSuffix>
+                            <systemPropertyVariables>
+                                <literarynlp.fixtures>${project.basedir}/../fixtures</literarynlp.fixtures>
+                                <burrtoken.vocab.dir>${burrtoken.vocab.dir}</burrtoken.vocab.dir>
+                                <burrtoken.llama32.gguf>${burrtoken.llama32.gguf}</burrtoken.llama32.gguf>
+                                <burrtoken.expectVector>true</burrtoken.expectVector>
+                            </systemPropertyVariables>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
