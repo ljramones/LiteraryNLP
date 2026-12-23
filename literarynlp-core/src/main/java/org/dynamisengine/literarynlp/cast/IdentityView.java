@@ -46,6 +46,11 @@ public final class IdentityView {
     private final List<Assertion> conflicts = new ArrayList<>();
     private final Map<String, Integer> order = new HashMap<>();
     private final Cast cast;
+    /**
+     * Members of every group in order of introduction, keyed by representative. The view changes only
+     * while it is constructed, so the groups are computed once afterwards (null until then).
+     */
+    private Map<String, List<String>> groups;
 
     private IdentityView(Cast cast, List<Assertion> assertions) {
         this.cast = cast;
@@ -76,6 +81,13 @@ public final class IdentityView {
             union(a.a(), a.b());
             applied.add(a);
         }
+        List<String> ids = new ArrayList<>(parent.keySet());
+        ids.sort(Comparator.comparingInt(order::get));
+        Map<String, List<String>> g = new HashMap<>();
+        for (String id : ids) {
+            g.computeIfAbsent(find(id), k -> new ArrayList<>()).add(id);
+        }
+        groups = g;
     }
 
     /** A view with no assertions: every entity stands alone. */
@@ -178,6 +190,10 @@ public final class IdentityView {
     /** All entities in the group of {@code entityId}, in order of introduction. */
     public Set<String> group(String entityId) {
         String root = find(entityId);
+        if (groups != null) {
+            List<String> frozen = groups.get(root);
+            return frozen == null ? new LinkedHashSet<>() : new LinkedHashSet<>(frozen);
+        }
         List<String> members = new ArrayList<>();
         for (String id : parent.keySet()) {
             if (find(id).equals(root)) {

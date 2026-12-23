@@ -121,6 +121,10 @@ public final class CastAnalyzer {
         String relatedTo;
         String label;
         long lastPos;
+        /** longestName() state: mentionIds is append-only, so only newly attached mentions are scanned. */
+        int namesScanned;
+        String longest;
+        int longestParts = -1;
 
         Ent(String id, CastEntity.Origin origin, Mention.Kind kind, Mention first) {
             this.id = id;
@@ -1653,20 +1657,21 @@ public final class CastAnalyzer {
         }
 
         String longestName(Ent e) {
-            String best = null;
-            int bestParts = -1;
-            for (String mid : e.mentionIds) {
-                Mention m = byId.get(mid);
+            // The first proper mention with the most name parts. Equivalent to a full scan in list
+            // order, because earlier mentions never change and later ones are visited in order.
+            for (int i = e.namesScanned; i < e.mentionIds.size(); i++) {
+                Mention m = byId.get(e.mentionIds.get(i));
                 if (m.type() != Mention.Type.PROPER) {
                     continue;
                 }
                 int n = m.nameParts().size();
-                if (n > bestParts) {
-                    bestParts = n;
-                    best = String.join(" ", m.nameParts());
+                if (n > e.longestParts) {
+                    e.longestParts = n;
+                    e.longest = String.join(" ", m.nameParts());
                 }
             }
-            return best != null ? best : e.first.text();
+            e.namesScanned = e.mentionIds.size();
+            return e.longest != null ? e.longest : e.first.text();
         }
 
         Cast build() {
