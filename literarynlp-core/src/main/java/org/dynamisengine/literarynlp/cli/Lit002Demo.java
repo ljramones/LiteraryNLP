@@ -246,8 +246,27 @@ final class Lit002Demo {
         AuthorInterview.Asked q = interview.current().orElseThrow();
         say("prompt " + q.questionId() + ": " + q.text());
         q.alternatives().forEach(x -> say("  - " + x.label() + " (" + x.consequence() + ")"));
+        say("  (the author may also answer in their own words, or leave it undecided)");
         check(interview.agenda().current().isPresent() && q.questionId().equals("q1"),
                 "exactly one eligible prompt appears, from the recorded workflow");
+        check(q.alternatives().getFirst().label().equals("Yes, Kel means the cutting of the rope")
+                        && q.alternatives().stream().noneMatch(Lit002Demo::claimsWitnessOrLie),
+                "the options answer only which event \u2018it\u2019 names; none makes Kel a witness or a liar");
+        Path previewDir = work.resolve("preview-cutting");
+        copy(storeDir, previewDir);
+        JournalStore previewStore = JournalStore.open(previewDir).value();
+        int previewBefore = previewStore.entries().size();
+        AuthorInterview previewInterview = AuthorInterview.open(previewStore, p, alias).value();
+        previewInterview.respond("q1", AuthorInterview.Action.CONFIRM, "SCRIPTED: yes, the cutting", null,
+                AuthorInterview.Concerns.UNCLASSIFIED, null).value();
+        previewStore = JournalStore.open(previewDir).value();
+        AuthorInterview.Answer chosen = AuthorInterview.open(previewStore, p, alias).value().recall(SAW_IT).answers()
+                .getFirst();
+        say("preview on a copy, choosing the first option: adopted " + chosen.adopted().id() + ", concerns "
+                + chosen.concerns() + ", " + (previewStore.entries().size() - previewBefore) + " new entry");
+        check(chosen.adopted().id().equals("cutting") && chosen.concerns() == AuthorInterview.Concerns.UNCLASSIFIED
+                        && previewStore.entries().size() == previewBefore + 1,
+                "choosing the cutting records the referent only: no sighting, witness or world fact is derived");
 
         // ---------------------------------------------------------------------------------------- 6
         step(6, "Give an unclassified reply, then explicitly close the issue");
@@ -261,6 +280,9 @@ final class Lit002Demo {
                 + kept.echo() + "; discussion " + recall.discussion());
         check(REPLY.equals(kept.words()) && kept.adopted() == null && recall.discussion() == Ledger.Discussion.CLOSED,
                 "the exact reply is kept, no canon is inferred from the echo, and the issue is closed");
+        long mentioning = store.entries().stream().filter(e -> String.valueOf(e.body()).contains("severed rope")).count();
+        check(kept.concerns() == AuthorInterview.Concerns.UNCLASSIFIED && mentioning == 1,
+                "the reply's two clauses stay one unclassified answer; neither becomes an approved fact");
 
         // ---------------------------------------------------------------------------------------- 7
         step(7, "Move the cited clue and negate its assertion");
@@ -309,7 +331,9 @@ final class Lit002Demo {
         // ---------------------------------------------------------------------------------------- 8
         step(8, "Retry the same committed action against its original head");
         Outcome<Commit> retried = IdentityCorrection.confirm(store, preview);
-        say("retry: " + retried);
+        say("retry: " + (retried instanceof Outcome.Complete<Commit> rc ? "complete, replayed " + rc.result().replayed()
+                + ", sequence " + rc.result().receipt().sequence() + ", the original correction's entry "
+                + rc.result().receipt().entryId().equals(correction) : String.valueOf(retried)));
         check(retried instanceof Outcome.Complete<Commit> c && c.result().replayed()
                 && c.result().receipt().entryId().equals(correction), "the same receipt is returned and nothing is duplicated");
         Outcome<Commit> conflicting = store.append(new AppendRequest("identity:" + preview.digest().prefix(32),
@@ -363,6 +387,12 @@ final class Lit002Demo {
         check(allBytes(sourceDir).equals(sourceBefore), "the author's source files are byte-identical after every step");
         out.println((failed == 0 ? "PASSED " : "FAILED ") + (checks - failed) + "/" + checks + " observations");
         return failed == 0 ? 0 : 3;
+    }
+
+    /** F4: an answer about which event "it" names must not claim a witness or a lie. */
+    private static boolean claimsWitnessOrLie(AuthorInterview.Alternative a) {
+        String w = (a.label() + " " + a.consequence()).toLowerCase(java.util.Locale.ROOT);
+        return w.contains("witness") || w.contains(" lie") || w.contains("lying");
     }
 
     private Map<String, byte[]> firstReading(SourceSnapshot s, String through) {

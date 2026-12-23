@@ -105,9 +105,14 @@ def write(root):
          'text': 'When Kel says ' + '\u2018I saw it\u2019' + ', should a reader be able to identify the event here?',
          'quotes': [saw_it], 'topic': q1, 'priority': 90, 'why': 'the only first-person sighting claim by Kel',
          'alternatives': [
-             {'id': 'cutting', 'label': 'Yes: the cutting of the rope', 'consequence': 'Kel becomes a second witness'},
-             {'id': 'other', 'label': 'Yes: something else', 'consequence': 'the line names another event; say which'},
-             {'id': 'open', 'label': 'No: it should stay open', 'consequence': 'the line stays deliberately open'}]},
+             # F4 (LIT-002A): these answer only which event 'it' names. Whether Kel saw it needs separate
+             # support, and a suspected lie is an interpretation; neither follows from the choice.
+             {'id': 'cutting', 'label': 'Yes, Kel means the cutting of the rope',
+              'consequence': '\u2018it\u2019 names the cutting; that Kel saw it stays Kel\u2019s own claim'},
+             {'id': 'other', 'label': 'Yes, Kel means another event',
+              'consequence': 'the line names another event; say which'},
+             {'id': 'open', 'label': 'No, it should stay open',
+              'consequence': 'which event Kel means stays deliberately open'}]},
         {'id': 'q2', 'kind': 'question', 'text': 'Is the copper ring the ferryman wore the ring Kel promised to return?',
          'quotes': ['The ferryman wore a copper ring.'], 'topic': q2, 'priority': 70,
          'why': 'the promise has a possible object link', 'alternatives': [

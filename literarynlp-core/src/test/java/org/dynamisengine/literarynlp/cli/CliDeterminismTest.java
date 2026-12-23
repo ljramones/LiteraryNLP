@@ -83,4 +83,14 @@ class CliDeterminismTest {
         }
         assertEquals(1, logs.size(), "distinct decision logs in 4 launches");
     }
+
+    @Test
+    void theDemonstrationTranscriptIsByteIdenticalInTwoLocales() throws Exception {
+        Set<String> transcripts = new LinkedHashSet<>();
+        for (String[] locale : LOCALES) {
+            transcripts.add(run(locale, "demo"));
+        }
+        assertEquals(1, transcripts.size(), "the transcript prints no store-specific identity or timing");
+        assertTrue(transcripts.iterator().next().contains("PASSED "));
+    }
 }
