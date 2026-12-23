@@ -38,11 +38,11 @@ each section. No push, no tag: everything stays local until the owner reviews it
 
 ## Milestones
 
-(none committed yet)
+- M1 step 1: `ReleasedBehaviourTest` (10 tests) and `CHARACTERIZATION.md` (inventory, error catalogue by cause).
 
 ## Outstanding
 
-- [ ] 1 Freeze and characterize: characterization tests on released behaviour, error catalogue
+- [x] 1 Freeze and characterize: characterization tests on released behaviour, error catalogue
 - [ ] 2 K1 canonical JSON, K2 digests, K3 spans/graphemes, K8 results, K11 run manifest
 - [ ] 2 SRC-01 manifest, K6 scope and projection, coverage, gaps
 - [ ] 2 SRC-03/04 transformation and quote binding, Unicode fixture
