@@ -107,8 +107,33 @@ each section. No push, no tag: everything stays local until the owner reviews it
 - [x] 6 Re-run the performance campaign on the optimized build, PERFORMANCE.md, BENCHMARKS.md section (M13)
 - [x] Demonstration command and docs (GUIDE, SCHEMAS, MIGRATION-AND-RECOVERY, API-MAPPING, COVERAGE, EVIDENCE)
 - [x] Full profile build, traceability CSV (159 rows: 76 passed, 7 partial, 76 deferred), JSON Lines (API-01)
-- [ ] Final clean build of the exported handoff commit, privacy audit of all outgoing history, handoff report
+- [x] Handoff: this commit is the handoff commit. Its final verification is reported in the handoff report,
+      not here, because recording it here would need another commit: a clean build of `git archive HEAD`
+      with all profiles, the consumer check, and the privacy audit of `v0.1.0..HEAD`.
 
 ## Failing or skipped tests
 
-(none outstanding)
+None. Eight ONNX tests are skipped by design: the model directory is empty because LIT-002 forbids model
+inference. Assumption-gated tests that are skipped are reported as unmeasured in `TRACEABILITY.csv`,
+never as passed.
+
+## Known limits at handoff
+
+- Seven LIT-002 rows are partial: CLM-04, INT-06, API-01, QA-01, K4, H9 and B-05. The remaining work is
+  named in `TRACEABILITY.csv`.
+- Routine recomputation at 100k words has a p95 of 591 ms. That is below the 1.5 s threshold but above the
+  500 ms aim. At 1M words, recomputation takes 43–46 s, superlinear, in the released editorial checks
+  (`PERFORMANCE.md`).
+- The released 0.1.0 `questions --json` orders `Map.of` payload members differently on each launch
+  (`CHARACTERIZATION.md`).
+- No live literary reader (LIT-003). The bundled reading is a recording.
+
+## Rollback
+
+Nothing is pushed or tagged. `v0.1.0` (`b50bdfe`) and `main` are untouched. To discard LIT-002:
+
+1. Remove the worktree: `git worktree remove ../LiteraryNLP-lit-002`, from the main checkout.
+2. Delete the branch: `git branch -D lit-002-foundations`.
+
+The installed 0.1.0 artifacts in `~/.m2` were never written. 0.2.0 builds were installed only into the
+ignored `.work/` repositories.
