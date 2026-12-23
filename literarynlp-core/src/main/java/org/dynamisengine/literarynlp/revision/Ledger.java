@@ -37,6 +37,8 @@ public final class Ledger {
     public static final String ARCHIVE = "archive";
     /** A recorded notice. */
     public static final String NOTICE = "notice.changed";
+    /** The author declined a proposed rebinding of a decision's premise. */
+    public static final String DECLINE = "proposal.declined";
     /** The only actor who may reopen or decide (notices are recorded by the system). */
     public static final String AUTHOR = "author";
 
@@ -71,11 +73,12 @@ public final class Ledger {
      */
     public record DecisionState(String entryId, Topic topic, String answer, String concerns, Evidence evidence,
                                 Authority authority, Applicability applicability, Discussion discussion, boolean archived,
-                                List<Alignment.Result> alignments, List<String> reasons) {
+                                List<Alignment.Result> alignments, List<String> reasons, List<Alignment.Candidate> proposals) {
         /** Copies. */
         public DecisionState {
             alignments = List.copyOf(alignments);
             reasons = List.copyOf(reasons);
+            proposals = List.copyOf(proposals);
         }
     }
 
@@ -180,14 +183,14 @@ public final class Ledger {
         if (!AUTHOR.equals(actor)) {
             return REOPEN.equals(kind) ? "only the author may reopen a topic" : "only the author may record " + kind;
         }
-        if (Set.of(REVOKE, UNDO, ARCHIVE).contains(kind)) {
+        if (Set.of(REVOKE, UNDO, ARCHIVE, DECLINE).contains(kind)) {
             String target = (String) body.get("target");
             Entry t = journal.stream().filter(e -> e.entryId().equals(target) && !e.marker()).findFirst().orElse(null);
             if (t == null) {
                 return "no entry " + target;
             }
-            if (REVOKE.equals(kind) && !DECISION.equals(t.kind())) {
-                return "only a decision can be revoked";
+            if ((REVOKE.equals(kind) || DECLINE.equals(kind)) && !DECISION.equals(t.kind())) {
+                return REVOKE.equals(kind) ? "only a decision can be revoked" : "only a decision has proposals";
             }
             boolean undone = journal.stream().anyMatch(e -> UNDO.equals(e.kind()) && target.equals(e.body().get("target")));
             if (UNDO.equals(kind) && undone) {
@@ -212,7 +215,20 @@ public final class Ledger {
      */
     public record Scan(Map<String, Entry> decisions, Map<String, Authority> authority, Map<String, Boolean> archived,
                        Map<TypedDigest, Discussion> topics, Map<TypedDigest, String> closeReasons,
-                       Map<TypedDigest, Topic> topicByKey, Map<String, Applicability> lastNotified, Set<String> seenKeys) {
+                       Map<TypedDigest, Topic> topicByKey, Map<String, Applicability> lastNotified, Set<String> seenKeys,
+                       Map<String, Set<String>> declined) {
+    }
+
+    /** A stable key for a candidate span (item, revision and bytes). */
+    public static String candidateKey(Alignment.Candidate c) {
+        return c.item() + "@" + c.revision().wire() + ":" + c.span().start() + "-" + c.span().end();
+    }
+
+    /** A body declining a proposed rebinding. */
+    public static Map<String, Object> decline(String decision, Alignment.Candidate c, String reason) {
+        Map<String, Object> m = target(decision, reason);
+        m.put("candidate", candidateKey(c));
+        return m;
     }
 
     /** Scans the journal for authority and discussion (see {@link Scan}). */
@@ -224,6 +240,7 @@ public final class Ledger {
         Map<String, Boolean> archived = new LinkedHashMap<>();
         Map<TypedDigest, String> closeReasons = new LinkedHashMap<>();
         Map<TypedDigest, Topic> topicByKey = new LinkedHashMap<>();
+        Map<String, Set<String>> declined = new LinkedHashMap<>();
         Map<TypedDigest, Discussion> topics = new LinkedHashMap<>();
         Map<String, List<TypedDigest>> closeHistory = new LinkedHashMap<>();
         Map<String, Applicability> lastNotified = new LinkedHashMap<>();
@@ -282,6 +299,8 @@ public final class Ledger {
                     }
                 }
                 case ARCHIVE -> archived.put((String) b.get("target"), true);
+                case DECLINE -> declined.computeIfAbsent((String) b.get("target"), k -> new java.util.HashSet<>())
+                        .add((String) b.get("candidate"));
                 case NOTICE -> {
                     seenKeys.add((String) b.get("key"));
                     lastNotified.put((String) b.get("decision"), Applicability.valueOf((String) b.get("to")));
@@ -290,7 +309,7 @@ public final class Ledger {
                 }
             }
         }
-        return new Scan(decisions, authority, archived, topics, closeReasons, topicByKey, lastNotified, seenKeys);
+        return new Scan(decisions, authority, archived, topics, closeReasons, topicByKey, lastNotified, seenKeys, declined);
     }
 
     /** Folds the journal against the current items. */
@@ -304,6 +323,7 @@ public final class Ledger {
         Map<TypedDigest, Discussion> topics = sc.topics();
         Map<String, Applicability> lastNotified = sc.lastNotified();
         Set<String> seenKeys = sc.seenKeys();
+        Map<String, Set<String>> declined = sc.declined();
         List<DecisionState> states = new ArrayList<>();
         List<Notice> notices = new ArrayList<>();
         for (Entry e : decisions.values()) {
@@ -337,8 +357,18 @@ public final class Ledger {
             }
             Discussion discussion = topics.getOrDefault(topic.key(), Discussion.OPEN);
             Authority au = authority.get(e.entryId());
+            List<Alignment.Candidate> proposals = new ArrayList<>();
+            Set<String> no = declined.getOrDefault(e.entryId(), Set.of());
+            for (Alignment.Result r : aligned) {
+                if (r.kind() == Alignment.Kind.AMBIGUOUS || r.kind() == Alignment.Kind.SPLIT) {
+                    r.candidates().stream().filter(c -> !no.contains(candidateKey(c))).forEach(proposals::add);
+                }
+            }
+            if (!no.isEmpty()) {
+                reasons.add(no.size() + " proposed rebinding" + (no.size() == 1 ? " was" : "s were") + " declined by the author");
+            }
             states.add(new DecisionState(e.entryId(), topic, (String) b.get("answer"), (String) b.get("concerns"), evidence,
-                    au, applicability, discussion, archived.getOrDefault(e.entryId(), false), aligned, reasons));
+                    au, applicability, discussion, archived.getOrDefault(e.entryId(), false), aligned, reasons, proposals));
             Applicability before = lastNotified.getOrDefault(e.entryId(), Applicability.APPLIED);
             if (au == Authority.ACTIVE && before != applicability) {
                 Map<String, Object> change = new LinkedHashMap<>();
@@ -374,9 +404,36 @@ public final class Ledger {
             reasons.add("the anchored revision is not in history; aligned by quote and context only");
             return Alignment.relocate(a, current);
         }
-        Map<String, TextItem> before = new LinkedHashMap<>();
-        before.put(old.key(), old);
-        return Alignment.align(a, before, current);
+        List<Map<String, TextItem>> chain = history.lineage();
+        int from = -1;
+        int to = -1;
+        for (int i = 0; i < chain.size(); i++) {
+            TextItem t = chain.get(i).get(a.item());
+            if (from < 0 && t != null && t.revision().equals(a.revision())) {
+                from = i;
+            }
+            if (from >= 0 && sameRevisions(chain.get(i), current)) {
+                to = i;
+            }
+        }
+        if (from < 0 || to <= from + 1) {
+            Map<String, TextItem> before = new LinkedHashMap<>();
+            before.put(old.key(), old);
+            return Alignment.align(a, before, current);
+        }
+        return Alignment.alignThrough(a, chain.subList(from, to + 1));
+    }
+
+    private static boolean sameRevisions(Map<String, TextItem> x, Map<String, TextItem> y) {
+        if (!x.keySet().equals(y.keySet())) {
+            return false;
+        }
+        for (Map.Entry<String, TextItem> e : x.entrySet()) {
+            if (!e.getValue().revision().equals(y.get(e.getKey()).revision())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     static Evidence evidenceOf(Alignment.Kind k) {
@@ -397,9 +454,10 @@ public final class Ledger {
             }
             case MOVED, MERGED -> {
                 if (p.positionSensitive()) {
-                    reasons.add("a position-sensitive premise moved; recompute");
+                    reasons.add("disclosure changed: a position-sensitive premise moved; recompute");
                     return Applicability.STALE;
                 }
+                reasons.add("moved: the reading position changed, but this premise does not depend on it");
                 return Applicability.APPLIED;
             }
             case EDITED -> {

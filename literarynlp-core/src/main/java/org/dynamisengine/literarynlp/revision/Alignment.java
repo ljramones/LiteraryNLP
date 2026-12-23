@@ -274,6 +274,46 @@ public final class Alignment {
         return k;
     }
 
+    /**
+     * Aligns through successive committed revisions (the first must contain the anchor's revision). The
+     * anchor is carried forward while each step is SAME, SHIFTED or MOVED; the first step that is not
+     * confident decides the result, keeping the lineage so far. A confident chain reports MOVED if any
+     * step moved, SHIFTED if any shifted, otherwise SAME.
+     */
+    public static Result alignThrough(Anchor a, List<Map<String, TextItem>> revisions) {
+        if (revisions.size() < 2) {
+            throw new IllegalArgumentException("alignment through history needs at least two revisions");
+        }
+        Anchor cur = a;
+        List<Step> lineage = new ArrayList<>();
+        List<String> notes = new ArrayList<>();
+        Kind overall = Kind.SAME;
+        Candidate last = null;
+        for (int i = 1; i < revisions.size(); i++) {
+            Result r = align(cur, revisions.get(i - 1), revisions.get(i));
+            lineage.addAll(r.lineage());
+            if (r.kind() != Kind.SAME && r.kind() != Kind.SHIFTED && r.kind() != Kind.MOVED) {
+                List<String> n = new ArrayList<>(notes);
+                n.addAll(r.proof().notes());
+                n.add("decided at revision step " + i + " of " + (revisions.size() - 1));
+                return new Result(a, r.kind(), r.candidates(), lineage, new Proof(r.proof().method(), r.proof().beforeMatches(),
+                        r.proof().afterMatches(), r.proof().retained(), r.proof().total(), n));
+            }
+            if (r.kind() == Kind.MOVED || overall == Kind.MOVED) {
+                overall = Kind.MOVED;
+            } else if (r.kind() == Kind.SHIFTED) {
+                overall = Kind.SHIFTED;
+            }
+            last = r.candidates().getFirst();
+            cur = Anchor.of(revisions.get(i).get(last.item()), last.span());
+            notes.add("step " + i + ": " + r.kind().name().toLowerCase(java.util.Locale.ROOT) + " to " + last.item());
+        }
+        if (overall == Kind.SAME && !(last.item().equals(a.item()) && last.span().equals(a.span()))) {
+            overall = Kind.SHIFTED;
+        }
+        return new Result(a, overall, List.of(last), lineage, new Proof("lineage", true, true, 0, 0, notes));
+    }
+
     private static Result single(Anchor a, Kind k, Candidate c, Proof p) {
         return new Result(a, k, List.of(c), List.of(new Step(a.itemSpan(), c.itemSpan(), k)), p);
     }

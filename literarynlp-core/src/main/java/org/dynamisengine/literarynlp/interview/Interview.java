@@ -351,6 +351,11 @@ public final class Interview {
         return diff(s.view(), next.view());
     }
 
+    /** What changed in the retrospective view between two states (0.2.0: identity correction comparison). */
+    public static Question.Effect compare(State before, State after) {
+        return diff(before.view(), after.view());
+    }
+
     static Question.Effect diff(Retrospective before, Retrospective after) {
         List<String> changes = new ArrayList<>();
         List<String> speakers = new ArrayList<>();

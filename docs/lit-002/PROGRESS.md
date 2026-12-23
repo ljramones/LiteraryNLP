@@ -63,7 +63,14 @@ each section. No push, no tag: everything stays local until the owner reviews it
   AssessmentTest 5 (seal binds every input, scope-bound quotes, all five gate refusals, restart, exact presentation,
   tamper), AuthorInterviewTest 5 (one at a time, exact words, ignored echo, skip/defer/stop/resume, closure across
   alias/restart/revision, author-only reopen, quarantine, idea, supersede). Ledger gained `scan` (alias-aware). Core 206.
-  Next: identity correction (preview/confirm/undo/compare), step 5 revision scenario test.
+  Commit `6b8d56e`.
+- M9 step 5 complete: IdentityCorrection (disposable preview via released `Interview.effect`, confirm at the
+  previewed head, retry-safe, undo as compensating entry, compare; new additive `Interview.compare`).
+  RevisionHistory.commit lineage + `Alignment.alignThrough` (anchor carried forward while confident).
+  Ledger: proposals and `proposal.declined`, disclosure vs position-independent reasons.
+  IdentityCorrectionTest 4, RevisionScenarioTest 3 (split/move past reveal/negate, frozen branch, one notice
+  per transition after retry, repeated anchor, declined proposal, punctuation, insertion, deletion, namesake,
+  reopen). Core 213.
 
 ## Outstanding
 
@@ -75,7 +82,7 @@ each section. No push, no tag: everything stays local until the owner reviews it
 - [x] 3 K7 provider plan/admission, import admission, token budget SPI, H2 leak matrix
 - [x] 4 K9 journal v2 store, retry, recovery, v1 migration, AD-06 retention, crash campaign
 - [x] 4 K5 alignment, K10 four axes, notices
-- [ ] 5 K12 assessment seal and presentation, interview session, identity correction, revision scenario
+- [x] 5 K12 assessment seal and presentation, interview session, identity correction, revision scenario
 - [ ] 6 Performance, compatibility, consumers, network denial
 - [ ] Demonstration command, docs, traceability, privacy audit, final clean build, handoff
 
