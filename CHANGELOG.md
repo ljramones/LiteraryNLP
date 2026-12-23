@@ -7,8 +7,8 @@ unchanged and pinned by characterization tests. The core still needs only Java 2
 
 ### Added
 
-- **Contracts** (`contract`): K1 canonical JSON with an independent Python oracle; K2 typed digests; K8
-  `Outcome` and `Status` results; fail-closed critical extensions.
+- **Contracts** (`contract`): K1 canonical JSON with an independent Python oracle, and canonical JSON Lines
+  for large results; K2 typed digests; K8 `Outcome` and `Status` results; fail-closed critical extensions.
 - **Exact text** (`span`): byte-exact spans with UTF-16, code-point and grapheme views; quote binding
   with exact, ambiguous and unbound results; the commission's Unicode fixture.
 - **Scope** (`scope`): source manifests with independent composition, authorization and processing;

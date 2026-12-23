@@ -7,7 +7,7 @@ apart from the additive `Interview.compare`. `docs/API.md` stays the 0.1.0 consu
 
 | Contract | Package · type | Entry points | Schema | Tests |
 | --- | --- | --- | --- | --- |
-| K1 canonical JSON | `contract.CanonicalJson` | `write`, `parse`, `parseCanonical`, `Limits.DEFAULT`, `Limits.OUTPUT` | `canonical-json.v1` | `CanonicalJsonTest` |
+| K1 canonical JSON | `contract.CanonicalJson` | `write`, `parse`, `parseCanonical`, `writeLines`, `parseLines` (JSON Lines), `Limits.DEFAULT`, `Limits.OUTPUT` | `canonical-json.v1` | `CanonicalJsonTest` |
 | K2 typed digests | `contract.TypedDigest`, `DigestDomain` | `of`, `ofCanonical`, `parse`, `wire` | — | `CanonicalJsonTest` |
 | K8 outcomes | `contract.Outcome` (`Complete`, `Partial`, `Refused`), `Status`, `Critical` | `Outcome.refused`, `Critical.check` | — | `CanonicalJsonTest` |
 | K3, SRC-02..04 spans | `span.TextItem`, `ByteSpan`, `ItemSpan`, `QuoteBinder`, `QuoteBinding`, `SearchForm`, `Graphemes`, `Units` | `TextItem.decode`, `QuoteBinder.bind`, `verifyReported`, `recheck` | — | `UnicodeFixtureTest` |
@@ -15,7 +15,7 @@ apart from the additive `Interview.compare`. `docs/API.md` stays the 0.1.0 consu
 | K6 scope, EPI-03 | `scope.Scope`, `Projection`, `LocalIds` | `Scope.firstReading`, `retrospective`, `forAudience`; `Projection.project`, `prefix`, `digest` | `projection.v1` | `ProjectionTest`, `LeakMatrixTest` |
 | K7, API-03 providers | `provider.ProviderPlan`, `Provider`, `ProviderDescriptor`, `ProviderCatalog`, `RulesAnalyzerProvider`, `TokenCounter`, `ExactBudget` | `ProviderPlan.core`, `with`, `trusting`, `resolve` | in run manifests | `ProviderAdmissionTest` |
 | C-02 imports | `provider.ImportAdmission`, `ImportProvenance` | `exportBytes`, `provenanceFor`, `admit`, `readBookNlp` | — | `ProviderAdmissionTest` |
-| K11 runs | `run.FirstReadingRun`, `RunManifest`, `RunReceipt`, `Environment`, `Workspace`, `ScopedCache` | `FirstReadingRun.run` | `run-manifest.v1`, `first-reading.v1`, `export.v1` | `LeakMatrixTest`, `FirstReadingRunScaleTest` |
+| K11 runs | `run.FirstReadingRun`, `RunManifest`, `RunReceipt`, `Environment`, `Workspace`, `ScopedCache` | `FirstReadingRun.run`, `writeJournalLines` | `run-manifest.v1`, `first-reading.v1`, `export.v1` | `LeakMatrixTest`, `FirstReadingRunScaleTest` |
 | K9, REV-01 journal | `journal.JournalStore`, `AppendRequest`, `Commit`, `Receipt`, `Head`, `Entry`, `RecoveryReport`, `Cancellation` | `open`, `inspect`, `append`, `lookup`, `previewPurge`, `purge`, `recovery` | `journal-store.v2` | `JournalStoreTest`, `CrashCampaignTest` |
 | AD-06 retention | `journal.JournalStore` (`PurgeMode`, `DependentPolicy`), `revision.Ledger` (`archive`, `decision.revoke`) | `previewPurge`, `purge`; `Ledger.target` | — | `RetentionTest` |
 | API-01 migration | `journal.V1Migration` | `migrate`, `reverse` | `migration-receipt.v1` | `V1MigrationTest` |

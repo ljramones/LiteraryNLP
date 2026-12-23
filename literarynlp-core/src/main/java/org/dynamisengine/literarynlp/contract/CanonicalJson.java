@@ -258,6 +258,70 @@ public final class CanonicalJson {
         return v;
     }
 
+    // ------------------------------------------------------------------------------------- JSON Lines
+
+    /**
+     * Streams a sequence as JSON Lines (API-01, large results): one canonical value per line, each line
+     * ended by {@code \n}. A canonical value never contains a raw line feed, because control characters are
+     * escaped, so lines split unambiguously. Limits apply to each line, never to the whole stream, and
+     * values are written one at a time, so the whole result is never held as one document.
+     *
+     * @return the number of lines written
+     */
+    public static long writeLines(Iterable<?> values, java.io.OutputStream out, Limits limits) throws java.io.IOException {
+        long n = 0;
+        for (Object v : values) {
+            out.write(write(v, limits));
+            out.write('\n');
+            n++;
+        }
+        return n;
+    }
+
+    /** JSON Lines of {@code values} in memory, each line canonical under {@code limits}. */
+    public static byte[] writeLines(Iterable<?> values, Limits limits) {
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        try {
+            writeLines(values, out, limits);
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+        return out.toByteArray();
+    }
+
+    /**
+     * Parses JSON Lines in which every line must be canonical under {@code limits}. Every line, the last
+     * included, must end with {@code \n}. Empty lines and a missing final line feed (a torn tail) are
+     * refused, with the byte offset of the offending line.
+     */
+    public static List<Object> parseLines(byte[] bytes, Limits limits) {
+        List<Object> out = new ArrayList<>();
+        int start = 0;
+        while (start < bytes.length) {
+            int end = start;
+            while (end < bytes.length && bytes[end] != '\n') {
+                end++;
+            }
+            if (end == bytes.length) {
+                throw new CanonicalJsonException("the last line has no line feed (torn or truncated stream)", start);
+            }
+            if (end == start) {
+                throw new CanonicalJsonException("empty line", start);
+            }
+            if (end - start > limits.maxDocumentBytes()) {
+                throw new CanonicalJsonException("line exceeds " + limits.maxDocumentBytes() + " bytes", start);
+            }
+            byte[] line = java.util.Arrays.copyOfRange(bytes, start, end);
+            try {
+                out.add(parseCanonical(line, limits));
+            } catch (CanonicalJsonException e) {
+                throw new CanonicalJsonException("line at byte " + start + ": " + e.getMessage(), start + e.offset());
+            }
+            start = end + 1;
+        }
+        return out;
+    }
+
     /** Parses canonical bytes that must hold an object. */
     public static Map<String, Object> parseCanonicalObject(byte[] bytes) {
         Object v = parseCanonical(bytes);

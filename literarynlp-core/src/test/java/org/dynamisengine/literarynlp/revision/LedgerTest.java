@@ -218,4 +218,19 @@ class LedgerTest {
         assertTrue(s.reasons().getFirst().contains("not in history"));
         assertNull(Ledger.admit(store.entries(), Ledger.ARCHIVE, Ledger.target(d, "")));
     }
+
+    @Test
+    void anOptionalExtensionMemberSurvivesTheJournalRoundTripAndIsIgnoredByTheFold() throws IOException {
+        store = JournalStore.open(tmp.resolve("j")).value();
+        Map<String, TextItem> v1 = v("ch1", AlignmentTest.V1);
+        Map<String, Object> ext = Map.of("tool", "a later writing app", "colour", "amber");
+        String d = append(Ledger.DECISION, Ledger.decision(speaker("q-orr"), "CORRECT", "Orr says it", null,
+                List.of(new Premise(AlignmentTest.anchor(v1.get("ch1"), Q, 0), "Orr says it", false)), null,
+                Map.of("x-annotation", ext)));
+        JournalStore reopened = JournalStore.open(tmp.resolve("j")).value();
+        assertEquals(ext, reopened.entries().getFirst().body().get("x-annotation"), "API-01: preserved on round trip");
+        Ledger.DecisionState s = Ledger.fold(reopened.entries(), v1, history, x -> true).decision(d);
+        assertEquals(List.of(Authority.ACTIVE, Applicability.APPLIED), List.of(s.authority(), s.applicability()),
+                "an unknown optional member changes nothing");
+    }
 }

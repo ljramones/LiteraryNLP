@@ -72,6 +72,26 @@ each section. No push, no tag: everything stays local until the owner reviews it
   per transition after retry, repeated anchor, declined proposal, punctuation, insertion, deletion, namesake,
   reopen). Core 213.
 
+- M10 step 6 (`1f37b79`, `9f05625`): Lit002Benchmark (cold/warm/stress with stage timings, counters, allocation,
+  heap, load, canonical result digests); real bug found by it and fixed: a whole-novel first reading exceeded the
+  16 MiB parse limit (`CanonicalJson.Limits.OUTPUT`, FirstReadingRunScaleTest). CLI `demo` (27 observations),
+  INT-03 response kinds and concerns, feedback and burden counters, version 0.2.0, consumer-v2, consumer check
+  with sandbox-exec network denial, privacy audit, traceability generator, docs. Core 219.
+- M11 profiling (`f28a41a`): first campaign at `1f37b79` (cold x5, warm x30, 1M stress, JFR; results in the
+  ignored `.work/lit002/perf/`). JFR found two quadratic scans (IdentityView.group, CastAnalyzer.longestName);
+  fixed with output equivalence proven on 48 CLI outputs (`scripts/equivalence/check.sh`) and
+  IdentityViewGroupTest. Found and recorded: 0.1.0 `questions --json` member order varies per JVM launch.
+  Benchmark results now keyed by journal sequence (entry IDs carry the random store identity). Core 221.
+- M12 consumers (`1057806`): `scripts/consumer-check.sh` passed: released 0.1.0 consumer on the released jar,
+  0.1.0 sources on 0.2.0, consumer-v2 (7), module path, packaged CLI demo, and demo + session + consumer-v2
+  tests under `sandbox-exec (deny network*)` with a positive control.
+
+- M13 measurement and documentation: second campaign on `1057806` (100k warm p95 591 ms, median 553 ms;
+  1M recompute median 43-46 s, cause in released editorial checks), PERFORMANCE.md, BENCHMARKS.md 0.2.0 section,
+  EVIDENCE.md, canonical JSON Lines (`writeLines`/`parseLines`, `FirstReadingRun.writeJournalLines`), extension
+  round-trip test, demo wording, TRACEABILITY.csv. Full build: core 224, BurrToken 69, eval 15, ONNX 16 (8 skipped,
+  empty model directory by design); consumer check and network denial passed.
+
 ## Outstanding
 
 - [x] 1 Freeze and characterize: characterization tests on released behaviour, error catalogue
@@ -83,8 +103,11 @@ each section. No push, no tag: everything stays local until the owner reviews it
 - [x] 4 K9 journal v2 store, retry, recovery, v1 migration, AD-06 retention, crash campaign
 - [x] 4 K5 alignment, K10 four axes, notices
 - [x] 5 K12 assessment seal and presentation, interview session, identity correction, revision scenario
-- [ ] 6 Performance, compatibility, consumers, network denial
-- [ ] Demonstration command, docs, traceability, privacy audit, final clean build, handoff
+- [x] 6 Compatibility, consumers, network denial (M12); first performance campaign and profiling fix (M11)
+- [x] 6 Re-run the performance campaign on the optimized build, PERFORMANCE.md, BENCHMARKS.md section (M13)
+- [x] Demonstration command and docs (GUIDE, SCHEMAS, MIGRATION-AND-RECOVERY, API-MAPPING, COVERAGE, EVIDENCE)
+- [x] Full profile build, traceability CSV (159 rows: 76 passed, 7 partial, 76 deferred), JSON Lines (API-01)
+- [ ] Final clean build of the exported handoff commit, privacy audit of all outgoing history, handoff report
 
 ## Failing or skipped tests
 

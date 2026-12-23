@@ -393,7 +393,7 @@ public final class Main {
             }
             out.println("disposable directory removed");
         } else {
-            out.println("kept " + (temp ? "a temporary directory (see --dir)" : "the given directory"));
+            out.println("working files kept in " + dir);
         }
         return code;
     }

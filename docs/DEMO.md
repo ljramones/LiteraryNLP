@@ -1,7 +1,19 @@
 # Demo: a question, two passages, a correction, and an intact first reading
 
+> **0.2.0 acceptance demonstration.** From the repository root in a fresh shell:
+>
+> ```
+> mvn -o -q -pl literarynlp-core -am package -DskipTests && java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo
+> ```
+>
+> It runs the nine LIT-002 acceptance steps on a disposable copy of the invented Orr/Kel story and prints
+> one line per observation. It exits 0 only when all 27 hold. Add `--dir <empty dir> --keep` to inspect the
+> store afterwards. The literary reading in it is a recording: it proves the workflow, not reading
+> quality. A full transcript is in [lit-002/EVIDENCE.md](lit-002/EVIDENCE.md). The 0.1.0 walkthrough below
+> still applies unchanged.
+
 This is the hand-off demo on the invented dev story `fixtures/dev/lantern-ferry` (4 chapters). The
-output below was produced by the released jar exactly as shown, trimmed only where marked `…`. To
+output below was produced by the released 0.1.0 jar exactly as shown, trimmed only where marked `…`. To
 run it yourself, build once (see [SETUP.md](SETUP.md)), then:
 
 ```

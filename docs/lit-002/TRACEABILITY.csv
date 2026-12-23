@@ -1,0 +1,160 @@
+ID,Type,First milestone,Suite,Status,Test or command,Evidence or exception
+AD-01,Requirement,LIT-002,Q07,Passed,LedgerTest; RevisionScenarioTest; AuthorInterviewTest#closureSurvivesAliasesRestartsAndRevisionsAndOnlyTheAuthorReopens; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"One notice per applicability transition, deduplicated by key and retry-safe; reopen is author-only; demo step 7 records exactly one notice for move + negate. [12 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+AD-02,Requirement,LIT-002,Q10,Passed,AuthorInterviewTest,"current() yields a single question; answer, skip, defer, stop and resume across restarts. [9 test cases]"
+AD-03,Requirement,LIT-008,Q15,Deferred to LIT-008,,Planned for LIT-008; not part of LIT-002.
+AD-04,Requirement,LIT-003,Q09,Deferred to LIT-003,AssessmentTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Gate, seal and presentation receipt delivered and passing; a live complete literary assessment is LIT-003. [5 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+AD-05,Requirement,LIT-003,Q11,Deferred to LIT-003,ProviderAdmissionTest#remoteProvidersAndInterpretationAreRefusedInTheCore; scripts/consumer-check.sh (sandbox-exec network denial with positive control),Core proven inference-free and offline; live local-model reading is LIT-003. [1 test cases] [docs/lit-002/EVIDENCE.md#network-denial]
+AD-06,Requirement,LIT-002,Q18,Passed,RetentionTest; V1MigrationTest#erasureRewritesTheMigrationReceiptWithoutTheSourceDigest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Archive, revoke, marked purge and marker-free erasure on independent copies; erased bytes absent from every managed file (demo step 9). External backups are outside the guarantee (documented). [8 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+U01,Requirement,LIT-004,Q14,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+U02,Requirement,LIT-003,Q04,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+U03,Requirement,LIT-005,Q05,Deferred to LIT-005,,Planned for LIT-005; not part of LIT-002.
+U04,Requirement,LIT-004,Q06,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+U05,Requirement,LIT-006,Q05,Deferred to LIT-006,,Planned for LIT-006; not part of LIT-002.
+U06,Requirement,LIT-007,Q06,Deferred to LIT-007,,Planned for LIT-007; not part of LIT-002.
+U07,Requirement,LIT-008,Q15,Deferred to LIT-008,,Planned for LIT-008; not part of LIT-002.
+U08,Requirement,LIT-009,Q15,Deferred to LIT-009,,Planned for LIT-009; not part of LIT-002.
+U09,Requirement,LIT-006,Q04,Deferred to LIT-006,,Planned for LIT-006; not part of LIT-002.
+U10,Requirement,LIT-010,Q10,Deferred to LIT-010,AuthorInterviewTest,"Recall of decisions, alternatives and reasons exists. [9 test cases]"
+U11,Requirement,LIT-004,Q09,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+U12,Requirement,LIT-010,Q07,Deferred to LIT-010,IdentityCorrectionTest,Disposable preview branch exists for identity. [4 test cases]
+U13,Requirement,LIT-003,Q14,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+SRC-01,Requirement,LIT-002,Q09,Passed,ProjectionTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Manifest fields, sequences, independent composition/authorization/processing, visible gaps only, provisional keys, moves separate from edits. [10 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+SRC-02,Requirement,LIT-002,Q02,Passed,UnicodeFixtureTest; CitationRoundTripTest; ReleasedBehaviourTest#citationsCarryThreeOffsetUnitsForTheSpecificationFixture; PublicApiTest,Byte-exact spans with UTF-16 and code-point conversions; golden Unicode bytes checked from the consumer. [23 test cases]
+SRC-03,Requirement,LIT-002,Q02,Passed,UnicodeFixtureTest#decomposedCafeBindsOnlyAtWholeCharacters; UnicodeFixtureTest#emptyParagraphsMixedScriptsAndBomArePreserved; UnicodeFixtureTest#reportedOffsetsAreCheckedAndRepairsAndStalenessAreLabelled,Search forms separate from original bytes; collapsed positions reported as ambiguous. [3 test cases]
+SRC-04,Requirement,LIT-002,Q02,Passed,UnicodeFixtureTest#contextOrExplicitSelectionResolvesTheRepeatedQuotation; UnicodeFixtureTest#specificationFixtureSecondAIsAmbiguousWhenBare; UnicodeFixtureTest#noFalseExactQuoteAcrossTheAllowedPassageBoundary; UnicodeFixtureTest#reportedOffsetsAreCheckedAndRepairsAndStalenessAreLabelled,"One match binds, none UNBOUND, several AMBIGUOUS until context or selection; repairs labelled. [4 test cases]"
+SRC-05,Requirement,LIT-002,Q12,Passed,ProjectionTest#hiddenChangesLeaveTheProjectionByteIdenticalAndVisibleChangesDoNot; LeakMatrixTest; CanonicalJsonTest#domainSeparatedDigestsMatchTheOracle,"Keys, revisions and occurrences separate; prefix IDs depend on visible inputs only. [4 test cases]"
+CLM-01,Requirement,LIT-002,Q05,Passed,OntologyExamplesTest,"Typed records carry producer, version, origin, grounds and dependencies; relays add no independent witness (bounded typed examples). [23 test cases]"
+CLM-02,Requirement,LIT-002,Q05,Passed,OntologyExamplesTest,"Polarity, modality, discourse, evidence direction and workflow are separate typed attributes. [23 test cases]"
+CLM-03,Requirement,LIT-005,Q05,Deferred to LIT-005,OntologyExamplesTest#absenceOfARouteIsQualifiedWhenUnwrittenMaterialIsInScope; OntologyExamplesTest#temporalConstraintsReportContradictionsWithSourcesAndStayIncompleteBeyondTheBound,Open-world behaviour shown in bounded examples; full suite Q05 is LIT-005. [2 test cases]
+CLM-04,Requirement,LIT-002,Q04,Partial,OntologyExamplesTest#onlyReviewedSameAgentLinksCloseAndDistinctnessBlocksWithItsPath; OntologyExamplesTest#aTitlePassesToASuccessorWithoutIdentity; OntologyExamplesTest#aTransformationRecordsEachAspectSeparatelyAndNeverImpliesMemoryLoss; IdentityCorrectionTest,"Typed: same, distinct, possible alias (proposal), title succession, transformation, disguise, collective. Impersonation, embodiment, reincarnation, shared body, joined minds and narrative parallel: LIT-003 (Q04). [7 test cases]"
+CLM-05,Requirement,LIT-003,Q13,Deferred to LIT-003,ReleasedBehaviourTest#renamingACharacterLeavesGenderOutputUnchanged; NameExtensionControlsTest; OntologyExamplesTest#pronounEvidenceIsKeptPerSpeakerAndNoRecordCarriesGender,Name-policy controls begun; honorific gender cue remains a recorded gap of the rules analyzer. [6 test cases]
+EPI-01,Requirement,LIT-005,Q05,Deferred to LIT-005,,Planned for LIT-005; not part of LIT-002.
+EPI-02,Requirement,LIT-005,Q05,Deferred to LIT-005,,Planned for LIT-005; not part of LIT-002.
+EPI-03,Requirement,LIT-002,Q03,Passed,LeakMatrixTest; FirstReadingLeakageTest; ProviderAdmissionTest#aWholeBookImportIsRefusedAtAPrefixBeforeAnyOutputIsRead; ProviderAdmissionTest#theAdmittedPrefixIsIdenticalUnderAChangedEnding; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"The eligible subset is built before analysis; 10 perturbations x 10 channels, 1/16 workers, two locales. [10 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+EPI-04,Requirement,LIT-005,Q03,Deferred to LIT-005,ProjectionTest#theAuthorViewCanIncludeNotesAndWithheldItems; ProjectionTest#restrictedAudiencesCannotTellWithheldFromAbsent,"First-reading, retrospective, author and restricted scopes exist; the four-view epistemic suite is LIT-005. [2 test cases]"
+EPI-05,Requirement,LIT-003,Q09,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+LAN-01,Requirement,LIT-003,Q02,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+LAN-02,Requirement,LIT-003,Q13,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+LAN-03,Requirement,LIT-003,Q04,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+LAN-04,Requirement,LIT-003,Q04,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+LAN-05,Requirement,LIT-003,Q13,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+LAN-06,Requirement,LIT-003,Q11,Deferred to LIT-003,ProviderAdmissionTest,Plans declare provider capabilities. [10 test cases]
+NAR-01,Requirement,LIT-004,Q06,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+NAR-02,Requirement,LIT-004,Q06,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+NAR-03,Requirement,LIT-004,Q06,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+NAR-04,Requirement,LIT-004,Q06,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+NAR-05,Requirement,LIT-004,Q06,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+NAR-06,Requirement,LIT-006,Q04,Deferred to LIT-006,,Planned for LIT-006; not part of LIT-002.
+NAR-07,Requirement,LIT-006,Q05,Deferred to LIT-006,,Planned for LIT-006; not part of LIT-002.
+NAR-08,Requirement,LIT-007,Q14,Deferred to LIT-007,,Planned for LIT-007; not part of LIT-002.
+NAR-09,Requirement,LIT-007,Q14,Deferred to LIT-007,,Planned for LIT-007; not part of LIT-002.
+NAR-10,Requirement,LIT-007,Q06,Deferred to LIT-007,,Planned for LIT-007; not part of LIT-002.
+ED-01,Requirement,LIT-003,Q15,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+ED-02,Requirement,LIT-008,Q15,Deferred to LIT-008,,Planned for LIT-008; not part of LIT-002.
+ED-03,Requirement,LIT-008,Q15,Deferred to LIT-008,,Planned for LIT-008; not part of LIT-002.
+ED-04,Requirement,LIT-009,Q15,Deferred to LIT-009,,Planned for LIT-009; not part of LIT-002.
+ED-05,Requirement,LIT-008,Q15,Deferred to LIT-008,,Planned for LIT-008; not part of LIT-002.
+ED-06,Requirement,LIT-004,Q17,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+INT-01,Requirement,LIT-002,Q09,Passed,AssessmentTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Gate needs a complete sealed literary assessment and a matching durable presentation receipt, checked after restart; prefix, partial and evidence reports refused; direct corrections stay available (demo 3-5). [5 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+INT-02,Requirement,LIT-003,Q10,Deferred to LIT-003,AuthorInterviewTest#oneQuestionAtATimeWithParaphrasesAndAliasesFolded,Order by recorded priority only; real ranking is LIT-003. [1 test cases]
+INT-03,Requirement,LIT-002,Q10,Passed,AuthorInterviewTest; IdentityCorrectionTest; LedgerTest#revokeUndoAndSupersedeChangeOnlyAuthority,All eleven responses; free text and answers outside the suggestions; concerns stated by the author only; silence after a suggested classification is never approval. [14 test cases]
+INT-04,Requirement,LIT-002,Q07,Passed,IdentityCorrectionTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Preview on a disposable branch with direct effect, conflicts, unchanged evidence and uncertainty; commit against the previewed head; a moved head needs a fresh preview; undo compensates. [4 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+INT-05,Requirement,LIT-010,Q10,Deferred to LIT-010,,Planned for LIT-010; not part of LIT-002.
+INT-06,Requirement,LIT-002,Q10,Partial,AuthorInterviewTest#closureSurvivesAliasesRestartsAndRevisionsAndOnlyTheAuthorReopens; RevisionScenarioTest; FirstReadingLeakageTest#authorDecisionsNeverReachTheFirstReading; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Closure by canonical topic across aliases, restarts, revisions and a new reader; quarantine; one notice. Coaching filter: no coaching exists before LIT-003. [5 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+INT-07,Requirement,LIT-006,Q04,Deferred to LIT-006,,Planned for LIT-006; not part of LIT-002.
+API-01,Requirement,LIT-002,Q01,Partial,"CanonicalJsonTest; V1MigrationTest; JournalStoreTest#unknownCriticalFormatsAreReadOnly; FirstReadingRunScaleTest#journalsStreamAsJsonLinesIdenticalToTheJournalChannel; LedgerTest#anOptionalExtensionMemberSurvivesTheJournalRoundTripAndIsIgnoredByTheFold; docs/lit-002/SCHEMAS.md, MIGRATION-AND-RECOVERY.md, GUIDE.md","Versioned schemas, canonical JSON Lines for large results (journals streamed per boundary), stable wire names, bounded inputs, golden fixtures, typed IDs, fail-closed critical extensions, migration tool and compatibility tests. Optional members survive in journal records. Gap: the source manifest (an author input the library never writes back) ignores unknown optional members, so its canonical form and digest omit them. [20 test cases] [review]"
+API-02,Requirement,LIT-002,Q11,Passed,CanonicalJsonTest#statusesAreStableValuesWithAnEvolutionPolicy; ProviderAdmissionTest,"Eleven stable wire statuses; a missing provider yields PROVIDER_UNAVAILABLE, never a clean result. [11 test cases]"
+API-03,Requirement,LIT-002,Q03,Passed,ProviderAdmissionTest,"Explicit plans, descriptors, authorized subsets and limits; providers never receive decisions. [10 test cases]"
+REV-01,Requirement,LIT-002,Q08,Passed,JournalStoreTest; CrashCampaignTest; V1MigrationTest; RetentionTest; IdentityCorrectionTest#aPreviewOfAnOlderHeadMustBeRepeated,"Durable reference store with truncation, duplicate, interrupted-write, migration and concurrent-preview cases; recovers through the last committed boundary and reports tails. [34 test cases]"
+REV-02,Requirement,LIT-002,Q07,Passed,RevisionScenarioTest; AlignmentTest; scripts/perf-campaign.sh,"Full scoped recomputation is the only path; namesakes, moved clues and changed scopes covered; no index. [14 test cases] [docs/lit-002/PERFORMANCE.md]"
+REV-03,Requirement,LIT-002,Q07,Passed,LedgerTest; RevisionScenarioTest,Four independent axes. [11 test cases]
+REV-04,Requirement,LIT-002,Q12,Passed,ProviderAdmissionTest#remoteProvidersAndInterpretationAreRefusedInTheCore; scripts/consumer-check.sh (sandbox-exec network denial with positive control); scripts/privacy-audit.sh v0.1.0 HEAD,No network code in the core; packaged CLI runs under OS network denial; outgoing history audited. [1 test cases] [docs/lit-002/EVIDENCE.md#network-denial] [docs/lit-002/EVIDENCE.md#privacy]
+REV-05,Requirement,LIT-002,Q18,Passed,RetentionTest; ProjectionTest; LeakMatrixTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Scope applied before analysis and before emission (export channel); retention, purge and rebuild. [19 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+RET-01,Requirement,LIT-003,Q09,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+RET-02,Requirement,LIT-002,Q11,Passed,ProviderAdmissionTest#exactBudgetsNeedACompatibleCounterAndNeverEstimate; ProviderAdmissionTest#theInputBudgetRefusesBeforeAnalysis,Exact budgets require a compatible counter over the serialized request; no estimation. [2 test cases]
+RET-03,Requirement,LIT-003,Q11,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+RET-04,Requirement,LIT-003,Q11,Deferred to LIT-003,AssessmentTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,No-model baseline and recorded replay delivered; a qualified local model path is LIT-003. [5 test cases] [docs/lit-002/EVIDENCE.md#demo]
+RET-05,Requirement,LIT-009,Q16,Deferred to LIT-009,,Planned for LIT-009; not part of LIT-002.
+QA-01,Requirement,LIT-002,Q01,Partial,ReleasedBehaviourTest; Lit002BenchmarkSmokeTest; scripts/perf-campaign.sh,Regression (characterization) and long-form stress sets frozen with seeds; the sealed confirmation set with an independent curator belongs to LIT-003. [11 test cases] [docs/lit-002/PERFORMANCE.md]
+QA-02,Requirement,LIT-003,Q14,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+QA-03,Requirement,LIT-003,Q05,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+QA-04,Requirement,LIT-003,Q04,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+QA-05,Requirement,LIT-009,Q17,Deferred to LIT-009,,Planned for LIT-009; not part of LIT-002.
+K1,Requirement,LIT-002,Q12,Passed,CanonicalJsonTest,Independent Python oracle vectors. [11 test cases]
+K2,Requirement,LIT-002,Q12,Passed,CanonicalJsonTest#domainSeparatedDigestsMatchTheOracle,Domain-separated SHA-256. [1 test cases]
+K3,Requirement,LIT-002,Q02,Passed,UnicodeFixtureTest,Half-open byte ranges; grapheme-safe quotes. [10 test cases]
+K4,Requirement,LIT-002,Q04,Partial,FirstReadingLeakageTest#entityIdsAreStableAcrossPrefixes; ProjectionTest; OntologyExamplesTest#twoSimilarEventsShareALookupKeyButStayDistinctUnlessAlignedCompatibly,Scope-local item IDs and typed record IDs; occurrence-level referent IDs for live readers: LIT-003 (Q04). [12 test cases]
+K5,Requirement,LIT-002,Q07,Passed,AlignmentTest,All eight alignment results with proof and lineage. [11 test cases]
+K6,Requirement,LIT-002,Q03,Passed,ProjectionTest; LeakMatrixTest,Scope binds the projection; keys reveal no paths or totals. [12 test cases]
+K7,Requirement,LIT-002,Q03,Passed,ProviderAdmissionTest,Discovery lists only. [10 test cases]
+K8,Requirement,LIT-002,Q11,Passed,CanonicalJsonTest#statusesAreStableValuesWithAnEvolutionPolicy; CanonicalJsonTest#unknownCriticalSemanticsAreRefused,Typed outcomes. [2 test cases]
+K9,Requirement,LIT-002,Q08,Passed,JournalStoreTest; CrashCampaignTest,Framed journal with recovery generations. [20 test cases]
+K10,Requirement,LIT-002,Q07,Passed,LedgerTest,"Decision subject, premises, axes, topics, notice keys. [8 test cases]"
+K11,Requirement,LIT-002,Q12,Passed,LeakMatrixTest,Run manifest with JDK and Unicode versions; timings in the receipt only. [2 test cases]
+K12,Requirement,LIT-002,Q09,Passed,AssessmentTest,"Seal binds kind, revision, scope, reader, settings, coverage, content. [5 test cases]"
+H1,Requirement,LIT-002,Q02,Passed,UnicodeFixtureTest; ProjectionTest#everyAnalysisCitationMapsToVerifiedItemBytes; CitationRoundTripTest,Every citation validates on authorized exact bytes. [16 test cases]
+H2,Requirement,LIT-002,Q03,Passed,LeakMatrixTest; FirstReadingLeakageTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,Zero observed leaks. [8 test cases] [docs/lit-002/EVIDENCE.md#demo]
+H3,Requirement,LIT-002,Q04,Passed,IdentityCorrectionTest; OntologyExamplesTest#pronounEvidenceIsKeptPerSpeakerAndNoRecordCarriesGender; ReleasedBehaviourTest#renamingACharacterLeavesGenderOutputUnchanged; AuthorInterviewTest#exactFreeAnswersAndAnIgnoredEchoIsNeverApproval,"No silent identity approval, no name-based gender, no promotion of a model echo. [7 test cases]"
+H4,Requirement,LIT-002,Q07,Passed,AlignmentTest; LedgerTest; RevisionScenarioTest; scripts/perf-campaign.sh,Deterministic replay; canonical results equal across observations; no optimization exists to compare. [22 test cases] [docs/lit-002/PERFORMANCE.md]
+H5,Requirement,LIT-002,Q10,Passed,AuthorInterviewTest; IdentityCorrectionTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Closure, rejection, undo, correction and ambiguity survive restart; demo checks the source is unchanged. [13 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+H6,Requirement,LIT-002,Q12,Passed,scripts/consumer-check.sh (sandbox-exec network denial with positive control); scripts/consumer-check.sh,Packaged consumer and CLI pass with the network denied. [docs/lit-002/EVIDENCE.md#network-denial] [docs/lit-002/EVIDENCE.md#consumers]
+H7,Requirement,LIT-002,Q01,Passed,"*all suites*; docs/lit-002/SCHEMAS.md, MIGRATION-AND-RECOVERY.md, GUIDE.md","Coverage manifest lists positive, negative and ambiguous cases per capability. [302 test cases] [review]"
+H8,Requirement,LIT-002,Q16,Passed,"mvn -o clean verify -Pburrtoken,onnx,eval (isolated repository); scripts/consumer-check.sh; scripts/privacy-audit.sh v0.1.0 HEAD","Clean build, compatibility, dependency and privacy reports. [docs/lit-002/EVIDENCE.md#final-build] [docs/lit-002/EVIDENCE.md#consumers] [docs/lit-002/EVIDENCE.md#privacy]"
+H9,Requirement,LIT-002,Q17,Partial,AuthorInterviewTest#aCleanReadingCanEndWithoutAnyQuestion; AuthorInterviewTest#burdenIsCountedFromTheJournalWithTheAuthorsVerdicts,No quota and no repeated closed topics; burden counters instrumented; value measurement is LIT-004 (Q17). [2 test cases]
+H10,Requirement,LIT-002,Q05,Passed,OntologyExamplesTest,Perspective violations are reported with their kind. [23 test cases]
+OPUS-01,Review,LIT-002,Q04,Passed,OntologyExamplesTest#twoSimilarEventsShareALookupKeyButStayDistinctUnlessAlignedCompatibly,[1 test cases]
+OPUS-02,Review,LIT-002,Q07,Passed,RevisionScenarioTest#splitMovePastTheRevealThenNegate; LedgerTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,[9 test cases] [docs/lit-002/EVIDENCE.md#demo]
+OPUS-03,Review,LIT-002,Q03,Passed,LeakMatrixTest; ProviderAdmissionTest#aWholeBookImportIsRefusedAtAPrefixBeforeAnyOutputIsRead; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,[3 test cases] [docs/lit-002/EVIDENCE.md#demo]
+OPUS-04,Review,LIT-002,Q17,Passed,AuthorInterviewTest#aCleanReadingCanEndWithoutAnyQuestion; AuthorInterviewTest#burdenIsCountedFromTheJournalWithTheAuthorsVerdicts,[2 test cases]
+OPUS-05,Review,LIT-005,Q05,Deferred to LIT-005,,Planned for LIT-005; not part of LIT-002.
+OPUS-06,Review,LIT-003,Q04,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+OPUS-07,Review,LIT-011,Q01,Deferred to LIT-011,,Planned for LIT-011; not part of LIT-002.
+OPUS-08,Review,LIT-003,Q14,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+OPUS-09,Review,LIT-003,Q13,Deferred to LIT-003,ReleasedBehaviourTest#renamingACharacterLeavesGenderOutputUnchanged,[1 test cases]
+OPUS-10,Review,LIT-002,Q07,Passed,scripts/perf-campaign.sh,Stage timings under matched conditions in PERFORMANCE.md. [docs/lit-002/PERFORMANCE.md]
+A-01,Review,LIT-002,Q14,Passed,AssessmentTest#theGateRefusesUntilAPresentedCompleteCurrentAssessmentExists; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"Core alone: evidence available, U13 unavailable (demo step 3). [1 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+A-02,Review,LIT-003,Q04,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+A-03,Review,LIT-003,Q04,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+A-04,Review,LIT-003,Q13,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+A-05,Review,LIT-002,Q11,Passed,ProviderAdmissionTest#exactBudgetsNeedACompatibleCounterAndNeverEstimate,[1 test cases]
+A-06,Review,LIT-007,Q14,Deferred to LIT-007,,Planned for LIT-007; not part of LIT-002.
+A-07,Review,LIT-002,Q07,Passed,scripts/perf-campaign.sh,Warm p95 and time per stage recorded; no index introduced. [docs/lit-002/PERFORMANCE.md]
+B-01,Review,LIT-002,Q05,Passed,OntologyExamplesTest#letterSenHeardOnlyTheFirstUnitAndBelievesItWithoutKnowledge; OntologyExamplesTest#letterTheCancellationHasOneDocumentaryOriginDespiteTheRelays,[2 test cases]
+B-02,Review,LIT-002,Q09,Passed,AssessmentTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,Demo step 4: restart after sealing alone keeps the interview blocked. [5 test cases] [docs/lit-002/EVIDENCE.md#demo]
+B-03,Review,LIT-002,Q04,Passed,OntologyExamplesTest#aTitlePassesToASuccessorWithoutIdentity,"Occurrence, agent, role and tenure are separate records; successive holders receive different information. [1 test cases]"
+B-04,Review,LIT-002,Q07,Passed,LedgerTest; RevisionScenarioTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,Repeated folds and retries give one notice. [11 test cases] [docs/lit-002/EVIDENCE.md#demo]
+B-05,Review,LIT-002,Q15,Partial,FirstReadingLeakageTest#authorDecisionsNeverReachTheFirstReading; LeakMatrixTest,Author decisions and answers never reach reader inputs; author profiles and coaching are LIT-008. [3 test cases]
+B-06,Review,LIT-005,Q05,Deferred to LIT-005,,Planned for LIT-005; not part of LIT-002.
+C-01,Review,LIT-002,Q07,Passed,RevisionScenarioTest; AlignmentTest,Seven edit classes keep discussion state. [14 test cases]
+C-02,Review,LIT-002,Q03,Passed,ProviderAdmissionTest#aWholeBookImportIsRefusedAtAPrefixBeforeAnyOutputIsRead; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,Untrusted generators refused even with matching input IDs. [1 test cases] [docs/lit-002/EVIDENCE.md#demo]
+C-03,Review,LIT-002,Q02,Passed,UnicodeFixtureTest#decomposedCafeBindsOnlyAtWholeCharacters,[1 test cases]
+C-04,Review,LIT-002,Q08,Passed,JournalStoreTest#anIdenticalRetryReturnsTheOriginalReceiptEvenAfterTheHeadMoved; RetentionTest#anInterruptedPurgeRecoversOnRestartToEitherTheOldOrTheVerifiedNewGeneration; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,[2 test cases] [docs/lit-002/EVIDENCE.md#demo]
+C-05,Review,LIT-002,Q12,Passed,LeakMatrixTest,Two fresh JVMs in ROOT and Turkish locales; 1 and 16 workers. [2 test cases]
+C-06,Review,LIT-002,Q09,Passed,AssessmentTest#presentingOneAssessmentNeverAcknowledgesAnother; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,Wrong-revision acknowledgment never enables an interview (demo step 7). [1 test cases] [docs/lit-002/EVIDENCE.md#demo]
+C-07,Review,LIT-002,Q07,Passed,scripts/perf-campaign.sh,No optimization shipped; canonical results equal across all observations. [docs/lit-002/PERFORMANCE.md]
+C-08,Review,LIT-002,Q03,Passed,ProviderAdmissionTest#discoveryListsAnExtraJarButNeverSelectsItAndResultsAreUnchanged; scripts/consumer-check.sh (sandbox-exec network denial with positive control),[1 test cases] [docs/lit-002/EVIDENCE.md#network-denial]
+D-01,Review,LIT-002,Q14,Passed,AssessmentTest#theSealBindsEveryInputAndIsStable; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,Recorded readings carry kind RECORDED and the seal marks replay; never presented as new inference. [1 test cases] [docs/lit-002/EVIDENCE.md#demo]
+D-02,Review,LIT-003,Q09,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+D-03,Review,LIT-004,Q17,Deferred to LIT-004,,Planned for LIT-004; not part of LIT-002.
+D-04,Review,LIT-002,Q09,Passed,ProjectionTest#plannedAbsenceIsNotAFailureAndWithheldItemsAreInvisible; ProjectionTest#aFailedMandatoryInputCannotYieldCompleteCoverage; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,[2 test cases] [docs/lit-002/EVIDENCE.md#demo]
+D-05,Review,LIT-002,Q10,Passed,AuthorInterviewTest#oneQuestionAtATimeWithParaphrasesAndAliasesFolded; AuthorInterviewTest#skipDeferStopAndResumeAfterRestart,[2 test cases]
+D-06,Review,LIT-002,Q10,Passed,AuthorInterviewTest#exactFreeAnswersAndAnIgnoredEchoIsNeverApproval,[1 test cases]
+D-07,Review,LIT-008,Q15,Deferred to LIT-008,,Planned for LIT-008; not part of LIT-002.
+Q01,Suite,LIT-002,Q01,Passed,ReleasedBehaviourTest; PublicApiTest; scripts/consumer-check.sh,0.1.0 consumer against 0.1.0 and 0.2.0; v2 consumer; migration inventory in MIGRATION-AND-RECOVERY.md. [17 test cases] [docs/lit-002/EVIDENCE.md#consumers]
+Q02,Suite,LIT-002,Q02,Passed,UnicodeFixtureTest; AlignmentTest; CitationRoundTripTest,[26 test cases]
+Q03,Suite,LIT-002,Q03,Passed,LeakMatrixTest; FirstReadingLeakageTest; ProviderAdmissionTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,[18 test cases] [docs/lit-002/EVIDENCE.md#demo]
+Q04,Suite,LIT-003,Q04,Deferred to LIT-003,OntologyExamplesTest#onlyReviewedSameAgentLinksCloseAndDistinctnessBlocksWithItsPath; IdentityCorrectionTest,Bounded typed and recorded examples pass in 0.2.0. [5 test cases]
+Q05,Suite,LIT-005,Q05,Deferred to LIT-005,OntologyExamplesTest,"Bounded typed examples (letter, map, rope) pass in 0.2.0. [23 test cases]"
+Q06,Suite,LIT-004,Q06,Deferred to LIT-004,OntologyExamplesTest#temporalConstraintsReportContradictionsWithSourcesAndStayIncompleteBeyondTheBound; OntologyExamplesTest#twoSimilarEventsShareALookupKeyButStayDistinctUnlessAlignedCompatibly,Bounded typed examples pass in 0.2.0. [2 test cases]
+Q07,Suite,LIT-002,Q07,Passed,AlignmentTest; LedgerTest; RevisionScenarioTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,[22 test cases] [docs/lit-002/EVIDENCE.md#demo]
+Q08,Suite,LIT-002,Q08,Passed,JournalStoreTest; CrashCampaignTest; RetentionTest; V1MigrationTest,[33 test cases]
+Q09,Suite,LIT-002,Q09,Passed,AssessmentTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,"No reader, partial, sealed only, presented, wrong revision, resumed, stopped; the recorded reading needs no extractor. [5 test cases] [docs/lit-002/EVIDENCE.md#demo]"
+Q10,Suite,LIT-002,Q10,Passed,AuthorInterviewTest; IdentityCorrectionTest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,[13 test cases] [docs/lit-002/EVIDENCE.md#demo]
+Q11,Suite,LIT-003,Q11,Deferred to LIT-003,ProviderAdmissionTest,"Explicit selection, no fallback, exact budgets pass. [10 test cases]"
+Q12,Suite,LIT-002,Q12,Passed,LeakMatrixTest; scripts/perf-campaign.sh; scripts/consumer-check.sh (sandbox-exec network denial with positive control); scripts/consumer-check.sh,[2 test cases] [docs/lit-002/PERFORMANCE.md] [docs/lit-002/EVIDENCE.md#network-denial] [docs/lit-002/EVIDENCE.md#consumers]
+Q13,Suite,LIT-003,Q13,Deferred to LIT-003,ReleasedBehaviourTest#renamingACharacterLeavesGenderOutputUnchanged; NameExtensionControlsTest,Name-policy controls begun. [5 test cases]
+Q14,Suite,LIT-003,Q14,Deferred to LIT-003,,Planned for LIT-003; not part of LIT-002.
+Q15,Suite,LIT-008,Q15,Deferred to LIT-008,,Planned for LIT-008; not part of LIT-002.
+Q16,Suite,LIT-002,Q16,Passed,"scripts/privacy-audit.sh v0.1.0 HEAD; mvn -o clean verify -Pburrtoken,onnx,eval (isolated repository); scripts/consumer-check.sh",[docs/lit-002/EVIDENCE.md#privacy] [docs/lit-002/EVIDENCE.md#final-build] [docs/lit-002/EVIDENCE.md#consumers]
+Q17,Suite,LIT-004,Q17,Deferred to LIT-004,AuthorInterviewTest#burdenIsCountedFromTheJournalWithTheAuthorsVerdicts,Burden counters instrumented. [1 test cases]
+Q18,Suite,LIT-002,Q18,Passed,RetentionTest; V1MigrationTest#erasureRewritesTheMigrationReceiptWithoutTheSourceDigest; java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo,Retries cannot restore removed data (retry mappings for removed records are cleaned). [8 test cases] [docs/lit-002/EVIDENCE.md#demo]

@@ -140,4 +140,29 @@ class CanonicalJsonTest {
         assertEquals(null, Critical.check(rec, java.util.Set.of("retention-hold")));
         assertEquals(null, Critical.check(Map.of("schema", "x.v2", "note", "optional"), java.util.Set.of()));
     }
+
+    @Test
+    void jsonLinesStreamOneCanonicalValuePerLineAndRefuseTornOrBlankLines() throws java.io.IOException {
+        List<Object> values = List.of(Map.of("b", 1L, "a", "x\ny"), List.of("\u2028", 2L), "plain", 3L);
+        byte[] bytes = CanonicalJson.writeLines(values, CanonicalJson.Limits.DEFAULT);
+        String text = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
+        assertEquals("{\"a\":\"x\\ny\",\"b\":1}\n[\"\u2028\",2]\n\"plain\"\n3\n", text,
+                "members sorted, the line feed inside a string escaped, U+2028 kept raw");
+        java.io.ByteArrayOutputStream streamed = new java.io.ByteArrayOutputStream();
+        assertEquals(4L, CanonicalJson.writeLines(values, streamed, CanonicalJson.Limits.DEFAULT));
+        assertArrayEquals(bytes, streamed.toByteArray());
+        assertEquals(values.size(), CanonicalJson.parseLines(bytes, CanonicalJson.Limits.DEFAULT).size());
+        assertEquals("x\ny", ((Map<?, ?>) CanonicalJson.parseLines(bytes, CanonicalJson.Limits.DEFAULT).getFirst()).get("a"));
+        byte[] torn = java.util.Arrays.copyOf(bytes, bytes.length - 1);
+        assertThrows(CanonicalJson.CanonicalJsonException.class, () -> CanonicalJson.parseLines(torn, CanonicalJson.Limits.DEFAULT));
+        byte[] blank = "1\n\n2\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        assertThrows(CanonicalJson.CanonicalJsonException.class, () -> CanonicalJson.parseLines(blank, CanonicalJson.Limits.DEFAULT));
+        byte[] nonCanonical = "{\"b\":1,\"a\":2}\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        assertThrows(CanonicalJson.CanonicalJsonException.class,
+                () -> CanonicalJson.parseLines(nonCanonical, CanonicalJson.Limits.DEFAULT));
+        CanonicalJson.Limits small = new CanonicalJson.Limits(8, 64, 100, 100, 100, 100);
+        assertThrows(CanonicalJson.CanonicalJsonException.class,
+                () -> CanonicalJson.writeLines(List.of("a long string value"), small), "limits apply per line");
+        assertEquals(2, CanonicalJson.parseLines("[1]\n[2]\n".getBytes(java.nio.charset.StandardCharsets.UTF_8), small).size());
+    }
 }

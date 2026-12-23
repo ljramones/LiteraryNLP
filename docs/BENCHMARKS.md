@@ -79,3 +79,36 @@ scripts/consumer-check.sh                       # clean build + isolated install
 JAR=.work/consumer-repo/org/dynamisengine/literarynlp/0.1.0/literarynlp-0.1.0.jar
 /usr/bin/time -l java -Xmx4g -jar "$JAR" benchmark --words 100000 --chapters 20 --warm 5 --effects 3 --out bench.json
 ```
+
+The 0.1.0 measurements above were taken at `v0.1.0` and are kept unchanged. To reproduce them exactly,
+check out that tag.
+
+## 0.2.0 (LIT-002): recomputation after a change
+
+0.2.0 measures something different from 0.1.0. It times the **routine recomputation** that follows a
+decision or an edit:
+
+- projection;
+- full analysis;
+- replay of the decision journal with revision alignment;
+- the released retrospective and questions;
+- canonical serialization with a result digest.
+
+Same machine and JVM as above. Full report: [lit-002/PERFORMANCE.md](lit-002/PERFORMANCE.md).
+
+| 100k words, 20 decisions (release-candidate code) | n | median | p95 | max |
+| --- | ---: | ---: | ---: | ---: |
+| Warm routine recomputation | 30 | 553 ms | 591 ms | 597 ms |
+| Cold launch | 5 | 1,481 ms | 1,494 ms | 1,494 ms |
+| First reading at all 20 boundaries | 5 | 1,960 ms | 2,018 ms | 2,018 ms |
+
+At 1M words (50 chapters, 20 decisions, 20 edits) one recomputation takes 43–46 s (median), with a p95
+of 48–52 s, a 16 GiB peak heap and a 13.8 GiB peak RSS. Almost all of it is in the released editorial
+checks, which grow superlinearly. The cause is identified in the report.
+
+Re-running (results go to the ignored `.work/perf/`; the JFR recording is never committed):
+
+```
+mvn -o -q -pl literarynlp-core -am compile
+scripts/perf-campaign.sh .work/perf
+```

@@ -22,16 +22,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Commands with their last observed result and evidence (updated when they are run).
 COMMANDS = {
-    "demo": ("java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo", "Unmeasured",
+    "demo": ("java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo", "Passed",
              "docs/lit-002/EVIDENCE.md#demo"),
-    "consumers": ("scripts/consumer-check.sh", "Unmeasured", "docs/lit-002/EVIDENCE.md#consumers"),
-    "network": ("scripts/consumer-check.sh (sandbox-exec network denial with positive control)", "Unmeasured",
+    "consumers": ("scripts/consumer-check.sh", "Passed", "docs/lit-002/EVIDENCE.md#consumers"),
+    "network": ("scripts/consumer-check.sh (sandbox-exec network denial with positive control)", "Passed",
                 "docs/lit-002/EVIDENCE.md#network-denial"),
-    "perf": ("scripts/perf-campaign.sh", "Unmeasured", "docs/lit-002/PERFORMANCE.md"),
-    "privacy": ("scripts/privacy-audit.sh v0.1.0 HEAD", "Unmeasured", "docs/lit-002/EVIDENCE.md#privacy"),
-    "build": ("mvn -o clean verify -Pburrtoken,onnx,eval (isolated repository)", "Unmeasured",
+    "perf": ("scripts/perf-campaign.sh", "Passed", "docs/lit-002/PERFORMANCE.md"),
+    "privacy": ("scripts/privacy-audit.sh v0.1.0 HEAD", "Passed", "docs/lit-002/EVIDENCE.md#privacy"),
+    "build": ("mvn -o clean verify -Pburrtoken,onnx,eval (isolated repository)", "Passed",
               "docs/lit-002/EVIDENCE.md#final-build"),
-    "docs": ("docs/lit-002/SCHEMAS.md, MIGRATION-AND-RECOVERY.md, GUIDE.md", "Unmeasured", "review"),
+    "docs": ("docs/lit-002/SCHEMAS.md, MIGRATION-AND-RECOVERY.md, GUIDE.md", "Passed", "review"),
 }
 
 # id -> (tests, commands, fixed status or None, evidence)
@@ -111,10 +111,15 @@ M = {
                "Closure by canonical topic across aliases, restarts, revisions and a new reader; quarantine; one notice. "
                "Coaching filter: no coaching exists before LIT-003."),
     # ---------------------------------------------------------------- API and provider
-    "API-01": (["CanonicalJsonTest", "V1MigrationTest", "JournalStoreTest#unknownCriticalFormatsAreReadOnly"], ["docs"],
+    "API-01": (["CanonicalJsonTest", "V1MigrationTest", "JournalStoreTest#unknownCriticalFormatsAreReadOnly",
+                "FirstReadingRunScaleTest#journalsStreamAsJsonLinesIdenticalToTheJournalChannel",
+                "LedgerTest#anOptionalExtensionMemberSurvivesTheJournalRoundTripAndIsIgnoredByTheFold"], ["docs"],
                "Partial",
-               "Versioned schemas, golden fixtures, typed IDs, fail-closed critical extensions, migration tool. Large "
-               "results are canonical JSON documents with a raised output limit, not JSONL streams (gap)."),
+               "Versioned schemas, canonical JSON Lines for large results (journals streamed per boundary), stable "
+               "wire names, bounded inputs, golden fixtures, typed IDs, fail-closed critical extensions, migration "
+               "tool and compatibility tests. Optional members survive in journal records. Gap: the source manifest "
+               "(an author input the library never writes back) ignores unknown optional members, so its canonical "
+               "form and digest omit them."),
     "API-02": (["CanonicalJsonTest#statusesAreStableValuesWithAnEvolutionPolicy", "ProviderAdmissionTest"], [], None,
                "Eleven stable wire statuses; a missing provider yields PROVIDER_UNAVAILABLE, never a clean result."),
     "API-03": (["ProviderAdmissionTest"], [], None,

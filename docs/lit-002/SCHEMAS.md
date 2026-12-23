@@ -3,8 +3,9 @@
 Every persisted or exchanged 0.2.0 document has a versioned `schema` identifier, uses K1 canonical JSON and
 is identified, where it needs an identity, by a K2 typed digest. Readers refuse unknown major schemas
 (`UNSUPPORTED`). They also refuse records that list, under `"critical"`, extension members they do not
-understand (`contract.Critical`). Unknown non-critical members are preserved and ignored. 0.1.0 schemas
-are unchanged and still read.
+understand (`contract.Critical`). Unknown non-critical members are ignored. They are preserved in journal
+records, whose bodies are stored verbatim. The source manifest's canonical form and digest omit them,
+which is a known gap (API-01, partial). 0.1.0 schemas are unchanged and still read.
 
 ## K1 · Canonical JSON `literarynlp.canonical-json.v1`
 
@@ -17,6 +18,7 @@ are unchanged and still read.
 | Parse limits (`Limits.DEFAULT`, untrusted input) | 16 MiB document, depth 64, 4 Mi chars per string, 1024 per key, 65,536 members, 1 Mi elements |
 | Write limits for library output (`Limits.OUTPUT`) | 1 GiB, depth 64, 64 Mi chars, 1024 per key, 1 Mi members, 16 Mi elements (added in 0.2.0 after the benchmark showed a 100k-word first reading needs about 31 MB) |
 | Independent oracle | `scripts/contracts/canonical_json_vectors.py` → `fixtures/contracts/canonical-json.v1.json` |
+| JSON Lines (large results) | `writeLines` / `parseLines`: one canonical value per line, each ended by `\n`; limits per line; empty lines, non-canonical lines and a missing final line feed are refused with the byte offset. `FirstReadingRun.writeJournalLines` streams the journal channel as a header line `{count, schema}` followed by one journal per boundary |
 
 ## K2 · Typed digests
 

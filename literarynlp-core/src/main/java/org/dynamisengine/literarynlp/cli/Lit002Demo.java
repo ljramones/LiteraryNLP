@@ -361,8 +361,7 @@ final class Lit002Demo {
         out.println();
         out.println();
         check(allBytes(sourceDir).equals(sourceBefore), "the author's source files are byte-identical after every step");
-        out.println((failed == 0 ? "PASSED " : "FAILED ") + (checks - failed) + "/" + checks + " observations; working files in "
-                + "the demo directory");
+        out.println((failed == 0 ? "PASSED " : "FAILED ") + (checks - failed) + "/" + checks + " observations");
         return failed == 0 ? 0 : 3;
     }
 

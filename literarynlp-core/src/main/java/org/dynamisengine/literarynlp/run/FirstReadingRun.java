@@ -298,6 +298,27 @@ public final class FirstReadingRun {
         return m;
     }
 
+    /**
+     * The journal channel as JSON Lines (API-01): a header line {@code {"count":n,"schema":
+     * "literarynlp.first-reading.v1"}}, then one canonical journal per boundary, written one line at a
+     * time. Each journal line is byte-identical to that journal's element in the {@code journal} channel.
+     *
+     * @return the number of lines written, the header included
+     */
+    public static long writeJournalLines(Result result, java.io.OutputStream out) throws java.io.IOException {
+        Map<String, Object> header = new LinkedHashMap<>();
+        header.put("schema", "literarynlp.first-reading.v1");
+        header.put("count", (long) result.journals().size());
+        List<Object> lines = new ArrayList<>();
+        lines.add(header);
+        CanonicalJson.writeLines(lines, out, CanonicalJson.Limits.OUTPUT);
+        long n = 1;
+        for (Journal j : result.journals()) {
+            n += CanonicalJson.writeLines(List.of(canonicalize(j.toJson())), out, CanonicalJson.Limits.OUTPUT);
+        }
+        return n;
+    }
+
     /** Converts a 0.1.0 JSON tree to canonical values (doubles become strings). */
     @SuppressWarnings("unchecked")
     public static Object canonicalize(Object v) {
