@@ -74,17 +74,13 @@ public final class SourceSnapshot {
             return ((Outcome.Refused<SourceManifest>) parsed).as();
         }
         Map<TypedDigest, byte[]> content = new HashMap<>();
-        @SuppressWarnings("unchecked")
-        java.util.List<Object> items = (java.util.List<Object>) m.get("items");
-        for (Object o : items) {
-            @SuppressWarnings("unchecked")
-            Map<String, Object> im = (Map<String, Object>) o;
-            Object file = im.get("file");
+        for (ManifestItem item : ok.result().items()) {
+            String file = item.file();
             if (file == null) {
                 continue;
             }
-            Path p = root.resolve((String) file).normalize();
-            if (!p.startsWith(root) || ((String) file).startsWith("/")) {
+            Path p = root.resolve(file).normalize();
+            if (!p.startsWith(root) || file.startsWith("/")) {
                 return Outcome.refused(Status.INVALID_INPUT, "content path escapes the source directory");
             }
             if (Files.isSymbolicLink(p) || !Files.isRegularFile(p, LinkOption.NOFOLLOW_LINKS)) {

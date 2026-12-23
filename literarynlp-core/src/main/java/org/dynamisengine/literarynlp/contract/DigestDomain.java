@@ -49,7 +49,11 @@ public enum DigestDomain {
     /** An identity-correction preview. */
     PREVIEW("preview.v1"),
     /** A benchmark's canonical recomputation result (equality checks only). */
-    RUN_RESULT("run-result.v1");
+    RUN_RESULT("run-result.v1"),
+    /** A canonical source manifest that carries extension members (F1, LIT-002A); see {@link #MANIFEST}. */
+    MANIFEST_V2("manifest.v2"),
+    /** A manifest migration receipt (F1, LIT-002A). */
+    MANIFEST_MIGRATION("manifest-migration.v1");
 
     private final String wire;
 

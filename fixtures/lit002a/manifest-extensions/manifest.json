@@ -1,0 +1,74 @@
+{
+  "x-shelf": {
+    "colour": "teal",
+    "tags": [
+      "ferry",
+      null,
+      false,
+      "",
+      "b",
+      "a"
+    ],
+    "empty": {},
+    "nothing": null
+  },
+  "schema": "literarynlp.manifest.v1",
+  "items": [
+    {
+      "key": "book/c2",
+      "role": "prose",
+      "parentPath": [
+        "book"
+      ],
+      "ordinals": {
+        "reading": 2
+      },
+      "language": "en",
+      "composition": "WRITTEN",
+      "authorization": "INCLUDED",
+      "processing": "READ",
+      "content": "sha256:item-content.v1:43604a0ebac49d89362050f02649d52b8e7bdcdee75ca1fc5ce6581e30a693cb",
+      "file": "c2.txt",
+      "x-review": {
+        "pass": 2,
+        "done": true,
+        "flags": [
+          false,
+          null,
+          0
+        ]
+      }
+    },
+    {
+      "key": "book/c1",
+      "role": "prose",
+      "parentPath": [
+        "book"
+      ],
+      "ordinals": {
+        "reading": 1
+      },
+      "language": "en",
+      "composition": "WRITTEN",
+      "authorization": "INCLUDED",
+      "processing": "READ",
+      "content": "sha256:item-content.v1:acf399d6ed3b99cc231e3d1808e82b671ed765a69de0b38a317653743b73d449",
+      "file": "c1.txt",
+      "x-private-note": "EXT-CANARY-5Q: the lantern keeper drowns in the last chapter",
+      "x-scripts": "Ferry · Паром · مِعْدِيَة · 渡し船 · ⛴️ · é",
+      "état": "precomposed key (U+00E9)",
+      "état": "decomposed key (e + U+0301)",
+      "x-numbers": [
+        0,
+        -1,
+        9007199254740991,
+        -9007199254740991
+      ]
+    }
+  ],
+  "collection": "ferry-series",
+  "universe": "riverlands",
+  "work": "ferry-book-ext",
+  "edition": "draft-1",
+  "branch": "main"
+}

@@ -25,14 +25,34 @@ import org.dynamisengine.literarynlp.contract.TypedDigest;
  * @param work       work key
  * @param edition    edition key
  * @param branch     revision branch
- * @param items      items in any order
+ * <p>Encoding (F1, LIT-002A). Members this version does not define are extensions. They are kept with
+ * their exact JSON values, covered by the integrity input and private: no projection, public ID or
+ * reader channel derives from them. A manifest without extensions has exactly the 0.2.0 release-candidate
+ * canonical form ({@value #SCHEMA}) and digest ({@code manifest.v1}). A manifest with extensions is
+ * encoded as {@value #SCHEMA_V2} and digested in the {@code manifest.v2} domain, because the release
+ * candidate's {@code manifest.v1} digest of the same document omitted them ({@link #legacyDigest()};
+ * {@link ManifestMigration} verifies a recording made against it).
+ *
+ * @param items      items in any order; the order is kept (and exported) but is not integrity input
+ * @param extensions optional root members this version does not define (private)
  */
 public record SourceManifest(String collection, String universe, String work, String edition, String branch,
-                             List<ManifestItem> items) {
+                             List<ManifestItem> items, Map<String, Object> extensions) {
 
-    /** Schema name. */
+    /** Schema of a manifest without extensions (unchanged since the 0.2.0 release candidate). */
     public static final String SCHEMA = "literarynlp.manifest.v1";
+    /** Schema of a manifest whose canonical form carries extension members. */
+    public static final String SCHEMA_V2 = "literarynlp.manifest.v2";
+    /** Root member names this version defines; every other root member is an extension. */
+    public static final Set<String> MEMBERS = Set.of("schema", "collection", "universe", "work", "edition", "branch",
+            "items");
     private static final Pattern NAME = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,63}");
+
+    /** A manifest without root extensions (the 0.2.0 release-candidate shape). */
+    public SourceManifest(String collection, String universe, String work, String edition, String branch,
+                          List<ManifestItem> items) {
+        this(collection, universe, work, edition, branch, items, Map.of());
+    }
 
     /** Validates names, unique keys and unique ordinals. */
     public SourceManifest {
@@ -54,6 +74,7 @@ public record SourceManifest(String collection, String universe, String work, St
                 }
             }
         }
+        extensions = Extensions.of(extensions, MEMBERS, "manifest");
     }
 
     /** The item with a key, or null. */
@@ -81,40 +102,111 @@ public record SourceManifest(String collection, String universe, String work, St
         if (!replaced) {
             out.add(item);
         }
-        return new SourceManifest(collection, universe, work, edition, branch, out);
+        return new SourceManifest(collection, universe, work, edition, branch, out, extensions);
     }
 
     /** A copy without the item with this key. */
     public SourceManifest without(String key) {
         return new SourceManifest(collection, universe, work, edition, branch,
-                items.stream().filter(i -> !i.key().equals(key)).toList());
+                items.stream().filter(i -> !i.key().equals(key)).toList(), extensions);
     }
 
-    /** Canonical form, items sorted by key. */
+    /** A copy with other root extension members (validated and deep-copied). */
+    public SourceManifest withExtensions(Map<String, Object> newExtensions) {
+        return new SourceManifest(collection, universe, work, edition, branch, items, newExtensions);
+    }
+
+    /** True when the manifest or any item carries an extension member. */
+    public boolean hasExtensions() {
+        return !extensions.isEmpty() || items.stream().anyMatch(i -> !i.extensions().isEmpty());
+    }
+
+    /** Number of extension values held at the root and in items, nested members and elements included. */
+    public long extensionCount() {
+        long n = 0;
+        for (Map.Entry<String, Object> e : extensions.entrySet()) {
+            n += 1 + Extensions.size(e.getValue());
+        }
+        for (ManifestItem i : items) {
+            for (Map.Entry<String, Object> e : i.extensions().entrySet()) {
+                n += 1 + Extensions.size(e.getValue());
+            }
+        }
+        return n;
+    }
+
+    /** The schema of this manifest's canonical form: {@value #SCHEMA}, or {@value #SCHEMA_V2} with extensions. */
+    public String encoding() {
+        return hasExtensions() ? SCHEMA_V2 : SCHEMA;
+    }
+
+    /** Canonical form (the integrity input), items sorted by key, extensions included, file locators left out. */
     public Map<String, Object> toCanonical() {
+        return canonical(true, false);
+    }
+
+    /**
+     * The exchanged form, as a source directory's {@code manifest.json} stores it: the canonical members
+     * plus each item's file locator, with the items in this manifest's own order (the canonical form sorts
+     * them by key). Reading it back gives an equal manifest; its bytes are K1 canonical JSON.
+     */
+    public Map<String, Object> toDocument() {
+        return canonical(true, true);
+    }
+
+    private Map<String, Object> canonical(boolean withExtensions, boolean document) {
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("schema", SCHEMA);
+        m.put("schema", withExtensions ? encoding() : SCHEMA);
         m.put("collection", collection);
         m.put("universe", universe);
         m.put("work", work);
         m.put("edition", edition);
         m.put("branch", branch);
         List<Object> list = new ArrayList<>();
-        items.stream().sorted((a, b) -> a.key().compareTo(b.key())).forEach(i -> list.add(i.toCanonical()));
+        (document ? items.stream() : items.stream().sorted((a, b) -> a.key().compareTo(b.key())))
+                .forEach(i -> list.add(i.canonical(withExtensions, document)));
         m.put("items", list);
+        if (withExtensions) {
+            m.putAll(extensions);
+        }
         return m;
     }
 
-    /** K2 digest of the canonical manifest (author-side; never shown to a reader). */
+    /**
+     * K2 digest of the canonical manifest (author-side; never shown to a reader): {@code manifest.v1}
+     * without extensions, {@code manifest.v2} with them.
+     */
     public TypedDigest digest() {
-        return TypedDigest.ofCanonical(DigestDomain.MANIFEST, toCanonical());
+        return TypedDigest.ofCanonical(hasExtensions() ? DigestDomain.MANIFEST_V2 : DigestDomain.MANIFEST, toCanonical());
     }
 
-    /** Reads the canonical form (whitespace allowed), refusing unknown schemas and critical extensions. */
+    /**
+     * The digest the 0.2.0 release candidate computed for this manifest: {@code manifest.v1} over the
+     * canonical form with every extension member omitted. Equal to {@link #digest()} when there are no
+     * extensions. It does not cover extension values; use it only to verify an old recording.
+     */
+    public TypedDigest legacyDigest() {
+        return TypedDigest.ofCanonical(DigestDomain.MANIFEST, canonical(false, false));
+    }
+
+    /** Public members only: extension values and item private metadata are withheld. */
+    @Override
+    public String toString() {
+        return "SourceManifest[" + collection + "/" + universe + "/" + work + "/" + edition + "/" + branch + ", items="
+                + items.size() + ", extensions=" + extensionCount() + ", private members withheld]";
+    }
+
+    /**
+     * Reads a manifest document ({@value #SCHEMA} or {@value #SCHEMA_V2}; member order and whitespace
+     * are free), keeping every extension member at the root and item level. Refuses unknown schemas and
+     * critical extensions at either level ({@code UNSUPPORTED}), and wrong member types, values outside
+     * the canonical model and invalid names ({@code INVALID_INPUT}), without quoting extension content.
+     */
     public static Outcome<SourceManifest> fromCanonical(Map<String, Object> m) {
         Object schema = m.get("schema");
-        if (!SCHEMA.equals(schema)) {
-            return Outcome.refused(Status.UNSUPPORTED, "manifest schema " + schema + " is not " + SCHEMA);
+        if (!SCHEMA.equals(schema) && !SCHEMA_V2.equals(schema)) {
+            return Outcome.refused(Status.UNSUPPORTED, "manifest schema " + schema + " is not " + SCHEMA + " or "
+                    + SCHEMA_V2);
         }
         Outcome.Refused<SourceManifest> crit = Critical.check(m, Set.of());
         if (crit != null) {
@@ -123,10 +215,15 @@ public record SourceManifest(String collection, String universe, String work, St
         try {
             List<ManifestItem> items = new ArrayList<>();
             for (Object o : list(m, "items")) {
-                items.add(item(map(o)));
+                Map<String, Object> im = map(o);
+                if (!Critical.unsupported(im, Set.of()).isEmpty()) {
+                    return Outcome.refused(Status.UNSUPPORTED, "item " + im.get("key")
+                            + " declares an unsupported critical extension");
+                }
+                items.add(item(im));
             }
             return Outcome.complete(new SourceManifest(str(m, "collection"), str(m, "universe"), str(m, "work"),
-                    str(m, "edition"), str(m, "branch"), items));
+                    str(m, "edition"), str(m, "branch"), items, Extensions.unknown(m, MEMBERS, "manifest")));
         } catch (IllegalArgumentException | ClassCastException | NullPointerException e) {
             return Outcome.refused(Status.INVALID_INPUT, "invalid manifest: " + e.getMessage());
         }
@@ -135,22 +232,56 @@ public record SourceManifest(String collection, String universe, String work, St
     private static ManifestItem item(Map<String, Object> m) {
         Map<String, Long> ordinals = new LinkedHashMap<>();
         for (Map.Entry<String, Object> e : map(m.get("ordinals")).entrySet()) {
-            ordinals.put(e.getKey(), (Long) e.getValue());
+            if (!(e.getValue() instanceof Long l)) {
+                throw new IllegalArgumentException("an ordinal must be an integer");
+            }
+            ordinals.put(e.getKey(), l);
         }
         List<String> path = new ArrayList<>();
         for (Object o : m.containsKey("parentPath") ? list(m, "parentPath") : List.of()) {
-            path.add((String) o);
+            if (!(o instanceof String part)) {
+                throw new IllegalArgumentException("a parent path holds strings only");
+            }
+            path.add(part);
         }
-        String content = (String) m.get("content");
-        return new ManifestItem(str(m, "key"), Boolean.TRUE.equals(m.get("provisionalKey")), path, ordinals,
+        String content = optional(m, "content");
+        String key = str(m, "key");
+        return new ManifestItem(key, flag(m, "provisionalKey"), path, ordinals,
                 str(m, "role"), str(m, "language"), Composition.valueOf(str(m, "composition")),
                 Authorization.valueOf(str(m, "authorization")), Processing.valueOf(str(m, "processing")),
-                Boolean.TRUE.equals(m.get("gapVisible")), content == null ? null : TypedDigest.parse(content),
-                (String) m.get("title"), (String) m.get("synopsis"));
+                flag(m, "gapVisible"), content == null ? null : TypedDigest.parse(content),
+                optional(m, "title"), optional(m, "synopsis"), optional(m, "file"),
+                Extensions.unknown(m, ManifestItem.MEMBERS, "item " + key));
+    }
+
+    /** An optional boolean member: absent is false; anything but true or false is refused, never coerced. */
+    private static boolean flag(Map<String, Object> m, String k) {
+        if (!m.containsKey(k)) {
+            return false;
+        }
+        if (m.get(k) instanceof Boolean b) {
+            return b;
+        }
+        throw new IllegalArgumentException(k + " must be true or false");
+    }
+
+    /** An optional string member: absent is null; null or another type is refused, never coerced. */
+    private static String optional(Map<String, Object> m, String k) {
+        if (!m.containsKey(k)) {
+            return null;
+        }
+        if (m.get(k) instanceof String v) {
+            return v;
+        }
+        throw new IllegalArgumentException(k + " must be a string");
     }
 
     private static String str(Map<String, Object> m, String k) {
-        return (String) Objects.requireNonNull(m.get(k), "missing " + k);
+        Object v = Objects.requireNonNull(m.get(k), "missing " + k);
+        if (v instanceof String s) {
+            return s;
+        }
+        throw new IllegalArgumentException(k + " must be a string");
     }
 
     @SuppressWarnings("unchecked")

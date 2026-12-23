@@ -34,6 +34,8 @@ import org.dynamisengine.literarynlp.run.ScopedCache;
 import org.dynamisengine.literarynlp.run.Workspace;
 import org.dynamisengine.literarynlp.scope.Projection;
 import org.dynamisengine.literarynlp.scope.Scope;
+import org.dynamisengine.literarynlp.scope.ManifestMigration;
+import org.dynamisengine.literarynlp.scope.SourceManifest;
 import org.dynamisengine.literarynlp.scope.SourceSnapshot;
 import org.dynamisengine.literarynlp.span.ByteSpan;
 import org.dynamisengine.literarynlp.span.ItemSpan;
@@ -109,6 +111,35 @@ class PublicApiTest {
         Outcome<RecordedReading> wrong = RecordedReading.parse("{\"schema\":\"literarynlp.recorded-reading.v9\"}"
                 .getBytes(StandardCharsets.UTF_8));
         assertInstanceOf(Outcome.Refused.class, wrong, "an unknown schema is refused");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void manifestExtensionsRoundTripThroughThePublicApi() throws Exception {
+        // F1 (LIT-002A): an external module reads, exports and reimports a manifest with extensions.
+        Path fixture = fixtures().resolve("lit002a/manifest-extensions");
+        SourceSnapshot s = SourceSnapshot.load(fixture).value();
+        SourceManifest m = s.manifest();
+        assertEquals(SourceManifest.SCHEMA_V2, m.encoding());
+        assertEquals("sha256:manifest.v1:2e55bb2364ed2827e0a106439341f909b0c03aeeff0020df04b496719ad65c81",
+                m.legacyDigest().wire(), "the 0.2.0 release-candidate digest is reproduced for migration");
+        byte[] exported = CanonicalJson.write(m.toDocument());
+        Path copy = tmp.resolve("manifest-copy");
+        Files.createDirectories(copy);
+        Files.write(copy.resolve("manifest.json"), exported);
+        Files.copy(fixture.resolve("c1.txt"), copy.resolve("c1.txt"));
+        Files.copy(fixture.resolve("c2.txt"), copy.resolve("c2.txt"));
+        SourceManifest back = SourceSnapshot.load(copy).value().manifest();
+        assertEquals(m, back);
+        assertEquals(m.digest(), back.digest());
+        assertEquals(java.util.Arrays.asList("ferry", null, false, "", "b", "a"),
+                ((Map<String, Object>) back.extensions().get("x-shelf")).get("tags"));
+        assertEquals(List.of(0L, -1L, 9007199254740991L, -9007199254740991L), back.item("book/c1").extensions().get("x-numbers"));
+        ManifestMigration.Receipt receipt = ManifestMigration.verify(m, m.legacyDigest().wire()).value();
+        assertTrue(ManifestMigration.verifies(receipt, back));
+        String visible = CanonicalJson.writeString(Projection.project(s, Scope.retrospective(m)).value().canonical());
+        assertFalse(visible.contains("EXT-CANARY-5Q") || m.toString().contains("EXT-CANARY-5Q"), "extensions stay private");
+        assertFalse(m.withExtensions(Map.of()).equals(m), "the extension is part of the manifest");
     }
 
     @Test

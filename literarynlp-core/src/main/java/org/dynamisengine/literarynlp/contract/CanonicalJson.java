@@ -446,7 +446,8 @@ public final class CanonicalJson {
                 String key = string(limits.maxKeyChars());
                 if (map.containsKey(key)) {
                     pos = keyAt;
-                    throw error("duplicate key \"" + key + "\"");
+                    // The offset locates it; the name is not quoted, since a member name can be private (F1).
+                    throw error("duplicate key");
                 }
                 skipWhitespace();
                 if (pos >= s.length() || s.charAt(pos) != ':') {

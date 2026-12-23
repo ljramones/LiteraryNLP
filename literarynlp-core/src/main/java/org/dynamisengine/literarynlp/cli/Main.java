@@ -65,6 +65,12 @@ public final class Main {
               verify <book> <citations.json|.jsonl>
               export-text <book> <out.txt>                               plain text plus manifest
 
+            Sources
+              manifest <source-dir> [--export new-file] [--migrate recorded-digest]
+                     validate a source directory's manifest.json: encoding, digests and extension counts
+                     (extension values are private and never printed); --export writes the exchanged
+                     form to a new file (never overwrites); --migrate verifies a release-candidate digest
+
             Qualification
               eval <fixtures-dir> [--out file] [--stories dev|confirmation|independent|all] [--reference dir]
               import-booknlp <book> <input.txt> <booknlp-output-dir> <book-id> [--labels file]
@@ -124,6 +130,7 @@ public final class Main {
             case "cite" -> cite(a);
             case "verify" -> verify(a);
             case "export-text" -> exportText(a);
+            case "manifest" -> manifest(a);
             case "eval" -> eval(a);
             case "import-booknlp" -> importBookNlp(a);
             case "benchmark" -> benchmark(a);
@@ -363,6 +370,48 @@ public final class Main {
         Path manifest = target.resolveSibling(target.getFileName() + ".manifest.json");
         Files.writeString(manifest, Json.writePretty(ex.manifest().toJson()) + "\n", StandardCharsets.UTF_8);
         out.println("wrote " + target.getFileName() + " and " + manifest.getFileName());
+        return 0;
+    }
+
+    private int manifest(Args a) throws IOException {
+        Path dir = Path.of(a.positional(0));
+        org.dynamisengine.literarynlp.contract.Outcome<org.dynamisengine.literarynlp.scope.SourceSnapshot> loaded =
+                org.dynamisengine.literarynlp.scope.SourceSnapshot.load(dir);
+        if (loaded instanceof org.dynamisengine.literarynlp.contract.Outcome.Refused<?> r) {
+            err.println("refused: " + r.status() + " " + r.reason());
+            return 3;
+        }
+        org.dynamisengine.literarynlp.scope.SourceManifest m = loaded.value().manifest();
+        Map<String, Object> report = new LinkedHashMap<>();
+        report.put("schema", "literarynlp.manifest-report.v1");
+        report.put("encoding", m.encoding());
+        report.put("digest", m.digest().wire());
+        if (m.hasExtensions()) {
+            report.put("legacyDigest", m.legacyDigest().wire());
+        }
+        report.put("items", (long) m.items().size());
+        report.put("extensionValues", m.extensionCount());
+        report.put("extensionPrivacy", "private: kept, digested and exported, never printed or projected to a reader");
+        if (a.has("migrate")) {
+            var receipt = org.dynamisengine.literarynlp.scope.ManifestMigration.verify(m, a.option("migrate", ""));
+            if (receipt instanceof org.dynamisengine.literarynlp.contract.Outcome.Refused<?> r) {
+                err.println("refused: " + r.status() + " " + r.reason());
+                return 3;
+            }
+            report.put("receipt", receipt.value().toCanonical());
+            report.put("receiptDigest", receipt.value().digest().wire());
+        }
+        if (a.has("export")) {
+            Path target = Path.of(a.option("export", ""));
+            if (Files.exists(target, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                err.println("error: " + target.getFileName() + " exists; an export never overwrites a file");
+                return 2;
+            }
+            Files.write(target, org.dynamisengine.literarynlp.contract.CanonicalJson.write(m.toDocument()),
+                    java.nio.file.StandardOpenOption.CREATE_NEW);
+            report.put("exported", target.getFileName().toString());
+        }
+        out.println(new String(org.dynamisengine.literarynlp.contract.CanonicalJson.write(report), StandardCharsets.UTF_8));
         return 0;
     }
 

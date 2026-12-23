@@ -43,9 +43,30 @@ public final class Assessments {
      */
     public static Outcome<SealedAssessment> seal(Projection projection, RecordedReading reading,
                                                  org.dynamisengine.literarynlp.scope.SourceManifest manifest) {
+        return seal(projection, reading, manifest, null);
+    }
+
+    /**
+     * Seals a recorded reading whose manifest digest predates the F1 encoding (LIT-002A). The receipt must
+     * name the recorded digest and still verify against the manifest ({@code ManifestMigration}); the
+     * recording itself is not changed. With a null receipt this is {@link #seal(Projection, RecordedReading,
+     * org.dynamisengine.literarynlp.scope.SourceManifest)}.
+     */
+    public static Outcome<SealedAssessment> seal(Projection projection, RecordedReading reading,
+                                                 org.dynamisengine.literarynlp.scope.SourceManifest manifest,
+                                                 org.dynamisengine.literarynlp.scope.ManifestMigration.Receipt receipt) {
         Object recorded = reading.source().get("manifest");
         if (recorded != null && !manifest.digest().wire().equals(recorded)) {
-            return Outcome.refused(Status.STALE, "the recording was made for another source manifest");
+            boolean migrated = receipt != null && receipt.from().equals(recorded)
+                    && org.dynamisengine.literarynlp.scope.ManifestMigration.verifies(receipt, manifest);
+            if (!migrated) {
+                if (manifest.hasExtensions() && manifest.legacyDigest().wire().equals(recorded)) {
+                    return Outcome.refused(Status.STALE, "the recording names this manifest in the 0.2.0 release-"
+                            + "candidate encoding, which left out its extension members; verify a manifest migration "
+                            + "receipt and seal with it");
+                }
+                return Outcome.refused(Status.STALE, "the recording was made for another source manifest");
+            }
         }
         Scope scope = projection.scope();
         boolean prefix = scope.view() == Scope.View.FIRST_READING && scope.through() != null;
