@@ -20,6 +20,7 @@ module org.dynamisengine.literarynlp {
     exports org.dynamisengine.literarynlp.ontology;
     exports org.dynamisengine.literarynlp.provider;
     exports org.dynamisengine.literarynlp.reading;
+    exports org.dynamisengine.literarynlp.revision;
     exports org.dynamisengine.literarynlp.run;
     exports org.dynamisengine.literarynlp.scope;
     exports org.dynamisengine.literarynlp.source;

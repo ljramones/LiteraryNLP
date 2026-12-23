@@ -54,7 +54,10 @@ each section. No push, no tag: everything stays local until the owner reviews it
 - M6 ontology: `ontology` (Rid, Meta, OntRecord with 19 record types, OntologyStore views/trace/tally, Reasoner
   R1-R12 and H10, IdentityGraph, TemporalNetwork, EventIndex). OntologyExamplesTest 23 (Letter + control, Map,
   Rope, two events, relays, memory, lie, conflict, gaps, identity closure, title succession, transitions, time,
-  pronouns per speaker, provenance, validation, separate scoring).
+  pronouns per speaker, provenance, validation, separate scoring). Commit `49b4db8`; core 178.
+- M7 revision: `revision` (Alignment K5, RevisionHistory, Premise, Topic, Ledger K10). AlignmentTest 11,
+  LedgerTest 7 (four axes, revoke/undo/supersede, author-only reopen, notices deduplicated, archive,
+  two identical quotes through move/negate/split/repeat/delete, Revised clue). Core 196.
 
 ## Outstanding
 
@@ -65,7 +68,7 @@ each section. No push, no tag: everything stays local until the owner reviews it
 - [x] 2 Ontology records, rules and typed examples (Letter, Map, Rope, Revised clue, two events, omitted clause, shared body, identity bridge)
 - [x] 3 K7 provider plan/admission, import admission, token budget SPI, H2 leak matrix
 - [x] 4 K9 journal v2 store, retry, recovery, v1 migration, AD-06 retention, crash campaign
-- [ ] 4 K5 alignment, K10 four axes, notices
+- [x] 4 K5 alignment, K10 four axes, notices
 - [ ] 5 K12 assessment seal and presentation, interview session, identity correction, revision scenario
 - [ ] 6 Performance, compatibility, consumers, network denial
 - [ ] Demonstration command, docs, traceability, privacy audit, final clean build, handoff
