@@ -153,7 +153,8 @@ class AuthorInterviewTest {
         JournalStore store = JournalStore.open(dir).value();
         assertEquals(Status.STALE, ((Outcome.Refused<AuthorInterview>) AuthorInterview.open(store, p2, ALIAS)).status());
         RecordedReading r = OrrKel.reading();
-        RecordedReading reread = new RecordedReading(r.reader(), r.settings(), true,
+        RecordedReading reread = new RecordedReading(new RecordedReading.Reader("another-recorded-reader", "2", "RECORDED"),
+                r.settings(), true,
                 Map.of("manifest", revised.manifest().digest().wire(), "view", "RETROSPECTIVE"), r.entries());
         SealedAssessment second = Assessments.seal(p2, reread, revised.manifest()).value();
         Assessments.store(store, second);
@@ -161,7 +162,7 @@ class AuthorInterviewTest {
         AuthorInterview after = AuthorInterview.open(JournalStore.open(dir).value(), p2, ALIAS).value();
         assertEquals(second.id(), after.assessment().id());
         AuthorInterview.Agenda b = after.agenda();
-        assertEquals(List.of("q5"), ids(b.waiting()), "closure and settled answers survive the revision");
+        assertEquals(List.of("q5"), ids(b.waiting()), "closure and settled answers survive the revision and a new reader");
         assertEquals(Ledger.Discussion.CLOSED, after.recall(RINGS_BY_ALIAS).discussion());
         assertEquals("The rings are different; do not ask again.", after.recall(RINGS).closeReason());
         after.reopen(RINGS_BY_ALIAS, Ledger.AUTHOR, "Chapter 12 changes this.");
@@ -190,5 +191,84 @@ class AuthorInterviewTest {
         assertEquals(List.of("cutting", "open"), r.answers().get(1).rejected().stream()
                 .map(AuthorInterview.Alternative::id).toList());
         assertInstanceOf(Outcome.Complete.class, s.stop());
+    }
+
+    @Test
+    void everyKindOfResponseKeepsTheAuthorsClassificationAndNothingIsInferred() throws IOException {
+        AuthorInterview s = session();
+        s.respond("q1", AuthorInterview.Action.REJECT, "None of these: it is the storm.", null,
+                AuthorInterview.Concerns.READER_INFERENCE, null);
+        assertEquals(Status.INVALID_INPUT, ((Outcome.Refused<Commit>) s.respond("q2", AuthorInterview.Action.REJECT, "x", "same",
+                null, null)).status(), "a rejection cannot adopt a suggestion");
+        s.respond("q2", AuthorInterview.Action.CONFIRM, "Yes.", null, AuthorInterview.Concerns.WORLD_TRUTH, null);
+        Topic ashRing = new Topic("riverlands", "identity", List.of("o:ash-ring", "o:copper-ring"), "same object");
+        assertTrue(s.recall(ashRing).answers().isEmpty(), "no other topic is settled by inference");
+        assertEquals("q5", s.current().orElseThrow().questionId());
+        s.respond("q5", AuthorInterview.Action.INTENTIONAL_INCONSISTENCY, "The mane changes colour on purpose.", null,
+                AuthorInterview.Concerns.DEPICTION_PREFERENCE, null);
+        AuthorInterview after = session();
+        AuthorInterview.Answer rej = after.recall(SAW_IT).answers().getFirst();
+        assertEquals(List.of("REJECT", "READER_INFERENCE"), List.of(rej.action(), rej.concerns().name()));
+        assertEquals(List.of("cutting", "other", "open"), rej.rejected().stream().map(AuthorInterview.Alternative::id).toList());
+        AuthorInterview.Answer conf = after.recall(RINGS).answers().getFirst();
+        assertEquals(List.of("same", "WORLD_TRUTH"), List.of(conf.adopted().id(), conf.concerns().name()),
+                "CONFIRM adopts the leading suggestion");
+        AuthorInterview.Answer inc = after.recall(new Topic("riverlands", "detail", List.of("o:mare"), "significance"))
+                .answers().getFirst();
+        assertEquals(List.of("INTENTIONAL_INCONSISTENCY", "DEPICTION_PREFERENCE"), List.of(inc.action(), inc.concerns().name()));
+        assertTrue(after.current().isEmpty());
+    }
+
+    @Test
+    void suppliedAndCorrectedAnswersAndAnUnstatedClassificationStaysUnclassified() throws IOException {
+        AuthorInterview s = session();
+        s.respond("q1", AuthorInterview.Action.SUPPLY, "Kel saw it from the bridge in chapter nine.", null,
+                AuthorInterview.Concerns.FUTURE_PLAN, null);
+        s.respond("q2", AuthorInterview.Action.CORRECT, "No.", "different", AuthorInterview.Concerns.CHARACTER_BELIEF, null);
+        s.answer("q5", "Maybe.", null, "detail matters");
+        AuthorInterview after = session();
+        assertEquals("FUTURE_PLAN", after.recall(SAW_IT).answers().getFirst().concerns().name());
+        assertEquals("different", after.recall(RINGS).answers().getFirst().adopted().id());
+        AuthorInterview.Answer plain = after.recall(new Topic("riverlands", "detail", List.of("o:mare"), "significance"))
+                .answers().getFirst();
+        assertEquals(List.of("ANSWER", "UNCLASSIFIED"), List.of(plain.action(), plain.concerns().name()),
+                "silence after a suggested classification is never approval");
+    }
+
+    @Test
+    void aCleanReadingCanEndWithoutAnyQuestion() throws IOException {
+        Path other = tmp.resolve("clean");
+        JournalStore store = JournalStore.open(other).value();
+        RecordedReading r = OrrKel.reading();
+        RecordedReading noQuestions = r.withEntries(r.entries().stream().filter(e -> !e.kind().equals("question")).toList(),
+                true);
+        SealedAssessment a = Assessments.seal(projection, noQuestions, source.manifest()).value();
+        Assessments.store(store, a);
+        Assessments.present(store, a, "test-consumer");
+        AuthorInterview s = AuthorInterview.open(store, projection, ALIAS).value();
+        assertTrue(s.current().isEmpty(), "no quota: nothing is asked when the reading raises nothing");
+    }
+
+    @Test
+    void burdenIsCountedFromTheJournalWithTheAuthorsVerdicts() throws IOException {
+        AuthorInterview s = session();
+        AuthorInterview.Burden b0 = s.burden();
+        assertEquals(List.of(7, 5, 2, 0, 0), List.of(b0.raised(), b0.waiting(), b0.suppressed(), b0.answered(), b0.skipped()));
+        s.answer("q1", "Not yet.", null, "open");
+        s.skip("q2");
+        s.feedback("q1", AuthorInterview.Feedback.USEFUL, "good catch");
+        s.feedback("q2", AuthorInterview.Feedback.NUISANCE, "obvious");
+        s.feedback(null, AuthorInterview.Feedback.MISSED_PROBLEM, "the mare changes colour and nobody asked");
+        assertEquals(Status.INVALID_INPUT, ((Outcome.Refused<Commit>) s.feedback("q9", AuthorInterview.Feedback.USEFUL, ""))
+                .status());
+        assertEquals(Status.INVALID_INPUT, ((Outcome.Refused<Commit>) s.feedback("q1", AuthorInterview.Feedback.MISSED_PROBLEM,
+                "")).status());
+        s.idea("Ash could own the mare.");
+        s.stop();
+        AuthorInterview.Burden b = session().burden();
+        assertEquals(List.of(1, 1, 1, 1, 1), List.of(b.answered(), b.unclassified(), b.skipped(), b.stops(), b.ideas()));
+        assertEquals(Map.of(AuthorInterview.Feedback.USEFUL, 1, AuthorInterview.Feedback.NUISANCE, 1,
+                AuthorInterview.Feedback.MISSED_PROBLEM, 1), b.verdicts());
+        assertEquals("q5", session().current().orElseThrow().questionId(), "feedback neither asks nor answers anything");
     }
 }

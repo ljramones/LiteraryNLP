@@ -56,7 +56,12 @@ def topic(kind, subjects, aspect):
     return {'world': 'riverlands', 'kind': kind, 'subjects': sorted(subjects), 'aspect': aspect}
 
 def main():
-    root = os.path.join('fixtures', 'lit002')
+    write(os.path.join('fixtures', 'lit002'))
+    # The packaged demonstration reads the same bytes from the jar.
+    write(os.path.join('literarynlp-core', 'src', 'main', 'resources', 'org', 'dynamisengine', 'literarynlp', 'cli',
+                       'lit002'))
+
+def write(root):
     src = os.path.join(root, 'orr-kel')
     os.makedirs(src, exist_ok=True)
     items = []
@@ -67,6 +72,18 @@ def main():
         items.append({'key': key, 'parentPath': [key.split('/')[0]], 'ordinals': {'reading': ordinal}, 'role': 'prose',
                       'language': 'en', 'composition': 'WRITTEN', 'authorization': 'INCLUDED', 'processing': 'READ',
                       'content': typed_digest('item-content.v1', data), 'file': name})
+    # A visible unwritten gap between the volumes: its title and synopsis are private and never projected.
+    items.insert(2, {'key': 'v1/c3', 'parentPath': ['v1'], 'ordinals': {'reading': 25}, 'role': 'prose',
+                     'language': 'en', 'composition': 'UNWRITTEN', 'authorization': 'INCLUDED',
+                     'processing': 'PENDING', 'gapVisible': True, 'title': 'GAP-TITLE-CANARY-4R',
+                     'synopsis': 'Kel returns the ring GAP-SYNOPSIS-CANARY-8M'})
+    # An author note: a different role, so the default scope excludes it.
+    note = 'Author note: NOTE-CANARY-2X the ring belonged to Ash all along.\n'.encode('utf-8')
+    with open(os.path.join(src, 'note-1.txt'), 'wb') as f:
+        f.write(note)
+    items.append({'key': 'notes/n1', 'parentPath': ['notes'], 'ordinals': {'reading': 15}, 'role': 'note',
+                  'language': 'en', 'composition': 'WRITTEN', 'authorization': 'INCLUDED', 'processing': 'READ',
+                  'content': typed_digest('item-content.v1', note), 'file': 'note-1.txt'})
     manifest = {'schema': 'literarynlp.manifest.v1', 'collection': 'ferry-series', 'universe': 'riverlands',
                 'work': 'ferry-book-1', 'edition': 'draft-3', 'branch': 'main', 'items': items}
     with open(os.path.join(src, 'manifest.json'), 'wb') as f:
@@ -118,8 +135,11 @@ def main():
                'reader': {'id': 'literarynlp.recorded-fixture-reader', 'version': 'fixture-2026-12-1', 'kind': 'RECORDED'},
                'settings': {'persona': 'first-time adult reader', 'note': 'invented recording; replay proves workflow only'},
                'complete': True,
+               # K2 over the canonical manifest as SourceManifest.toCanonical defines it: items sorted
+               # by key, without the loader-only `file` member.
                'source': {'manifest': typed_digest('manifest.v1', enc(dict(manifest, items=[
-                   {k: v for k, v in i.items() if k != 'file'} for i in items])).encode('utf-8')),
+                   {k: v for k, v in i.items() if k != 'file'} for i in sorted(items, key=lambda i: i['key'])]))
+                   .encode('utf-8')),
                           'view': 'RETROSPECTIVE'},
                'entries': entries}
     with open(os.path.join(root, 'recorded-reading-orr-kel.json'), 'wb') as f:

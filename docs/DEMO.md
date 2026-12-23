@@ -5,7 +5,7 @@ output below was produced by the released jar exactly as shown, trimmed only whe
 run it yourself, build once (see [SETUP.md](SETUP.md)), then:
 
 ```
-L="java -jar literarynlp-core/target/literarynlp-0.1.0.jar"
+L="java -jar literarynlp-core/target/literarynlp-0.2.0.jar"
 B=fixtures/dev/lantern-ferry.book.json
 S=fixtures/dev/lantern-ferry.setting.json
 LOG=/tmp/demo-decisions.jsonl     # any new file; it is created on the first answer

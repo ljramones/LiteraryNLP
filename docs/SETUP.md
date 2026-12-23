@@ -11,10 +11,10 @@
 ```
 mvn -pl literarynlp-core -am install                 # first time; fetches Maven plugins and JUnit
 mvn -o -pl literarynlp-core -am clean install        # afterwards, fully offline
-java -jar literarynlp-core/target/literarynlp-0.1.0.jar     # prints the command list
+java -jar literarynlp-core/target/literarynlp-0.2.0.jar     # prints the command list
 ```
 
-The jar is `org.dynamisengine:literarynlp:0.1.0`, JPMS module `org.dynamisengine.literarynlp`.
+The jar is `org.dynamisengine:literarynlp:0.2.0`, JPMS module `org.dynamisengine.literarynlp`.
 
 ### Isolated repository (as used for qualification)
 
@@ -58,7 +58,7 @@ approved spellings, aliases and variants. See `fixtures/dev/` for both.
 
 ## Commands
 
-`L="java -jar literarynlp-core/target/literarynlp-0.1.0.jar"`
+`L="java -jar literarynlp-core/target/literarynlp-0.2.0.jar"`
 
 | Command | What it does |
 |---|---|

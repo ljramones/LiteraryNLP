@@ -4,8 +4,29 @@ A Java 25 library that reads English fiction on your own machine and gives a nov
 check. Every finding cites the exact passage. Where the text is open, it asks instead of guessing, and
 it never decides who is who for the author.
 
-Release **0.1.0** · `org.dynamisengine:literarynlp:0.1.0` · Apache-2.0 · JDK 25 only, no network, no models.
-Release notes: [CHANGELOG.md](CHANGELOG.md). Consumer contract: [docs/API.md](docs/API.md).
+**0.2.0 release candidate** (unreleased) · `org.dynamisengine:literarynlp:0.2.0` · Apache-2.0 · JDK 25 only,
+no network, no models. Latest release: 0.1.0. Release notes: [CHANGELOG.md](CHANGELOG.md). Consumer
+contract: [docs/API.md](docs/API.md) (0.1.0, unchanged) and [docs/lit-002/API-MAPPING.md](docs/lit-002/API-MAPPING.md)
+(0.2.0 additions).
+
+## New in 0.2.0: foundations for an independent literary reader
+
+0.2.0 adds the following, without a live reader:
+
+- exact source scopes with content-free gaps;
+- leak-free, reproducible first readings;
+- a durable decision journal with crash recovery, archive, revoke, marked purge and marker-free erasure;
+- a typed ontology with epistemic rules;
+- decisions that survive revision;
+- a sealed-assessment workflow that keeps the author interview closed until a complete reading has been
+  delivered.
+
+See the [guide](docs/lit-002/GUIDE.md). One command runs the whole acceptance scenario on a disposable copy
+of an invented story:
+
+```
+java -jar literarynlp-core/target/literarynlp-0.2.0.jar demo
+```
 
 ## What it answers
 
@@ -28,7 +49,7 @@ decisions that relied on it stale.
 
 ```
 mvn -pl literarynlp-core -am install
-L="java -jar literarynlp-core/target/literarynlp-0.1.0.jar"
+L="java -jar literarynlp-core/target/literarynlp-0.2.0.jar"
 $L questions fixtures/dev/lantern-ferry.book.json --setting fixtures/dev/lantern-ferry.setting.json --decisions my-decisions.jsonl
 ```
 
@@ -55,7 +76,8 @@ chronology. Results:
   [QUALIFICATION.md §5](docs/QUALIFICATION.md#5-independent-qualification-release).
 
 A 100k-word novel analyses in about 0.5 s cold and 0.26 s
-warm on an Apple M4 Max ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
+warm on an Apple M4 Max ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)). For the 0.2.0 recomputation after a
+decision or edit, see [docs/lit-002/PERFORMANCE.md](docs/lit-002/PERFORMANCE.md).
 
 ## Layout
 

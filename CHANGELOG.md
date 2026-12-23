@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.2.0 (release candidate, unreleased)
+
+Foundations for independent literary reading (CLAUDE-LIT-002). Additive: every 0.1.0 API and behaviour is
+unchanged and pinned by characterization tests. The core still needs only Java 25.
+
+### Added
+
+- **Contracts** (`contract`): K1 canonical JSON with an independent Python oracle; K2 typed digests; K8
+  `Outcome` and `Status` results; fail-closed critical extensions.
+- **Exact text** (`span`): byte-exact spans with UTF-16, code-point and grapheme views; quote binding
+  with exact, ambiguous and unbound results; the commission's Unicode fixture.
+- **Scope** (`scope`): source manifests with independent composition, authorization and processing;
+  projections that expose only visible text, content-free gaps and coverage; local IDs.
+- **Providers and runs** (`provider`, `run`): explicit provider plans; import admission bound to the
+  exact projection; reproducible first-reading runs with run manifests and receipts; an H2 leak matrix
+  (10 perturbations × 10 channels, 1 and 16 workers, two locales, fresh JVMs).
+- **Journal** (`journal`): K9 durable store with framed records, retry-first appends, optimistic heads,
+  roll-forward and quarantine recovery, and read-only on ambiguous damage. Also AD-06 archive, revoke,
+  marked purge and marker-free erasure, reversible migration of 0.1.0 decision logs, and a seeded
+  1,000-write crash campaign with real process kills.
+- **Ontology** (`ontology`): typed records with provenance, the R1–R12 epistemic reasoner with H10
+  perspective checks, an identity graph and a temporal network.
+- **Revision** (`revision`): K5 alignment with proof and lineage, and the K10 four-axis decision ledger
+  (evidence, authority, applicability, discussion), with topics, author-only reopen, declined proposals
+  and deduplicated notices.
+- **Assessment and interview** (`assessment`): K12 sealed assessments, durable presentation receipts
+  and the interview gate; a one-question-at-a-time author interview with exact answers, unconfirmed
+  echoes, suppression and closure; and direct identity correction with preview, confirmation, undo and
+  comparison.
+- CLI `demo`: the LIT-002 acceptance scenario on a disposable store.
+- `Interview.compare(State, State)`.
+- `examples/consumer-v2`: a named-module consumer; `scripts/consumer-check.sh` now also checks 0.1.0
+  source compatibility and network denial.
+
+### Fixed
+
+- A first reading of a whole novel (about 50k words or more) failed because its output exceeded the 16 MiB
+  parse limit. Library output now uses `CanonicalJson.Limits.OUTPUT`.
+
+### Not included
+
+- A live literary reader (LIT-003). The bundled reading is a recording that proves the workflow only.
+- A fine-grained dependency index. See `docs/lit-002/PERFORMANCE.md`.
+
 ## 0.1.0 (2026-12-22)
 
 First release. `org.dynamisengine:literarynlp:0.1.0` needs Java 25 and nothing else at run time.

@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.dynamisengine</groupId>
         <artifactId>literarynlp-parent</artifactId>
-        <version>0.1.0</version>
+        <version>0.2.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>literarynlp-onnx</artifactId>
@@ -24,7 +24,7 @@
         <dependency>
             <groupId>org.dynamisengine</groupId>
             <artifactId>literarynlp</artifactId>
-            <version>0.1.0</version>
+            <version>0.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.microsoft.onnxruntime</groupId>

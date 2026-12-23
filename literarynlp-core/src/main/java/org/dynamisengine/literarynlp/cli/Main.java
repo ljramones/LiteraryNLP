@@ -70,6 +70,9 @@ public final class Main {
               import-booknlp <book> <input.txt> <booknlp-output-dir> <book-id> [--labels file]
               benchmark [--words 100000] [--chapters 20] [--seed 42] [--warm 5] [--effects 10] [--out file]
 
+            0.2.0 demonstration
+              demo [--dir empty-dir] [--keep]   LIT-002 acceptance scenario on a disposable store (exit 0 = all hold)
+
             <book> is a literarynlp.book.v1 JSON file, or a .txt file (paragraphs separated by blank
             lines; a line starting with '#' or 'Chapter' starts a chapter).
             """;
@@ -124,6 +127,7 @@ public final class Main {
             case "eval" -> eval(a);
             case "import-booknlp" -> importBookNlp(a);
             case "benchmark" -> benchmark(a);
+            case "demo" -> demo(a);
             default -> throw new IllegalArgumentException("unknown command '" + command + "'\n" + USAGE);
         };
     }
@@ -377,6 +381,21 @@ public final class Main {
                 Integer.parseInt(a.option("effects", "10")));
         emit(a, Json.writePretty(report));
         return 0;
+    }
+
+    private int demo(Args a) throws IOException {
+        boolean temp = !a.has("dir");
+        Path dir = temp ? Files.createTempDirectory("literarynlp-demo-") : Path.of(a.option("dir", null));
+        int code = Lit002Demo.run(dir, out);
+        if (temp && !a.has("keep")) {
+            try (var walk = Files.walk(dir)) {
+                walk.sorted(java.util.Comparator.reverseOrder()).forEach(f -> f.toFile().delete());
+            }
+            out.println("disposable directory removed");
+        } else {
+            out.println("kept " + (temp ? "a temporary directory (see --dir)" : "the given directory"));
+        }
+        return code;
     }
 
     private int importBookNlp(Args a) throws IOException {

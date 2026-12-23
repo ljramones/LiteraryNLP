@@ -206,10 +206,16 @@ public final class Lit002Benchmark {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("projection", p.digest().wire());
         result.put("analysis", FirstReadingRun.canonicalize(a.toJson()));
+        // Entry IDs are store-specific (each store has a random identity); the journal sequence is
+        // what equal histories share, so results compare across launches and stores.
+        Map<String, Long> sequenceOf = new java.util.HashMap<>();
+        for (Entry e : journal) {
+            sequenceOf.put(e.entryId(), e.sequence());
+        }
         List<Object> ds = new ArrayList<>();
         for (Ledger.DecisionState d : view.decisions()) {
-            ds.add(List.of(d.entryId(), d.evidence().name(), d.authority().name(), d.applicability().name(),
-                    d.discussion().name()));
+            ds.add(List.of(sequenceOf.getOrDefault(d.entryId(), -1L), d.evidence().name(), d.authority().name(),
+                    d.applicability().name(), d.discussion().name()));
         }
         result.put("decisions", ds);
         result.put("notices", (long) view.notices().size());
@@ -252,6 +258,14 @@ public final class Lit002Benchmark {
         Map<String, String> texts = texts(book);
         SourceSnapshot source = snapshot(texts);
         Path dir = Files.createTempDirectory("literarynlp-bench-");
+        // Removed on normal completion by cleanup(); the hook also removes it when a run fails.
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try {
+                cleanup(dir);
+            } catch (IOException | java.io.UncheckedIOException ignored) {
+                // already removed
+            }
+        }));
         JournalStore store = JournalStore.open(dir.resolve("journal")).value();
         RevisionHistory history = new RevisionHistory();
         Projection p = Projection.project(source, Scope.retrospective(source.manifest())).value();
@@ -261,6 +275,9 @@ public final class Lit002Benchmark {
     }
 
     private static void cleanup(Path dir) throws IOException {
+        if (!Files.exists(dir)) {
+            return;
+        }
         try (var walk = Files.walk(dir)) {
             walk.sorted(java.util.Comparator.reverseOrder()).forEach(f -> f.toFile().delete());
         }

@@ -50,6 +50,84 @@ public final class AuthorInterview {
     public static final String CLASSIFIED = "answer.classified";
     /** An unsolicited author idea, kept verbatim and unclassified. */
     public static final String IDEA = "author.idea";
+    /** Journal kind of the author's verdict on a question or on the interview. */
+    public static final String FEEDBACK = "interview.feedback";
+
+    /** The author's verdict, kept for burden measurement (H9); never a quota. */
+    public enum Feedback {
+        /** The question helped. */
+        USEFUL,
+        /** The question did not help. */
+        NOT_USEFUL,
+        /** The question was a nuisance (repetitive, obvious or intrusive). */
+        NUISANCE,
+        /** A problem the reading should have raised and did not (no question ID). */
+        MISSED_PROBLEM
+    }
+
+    /**
+     * Burden counters (07, H9): instrumented in LIT-002, evaluated against author value in LIT-004.
+     * They count; they never set a target number of questions.
+     *
+     * @param raised      questions in the current assessment
+     * @param waiting     questions still waiting (including deferred)
+     * @param suppressed  paraphrases, aliases and dependents withheld
+     * @param quarantined uncertain overlaps with closed topics
+     * @param answered    answers of every kind, including deliberate ambiguity
+     * @param unclassified answers the author has not classified
+     * @param skipped     skips
+     * @param deferred    deferrals
+     * @param closed      topic closures
+     * @param reopened    reopenings
+     * @param stops       interview stops
+     * @param ideas       ideas the author volunteered
+     * @param notices     change notices recorded
+     * @param verdicts    author feedback by kind
+     */
+    public record Burden(int raised, int waiting, int suppressed, int quarantined, int answered, int unclassified,
+                         int skipped, int deferred, int closed, int reopened, int stops, int ideas, int notices,
+                         Map<Feedback, Integer> verdicts) {
+        /** Copies. */
+        public Burden {
+            verdicts = Map.copyOf(verdicts);
+        }
+    }
+
+    /** How the author responds (INT-03). */
+    public enum Action {
+        /** A free answer, unclassified. */
+        ANSWER,
+        /** Adopts the leading suggestion. */
+        CONFIRM,
+        /** Adopts another suggestion or gives a different answer. */
+        CORRECT,
+        /** Rejects every suggestion. */
+        REJECT,
+        /** Supplies information the question lacked. */
+        SUPPLY,
+        /** The text is meant to stay open. */
+        DELIBERATELY_AMBIGUOUS,
+        /** An inconsistency the author intends. */
+        INTENTIONAL_INCONSISTENCY
+    }
+
+    /** What an answer is about, only ever stated by the author (never inferred). */
+    public enum Concerns {
+        /** Not stated. */
+        UNCLASSIFIED,
+        /** What is true in the story world. */
+        WORLD_TRUTH,
+        /** What a character believes. */
+        CHARACTER_BELIEF,
+        /** What a reader can infer. */
+        READER_INFERENCE,
+        /** What the author intends. */
+        AUTHOR_INTENT,
+        /** A plan for later writing. */
+        FUTURE_PLAN,
+        /** How something should be depicted. */
+        DEPICTION_PREFERENCE
+    }
 
     /**
      * A suggested alternative.
@@ -129,16 +207,17 @@ public final class AuthorInterview {
      * One recorded answer.
      *
      * @param decision    entry ID
-     * @param sequence    journal sequence
-     * @param action      ANSWER or DELIBERATELY_AMBIGUOUS
+     * @param sequence    journal sequence (time of origin)
+     * @param action      an {@link Action} name
      * @param words       the author's exact words
      * @param adopted     the alternative the author adopted, or null when unclassified
-     * @param rejected    offered alternatives the author did not adopt (only once one was adopted)
+     * @param rejected    offered alternatives the author did not adopt (once one was adopted, or all on REJECT)
      * @param echo        the unconfirmed echo, or null
      * @param authority   ACTIVE, SUPERSEDED, REVOKED or UNDONE
+     * @param concerns    what the author said the answer concerns
      */
     public record Answer(String decision, long sequence, String action, String words, Alternative adopted,
-                         List<Alternative> rejected, String echo, Ledger.Authority authority) {
+                         List<Alternative> rejected, String echo, Ledger.Authority authority, Concerns concerns) {
     }
 
     private final JournalStore store;
@@ -336,7 +415,7 @@ public final class AuthorInterview {
 
     private Outcome<Commit> append(String retryKey, String kind, Map<String, Object> body) throws IOException {
         String refusal = Ledger.admit(store.entries(), kind, body);
-        if (refusal != null && !Set.of(SKIPPED, DEFERRED, STOPPED, CLASSIFIED, IDEA).contains(kind)) {
+        if (refusal != null && !Set.of(SKIPPED, DEFERRED, STOPPED, CLASSIFIED, IDEA, FEEDBACK).contains(kind)) {
             return Outcome.refused(Status.INVALID_INPUT, refusal);
         }
         return store.append(new AppendRequest(retryKey, store.head(), kind, body), Cancellation.NONE);
@@ -395,37 +474,56 @@ public final class AuthorInterview {
      * @param echo        an optional system reading of the answer, stored as unconfirmed
      */
     public Outcome<Commit> answer(String questionId, String words, String alternative, String echo) throws IOException {
+        return respond(questionId, Action.ANSWER, words, alternative, Concerns.UNCLASSIFIED, echo);
+    }
+
+    /**
+     * Responds to the current question (INT-03). The decision covers exactly this question's topic: no
+     * other topic is settled by inference.
+     *
+     * @param action      how the author responds; CONFIRM takes the leading suggestion when none is named
+     * @param words       the author's exact words
+     * @param alternative the suggestion adopted (CONFIRM, CORRECT), or null
+     * @param concerns    what the author says the answer is about; UNCLASSIFIED unless the author states it
+     * @param echo        an optional system reading of the answer, stored as unconfirmed
+     */
+    public Outcome<Commit> respond(String questionId, Action action, String words, String alternative, Concerns concerns,
+                                   String echo) throws IOException {
         Outcome<Asked> c = requireCurrent(questionId);
         if (c instanceof Outcome.Refused<Asked> r) {
             return r.as();
         }
         Asked q = c.value();
-        if (alternative != null && q.alternatives().stream().noneMatch(a -> a.id().equals(alternative))) {
-            return Outcome.refused(Status.INVALID_INPUT, "no alternative " + alternative);
+        String chosen = alternative;
+        if (action == Action.CONFIRM && chosen == null && !q.alternatives().isEmpty()) {
+            chosen = q.alternatives().getFirst().id();
+        }
+        if (action == Action.REJECT && chosen != null) {
+            return Outcome.refused(Status.INVALID_INPUT, "a rejection adopts no suggestion");
+        }
+        String pick = chosen;
+        if (pick != null && q.alternatives().stream().noneMatch(a -> a.id().equals(pick))) {
+            return Outcome.refused(Status.INVALID_INPUT, "no alternative " + pick);
         }
         Map<String, Object> extra = asked(q);
-        if (alternative != null) {
-            extra.put("alternative", alternative);
+        if (pick != null) {
+            extra.put("alternative", pick);
+        }
+        if (action == Action.REJECT) {
+            extra.put("rejectedAll", true);
         }
         if (echo != null) {
             extra.put("echo", Map.of("text", echo, "status", "unconfirmed"));
         }
-        Map<String, Object> body = Ledger.decision(q.topic(), "ANSWER", words, null, premises(q, words), supersedes(q.topic()),
+        Map<String, Object> body = Ledger.decision(q.topic(), action.name(), words,
+                (concerns == null ? Concerns.UNCLASSIFIED : concerns).name(), premises(q, words), supersedes(q.topic()),
                 extra);
         return append("answer:" + q.assessment() + ":" + q.questionId() + ":" + store.head().sequence(), Ledger.DECISION, body);
     }
 
     /** Marks the current question as deliberately ambiguous (settles it without resolving it). */
     public Outcome<Commit> ambiguous(String questionId, String note) throws IOException {
-        Outcome<Asked> c = requireCurrent(questionId);
-        if (c instanceof Outcome.Refused<Asked> r) {
-            return r.as();
-        }
-        Asked q = c.value();
-        Map<String, Object> body = Ledger.decision(q.topic(), "DELIBERATELY_AMBIGUOUS", note, null, premises(q, note),
-                supersedes(q.topic()), asked(q));
-        return append("ambiguous:" + q.assessment() + ":" + q.questionId() + ":" + store.head().sequence(),
-                Ledger.DECISION, body);
+        return respond(questionId, Action.DELIBERATELY_AMBIGUOUS, note, null, Concerns.UNCLASSIFIED, null);
     }
 
     private Outcome<Commit> mark(String questionId, String kind, String reason) throws IOException {
@@ -457,8 +555,14 @@ public final class AuthorInterview {
         if (c instanceof Outcome.Refused<Asked> r) {
             return r.as();
         }
-        return append("close:" + c.value().topic().key().prefix(24) + ":" + store.head().sequence(), Ledger.CLOSE,
-                Ledger.topic(c.value().topic(), Ledger.AUTHOR, reason));
+        return closeTopic(c.value().topic(), reason);
+    }
+
+    /** Closes a topic the author has already discussed (for example after answering it). */
+    public Outcome<Commit> closeTopic(Topic topic, String reason) throws IOException {
+        Topic t = topic.canonical(alias);
+        return append("close:" + t.key().prefix(24) + ":" + store.head().sequence(), Ledger.CLOSE,
+                Ledger.topic(t, Ledger.AUTHOR, reason));
     }
 
     /** Reopens a topic. Only the author may. */
@@ -510,6 +614,83 @@ public final class AuthorInterview {
         return append("idea:" + assessment.id() + ":" + store.head().sequence(), IDEA, body);
     }
 
+    /**
+     * Records the author's verdict on a question of this assessment, or on the interview as a whole
+     * ({@code questionId} null, as for {@link Feedback#MISSED_PROBLEM}).
+     */
+    public Outcome<Commit> feedback(String questionId, Feedback verdict, String words) throws IOException {
+        if (questionId != null && questionEntries().stream().noneMatch(q -> q.id().equals(questionId))) {
+            return Outcome.refused(Status.INVALID_INPUT, "no question " + questionId + " in this assessment");
+        }
+        if (verdict == Feedback.MISSED_PROBLEM && questionId != null) {
+            return Outcome.refused(Status.INVALID_INPUT, "a missed problem names no question");
+        }
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("actor", Ledger.AUTHOR);
+        body.put("assessment", assessment.id());
+        if (questionId != null) {
+            body.put("question", questionId);
+        }
+        body.put("verdict", verdict.name());
+        body.put("words", words == null ? "" : words);
+        return append("feedback:" + assessment.id() + ":" + store.head().sequence(), FEEDBACK, body);
+    }
+
+    private List<RecordedReading.Entry> questionEntries() {
+        return assessment.entries().stream().filter(q -> "question".equals(q.kind())).toList();
+    }
+
+    /** The burden counters over the journal and the current agenda. */
+    public Burden burden() {
+        Agenda a = agenda();
+        int answered = 0;
+        int unclassified = 0;
+        int skipped = 0;
+        int deferred = 0;
+        int closed = 0;
+        int reopened = 0;
+        int stops = 0;
+        int ideas = 0;
+        int notices = 0;
+        Set<String> classified = new java.util.HashSet<>();
+        Map<Feedback, Integer> verdicts = new java.util.EnumMap<>(Feedback.class);
+        List<Entry> journal = store.entries();
+        for (Entry e : journal) {
+            if (CLASSIFIED.equals(e.kind()) && !e.marker()) {
+                classified.add((String) e.body().get("target"));
+            }
+        }
+        for (Entry e : journal) {
+            if (e.marker()) {
+                continue;
+            }
+            switch (e.kind()) {
+                case Ledger.DECISION -> {
+                    if (e.body().containsKey("question")) {
+                        answered++;
+                        if (!e.body().containsKey("alternative") && !classified.contains(e.entryId())
+                                && "ANSWER".equals(e.body().get("action"))) {
+                            unclassified++;
+                        }
+                    }
+                }
+                case SKIPPED -> skipped++;
+                case DEFERRED -> deferred++;
+                case Ledger.CLOSE -> closed++;
+                case Ledger.REOPEN -> reopened++;
+                case STOPPED -> stops++;
+                case IDEA -> ideas++;
+                case Ledger.NOTICE -> notices++;
+                case FEEDBACK -> verdicts.merge(Feedback.valueOf((String) e.body().get("verdict")), 1, Integer::sum);
+                default -> {
+                }
+            }
+        }
+        return new Burden(questionEntries().size(), a.waiting().size() + a.deferred().size(), a.suppressed().size(),
+                a.quarantined().size(), answered, unclassified, skipped, deferred, closed, reopened, stops, ideas, notices,
+                verdicts);
+    }
+
     // ------------------------------------------------------------------------------------------- recall
 
     /** Everything recorded about a topic (by any alias), including rejected alternatives and reasons. */
@@ -538,11 +719,18 @@ public final class AuthorInterview {
             }
             String chosen = adoptedLater.getOrDefault(e.entryId(), (String) b.get("alternative"));
             Alternative adopted = offered.stream().filter(a -> a.id().equals(chosen)).findFirst().orElse(null);
-            List<Alternative> rejected = adopted == null ? List.of()
-                    : offered.stream().filter(a -> !a.id().equals(chosen)).toList();
+            List<Alternative> rejected = Boolean.TRUE.equals(b.get("rejectedAll")) ? List.copyOf(offered)
+                    : adopted == null ? List.of() : offered.stream().filter(a -> !a.id().equals(chosen)).toList();
             Object echo = b.get("echo");
+            Concerns concerns;
+            try {
+                concerns = Concerns.valueOf((String) b.getOrDefault("concerns", "UNCLASSIFIED"));
+            } catch (IllegalArgumentException ex) {
+                concerns = Concerns.UNCLASSIFIED;
+            }
             answers.add(new Answer(e.entryId(), e.sequence(), (String) b.get("action"), (String) b.get("answer"), adopted,
-                    rejected, echo instanceof Map<?, ?> m ? (String) m.get("text") : null, st.authority().get(e.entryId())));
+                    rejected, echo instanceof Map<?, ?> m ? (String) m.get("text") : null, st.authority().get(e.entryId()),
+                    concerns));
         }
         return new Recall(t, st.discussion().getOrDefault(t.key(), Ledger.Discussion.OPEN), st.closeReasons().get(t.key()),
                 answers);
