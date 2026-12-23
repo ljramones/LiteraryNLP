@@ -45,9 +45,49 @@ rm -rf "$COMPAT" && mkdir -p "$COMPAT"
 cp -R "$ROOT/examples/consumer/src" "$COMPAT/src"
 sed "s#<version>0.1.0</version>#<version>$VERSION</version>#" "$ROOT/examples/consumer/pom.xml" > "$COMPAT/pom.xml"
 cd "$COMPAT"
-"${MVN[@]}" clean test
+# The sources must compile unchanged. One test is expected to fail, and only for the documented F3
+# difference (LIT-002A): it answers the "Mr. Hale" question by position ("x2"), and because a title no
+# longer rules a candidate out, the second explanation now names another person. Any other failure, or
+# that test passing, stops the check. Recorded decisions keep their meaning (step 2b).
+"${MVN[@]}" clean test -Dmaven.test.failure.ignore=true
 [ "$(surefire_jar $VERSION)" = "$installed" ] || { echo "compat consumer did not use the isolated jar" >&2; exit 5; }
-echo "0.1.0 consumer sources compile and pass unchanged against $VERSION"
+python3 -I - target/surefire-reports <<'PY' || exit 5
+import glob, re, sys
+total = failed = 0
+unexpected = []
+for f in glob.glob(sys.argv[1] + '/TEST-*.xml'):
+    x = open(f, encoding='utf-8').read()
+    for case in re.finditer(r'<testcase name="([^"]*)" classname="([^"]*)"[^>]*?(/>|>(.*?)</testcase>)', x, re.S):
+        total += 1
+        body = case.group(4) or ''
+        if '<failure' in body or '<error' in body:
+            failed += 1
+            name = case.group(2).rsplit('.', 1)[-1] + '.' + case.group(1)
+            if not (name == 'ReadingSessionTest.questionPassagesCorrectionAndIntactJournals'
+                    and "&apos;Mr. Hale&apos; is Tomas Hale" in body):
+                unexpected.append(name)
+if unexpected or failed != 1:
+    print('unexpected compat result: failed=%d unexpected=%s' % (failed, unexpected), file=sys.stderr)
+    sys.exit(1)
+print('0.1.0 consumer sources compile unchanged against 0.2.0: %d of %d tests pass; 1 fails by the documented '
+      'F3 difference (an answer chosen by position, x2, names another explanation)' % (total - failed, total))
+PY
+
+echo "== 2b. a decision recorded by 0.1.0 replays to the same entity under $VERSION"
+DEC="$ROOT/.work/compat-decisions"
+rm -rf "$DEC" && mkdir -p "$DEC"
+if [ -f "$RELEASED" ]; then
+  java -jar "$RELEASED" decide "$ROOT/fixtures/dev/lantern-ferry.book.json" --question 'Q:mention:m:ch3.p3:1-9' \
+    --type CORRECT --answer x2 --decisions "$DEC/log.jsonl" --setting "$ROOT/fixtures/dev/lantern-ferry.setting.json" > /dev/null
+  cp "$DEC/log.jsonl" "$DEC/log.recorded"
+  java -jar "$installed" retrospective "$ROOT/fixtures/dev/lantern-ferry.book.json" --decisions "$DEC/log.jsonl" \
+    --setting "$ROOT/fixtures/dev/lantern-ferry.setting.json" --out "$DEC/retrospective.json" > /dev/null
+  grep -q "'Mr. Hale' is Arthur Hale" "$DEC/retrospective.json" || { echo "a 0.1.0 decision changed meaning" >&2; exit 5; }
+  cmp -s "$DEC/log.recorded" "$DEC/log.jsonl" || { echo "the 0.1.0 decision log was rewritten" >&2; exit 5; }
+  echo "the 0.1.0 decision (x2 = Arthur Hale, by entity) replays as 'Mr. Hale' is Arthur Hale; the log is unchanged"
+else
+  echo "SKIPPED: no released 0.1.0 jar in the local repository"
+fi
 
 echo "== 3. consumer-v2 (named module) against $VERSION"
 cd "$ROOT/examples/consumer-v2"
