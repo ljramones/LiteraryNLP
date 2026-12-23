@@ -940,7 +940,9 @@ public final class CastAnalyzer {
             Map<String, Mention> lastMention = new LinkedHashMap<>();
             for (SegmentedParagraph wp : window(p)) {
                 for (Mention o : mentionsIn(wp.paragraphId())) {
-                    if (pos(o) >= pos(m) || o.type() == Mention.Type.PRONOUN) {
+                    // A pronoun already resolved keeps its character in the scene ("Lina gave him the sign"):
+                    // without it, a character carried only by pronouns drops out and another looks unique.
+                    if (pos(o) >= pos(m) || o.type() == Mention.Type.PRONOUN && links.get(o.id()) == null) {
                         continue;
                     }
                     if (quote == null && o.inQuote()) {
@@ -1162,10 +1164,21 @@ public final class CastAnalyzer {
                         break;
                     }
                     Mention subject = null;
+                    // A name or description directly before the verb is its subject ("..., and Sefa said"),
+                    // even when an earlier clause of the sentence names someone else.
                     for (Mention o : mentionsIn(p.paragraphId())) {
-                        if (o.tokenEnd() <= v && o.tokenStart() >= s.tokenStart() && !o.inQuote()) {
+                        if (o.tokenEnd() == v && o.tokenStart() >= s.tokenStart() && !o.inQuote()
+                                && o.type() != Mention.Type.PRONOUN) {
                             subject = o;
                             break;
+                        }
+                    }
+                    for (Mention o : mentionsIn(p.paragraphId())) {
+                        if (subject != null) {
+                            break;
+                        }
+                        if (o.tokenEnd() <= v && o.tokenStart() >= s.tokenStart() && !o.inQuote()) {
+                            subject = o;
                         }
                     }
                     if (subject != null) {

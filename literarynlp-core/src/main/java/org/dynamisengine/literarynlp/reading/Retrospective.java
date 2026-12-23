@@ -175,10 +175,22 @@ public record Retrospective(Analysis analysis, IdentityView identity, Map<String
         return new Referent(mentionId, l.status(), null, List.copyOf(groups), "TEXT", null);
     }
 
-    /** Assertions from the setting's approved aliases, matched to entities by name. */
+    /**
+     * Assertions from the setting's approved aliases, matched to entities by name. An alias the setting gives to
+     * more than one canonical name ("Tam" for both Tam Gully and Tamsin Rook) says the name is shared, not that
+     * those people are one, so it asserts nothing.
+     */
     public static List<IdentityView.Assertion> settingAssertions(Cast cast, Setting setting) {
         List<IdentityView.Assertion> out = new ArrayList<>();
+        Map<String, Set<String>> canonicals = new LinkedHashMap<>();
         for (Setting.Alias alias : setting.approvedAliases()) {
+            canonicals.computeIfAbsent(Setting.fold(alias.alias()), k -> new LinkedHashSet<>())
+                    .add(Setting.fold(alias.canonical()));
+        }
+        for (Setting.Alias alias : setting.approvedAliases()) {
+            if (canonicals.get(Setting.fold(alias.alias())).size() > 1) {
+                continue;
+            }
             List<String> withAlias = entitiesNamed(cast, alias.alias());
             List<String> withName = entitiesNamed(cast, alias.canonical());
             for (String a : withAlias) {

@@ -82,7 +82,8 @@ public final class Lexicon {
             "for", "if", "though", "although", "because", "since", "until", "unless", "while", "whilst", "as",
             "after", "before", "once", "then", "now", "later", "soon", "still", "even", "only", "just", "also",
             "again", "already", "almost", "always", "never", "often", "sometimes", "perhaps", "maybe", "suddenly",
-            "finally", "slowly", "quickly", "at", "in", "on", "by", "with", "without", "within", "from", "to",
+            "finally", "slowly", "quickly", "afterward", "afterwards", "meanwhile", "halfway", "instead",
+            "otherwise", "somehow", "anyway", "at", "in", "on", "by", "with", "without", "within", "from", "to",
             "into", "onto", "upon", "over", "under", "above", "below", "beneath", "beside", "behind", "beyond",
             "across", "through", "near", "far", "outside", "inside", "around", "about", "against", "along",
             "among", "between", "down", "up", "off", "out", "past", "toward", "towards", "of", "there", "here",
@@ -143,6 +144,13 @@ public final class Lexicon {
 
     /** Abbreviations that keep their full stop but may end a sentence. */
     public static final Set<String> OTHER_ABBREVIATIONS = set("etc", "vs", "viz", "cf", "approx", "ibid", "ca", "inc", "ltd", "co");
+
+    /**
+     * Abbreviations that introduce a number ("No. 7", "Mk. IV", "Vol. 2"). They keep their full stop, and do not
+     * end a sentence, only when a numeral follows; "no" only before digits, so "No. I won't." still splits.
+     */
+    public static final Set<String> NUMBER_ABBREVIATIONS = set("no", "nos", "mk", "vol", "vols", "fig", "figs", "op",
+            "pp");
 
     /** Word-initial elisions written with a leading apostrophe. */
     public static final Set<String> ELISIONS = set("tis", "twas", "twere", "twill", "twould", "em", "til", "cause",

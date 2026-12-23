@@ -14,7 +14,8 @@ import java.util.List;
  *   <li>a free-standing apostrophe after a plural ("the boys' boots") is its own {@code QUOTE} token;
  *       the quote detector later decides whether it is a closing mark;</li>
  *   <li>word-initial elisions keep their apostrophe ("'Tis", "'Twas", "'em");</li>
- *   <li>titles, initials and dotted abbreviations keep their full stop ("Mr.", "J.", "p.m.");</li>
+ *   <li>titles, initials and dotted abbreviations keep their full stop ("Mr.", "J.", "p.m."), and so do
+ *   number abbreviations before a numeral ("No. 7", "Mk. IV");</li>
  *   <li>internal hyphens join ("forty-eight", "a-cold"); decimals and thousands separators join;</li>
  *   <li>runs of Han, Hiragana and Katakana form one token; emoji keep their modifiers.</li>
  * </ul>
@@ -207,6 +208,9 @@ public final class Tokenizer {
         if (Lexicon.TITLE_ABBREVIATIONS.contains(key) || Lexicon.OTHER_ABBREVIATIONS.contains(key)) {
             return end + 1;
         }
+        if (Lexicon.NUMBER_ABBREVIATIONS.contains(key) && numeralFollows(text, end + 1, !key.startsWith("no"))) {
+            return end + 1;
+        }
         if (word.length() == 1 && Character.isUpperCase(word.charAt(0))) {
             int k = end + 1;
             while (k < n && text.charAt(k) == ' ') {
@@ -223,6 +227,26 @@ public final class Tokenizer {
             }
         }
         return end;
+    }
+
+    /** True when, after spaces, a numeral follows: digits, or with {@code roman} an upper-case Roman numeral. */
+    private static boolean numeralFollows(String text, int from, boolean roman) {
+        int n = text.length();
+        int k = from;
+        while (k < n && text.charAt(k) == ' ') {
+            k++;
+        }
+        if (k == from || k >= n) {
+            return false;
+        }
+        int e = k;
+        if (Character.isDigit(text.charAt(k))) {
+            return true;
+        }
+        while (roman && e < n && "IVXLCDM".indexOf(text.charAt(e)) >= 0) {
+            e++;
+        }
+        return e > k && (e >= n || !Character.isLetter(text.charAt(e)));
     }
 
     /** True when the text just before {@code start} is a title abbreviation with its full stop. */

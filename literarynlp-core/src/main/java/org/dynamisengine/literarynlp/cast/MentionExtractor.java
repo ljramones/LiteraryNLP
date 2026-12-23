@@ -27,6 +27,13 @@ import org.dynamisengine.literarynlp.text.Token;
  * continuation.
  */
 public final class MentionExtractor {
+    /** Prepositions that cannot follow a sentence-initial name used as a subject. */
+    private static final Set<String> INITIAL_PREPOSITIONS = Set.of("in", "at", "to", "from", "toward", "towards",
+            "into", "onto", "near", "beyond", "through", "across", "outside", "inside", "past", "via", "around", "over",
+            "of", "before", "after", "under", "beneath", "below", "above", "behind", "beside", "between", "among",
+            "against", "along", "within", "without", "upon", "with", "during", "until", "since", "by", "for");
+    /** Subject pronouns, which cannot directly follow a name that is itself the subject. */
+    private static final Set<String> SUBJECT_PRONOUNS = Set.of("i", "you", "he", "she", "it", "we", "they");
     private static final Set<String> COPULAS = Set.of("was", "were", "is", "are", "be", "been", "being", "became",
             "become", "becomes", "seemed", "seems", "remained", "'s");
     private static final Set<String> TRAVEL_CUES = Set.of("reached", "reach", "reaches", "left", "leave", "leaves",
@@ -329,6 +336,20 @@ public final class MentionExtractor {
         if (next != null && (Lexicon.SPEECH_VERBS.contains(next.key()) || next.key().equals("'s"))) {
             return true;
         }
+        // A capitalised first word followed by a preposition or a subject pronoun ("Halfway over she...",
+        // "Bread before kings") is an adverbial or a noun, not a person acting: a named subject is followed
+        // by its verb. Names seen elsewhere mid-sentence were accepted above.
+        if (next != null && (INITIAL_PREPOSITIONS.contains(next.key()) || SUBJECT_PRONOUNS.contains(next.key()))) {
+            return false;
+        }
+        // "Nineteen days", "Sixty-nine years", "Eleven-metre swell": a number word, not a name.
+        if (isNumberWord(key)) {
+            return false;
+        }
+        // "Play the recording", "Fetch a lamp": a word directly before a determiner opens an imperative.
+        if (next != null && Lexicon.DETERMINERS.contains(next.key())) {
+            return false;
+        }
         if (stats.lowercaseWords.contains(key) || Lexicon.COMMON_CAPITALISED.contains(key)) {
             return false;
         }
@@ -336,6 +357,17 @@ public final class MentionExtractor {
             return false;
         }
         return next != null && (next.kind() == Token.Kind.WORD && next.isLowerCase() || next.text().equals(","));
+    }
+
+    private static final Set<String> NUMBER_WORDS = Set.of("one", "two", "three", "four", "five", "six", "seven",
+            "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+            "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
+            "hundred", "thousand");
+
+    /** A number word, alone or as the first part of a hyphenated word ("sixty-nine", "eleven-metre"). */
+    private static boolean isNumberWord(String key) {
+        int dash = key.indexOf('-');
+        return NUMBER_WORDS.contains(dash > 0 ? key.substring(0, dash) : key);
     }
 
     private static boolean isPersonCandidate(List<Token> ts, int from, int to, boolean titled, Stats stats) {

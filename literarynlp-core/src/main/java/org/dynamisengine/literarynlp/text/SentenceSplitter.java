@@ -11,8 +11,8 @@ import java.util.Set;
  * non-title abbreviation, or an interrupting dash directly before a closing quotation mark. Closing
  * marks and brackets after it are absorbed into the sentence. The boundary is kept unless the next
  * word is lower-case (dialogue tags, trailing ellipses), the next words form a speech tag with a
- * capitalised speaker ("‘Wait!’ Greta called."), or the candidate is a title abbreviation or an
- * initial. Limits: a sentence ending in a title abbreviation is not split, a capitalised name after
+ * capitalised speaker ("‘Wait!’ Greta called."), or the candidate is a title abbreviation, a number
+ * abbreviation before its numeral ("No. 7", "Mk. IV"), or an initial. Limits: a sentence ending in a title abbreviation is not split, a capitalised name after
  * an ellipsis starts a new sentence, and CJK full stops always split.
  */
 public final class SentenceSplitter {
@@ -63,7 +63,8 @@ public final class SentenceSplitter {
             case DASH -> i + 1 < tokens.size() && roles[i + 1] == QuoteDetector.Role.CLOSE;
             case ABBREVIATION -> {
                 String bare = Lexicon.key(t.text().substring(0, t.text().length() - 1));
-                boolean title = Lexicon.TITLE_ABBREVIATIONS.contains(bare);
+                boolean title = Lexicon.TITLE_ABBREVIATIONS.contains(bare)
+                        || Lexicon.NUMBER_ABBREVIATIONS.contains(bare);
                 boolean initial = t.text().length() == 2 && Character.isUpperCase(t.text().charAt(0));
                 yield !title && !initial;
             }
