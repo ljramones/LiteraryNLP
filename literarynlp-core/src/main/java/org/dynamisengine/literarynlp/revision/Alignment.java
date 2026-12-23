@@ -403,8 +403,8 @@ public final class Alignment {
                     }
                 }
                 notes.add("a paragraph break now divides the anchor");
-                return new Result(a, Kind.SPLIT, parts, List.of(), new Proof("token-diff", beforeOk, afterOk,
-                        mapped.size(), total, notes));
+                return asMove(new Result(a, Kind.SPLIT, parts, List.of(), new Proof("token-diff", beforeOk, afterOk,
+                        mapped.size(), total, notes)), a, now, before, after, ns, ne);
             }
             if (mapped.size() == total && runs(mapped).size() == 1) {
                 Candidate c = new Candidate(now.key(), now.revision(), now.spanOfUtf16(ns, ne), region);
@@ -413,7 +413,10 @@ public final class Alignment {
                     return single(a, k, c, new Proof("token-diff", true, true, total, total, notes));
                 }
                 Result elsewhere = search(a, after, new ArrayList<>(notes));
-                if (elsewhere.kind() == Kind.MOVED || elsewhere.proof().method().equals("quote-and-context")) {
+                // LIT-002A: a twin that already had the anchor's quote and context in the old revision is not
+                // where the anchor went; the decision must not jump to it.
+                if ((elsewhere.kind() == Kind.MOVED || elsewhere.proof().method().equals("quote-and-context"))
+                        && !explainedByAnother(a, before, a.before(), a.after())) {
                     return elsewhere;
                 }
                 if (explainedByAnother(a, before, before(n, ns), after(n, ne))) {
@@ -446,15 +449,62 @@ public final class Alignment {
                         Candidate tailPart = new Candidate(other.key(), other.revision(), other.spanOfUtf16(0, rest.length()),
                                 rest);
                         notes.add("the anchor now continues at the start of " + other.key());
-                        return new Result(a, Kind.SPLIT, List.of(head, tailPart), List.of(),
-                                new Proof("token-diff", beforeOk, afterOk, mapped.size(), total, notes));
+                        return asMove(new Result(a, Kind.SPLIT, List.of(head, tailPart), List.of(),
+                                new Proof("token-diff", beforeOk, afterOk, mapped.size(), total, notes)), a, now, before, after,
+                                ns, ne);
                     }
                 }
             }
         }
         Candidate c = new Candidate(now.key(), now.revision(), now.spanOfUtf16(ns, ne), n.substring(ns, ne));
         notes.add("the anchored text changed");
-        return single(a, Kind.EDITED, c, new Proof("token-diff", beforeOk, afterOk, mapped.size(), total, notes));
+        return asMove(single(a, Kind.EDITED, c, new Proof("token-diff", beforeOk, afterOk, mapped.size(), total, notes)), a,
+                now, before, after, ns, ne);
+    }
+
+    /**
+     * LIT-002A (LIT-R01 D2): reconsiders an in-place EDITED or SPLIT verdict as a move within the item. The
+     * token diff at the old position cannot see a paragraph that moved intact inside its own item: the
+     * common prefix and suffix trim part of it away, or its words match a neighbouring paragraph. The
+     * anchor is MOVED only when all of these hold, and otherwise the in-place verdict stands:
+     * <ul>
+     * <li>the old revision held the anchor's quote with its paragraph context only at the anchor, so no
+     *     pre-existing twin can be mistaken for it;</li>
+     * <li>the new revision holds that quote with that context exactly once (more than once is AMBIGUOUS:
+     *     no single target, nothing transfers);</li>
+     * <li>what the diff matched at the old position ({@code [ns, ne)} in the new text) is that relocated
+     *     text itself, so the old position no longer holds an edited version of the anchor.</li>
+     * </ul>
+     */
+    private static Result asMove(Result inPlace, Anchor a, TextItem now, Map<String, TextItem> before,
+                                 Map<String, TextItem> after, int ns, int ne) {
+        if (a.quote().isEmpty() || explainedByAnother(a, before, a.before(), a.after())) {
+            return inPlace;
+        }
+        List<String> notes = new ArrayList<>();
+        notes.add("the diff at the old position gave " + inPlace.kind().name().toLowerCase(java.util.Locale.ROOT)
+                + "; the anchor's quote and paragraph context were searched for");
+        Result found = search(a, after, notes);
+        if (!found.proof().method().equals("quote-and-context")) {
+            return inPlace;
+        }
+        boolean isTheMatchedText = false;
+        for (Candidate c : found.candidates()) {
+            if (c.item().equals(now.key()) && c.revision().equals(now.revision())) {
+                int[] r = now.utf16Range(c.span());
+                isTheMatchedText |= r[0] < ne && ns < r[1];
+            }
+        }
+        if (!isTheMatchedText) {
+            return inPlace;
+        }
+        if (found.kind() == Kind.MOVED) {
+            notes.add("moved within " + now.key() + ": the quote and its paragraph context occur once, and the old"
+                    + " position no longer holds them");
+            return single(a, Kind.MOVED, found.candidates().getFirst(), new Proof("quote-and-context", true, true, 0, 0,
+                    notes));
+        }
+        return found.kind() == Kind.AMBIGUOUS ? found : inPlace;
     }
 
     private static List<List<Integer>> runs(List<Integer> mapped) {
