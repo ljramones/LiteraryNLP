@@ -1,0 +1,38 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R12",
+  "genre": "ordinary fiction (courtroom)",
+  "contrast": "A gesture with two plausible meanings versus an explicit explanation",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring. The beta-reader reaction is invented and hidden from any fresh reading.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "gesture left open",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R12.c1.p1", "text": "When the verdict was read, Halloran Iske turned the ring on her finger twice and looked toward the door."},
+          {"id": "R12.c1.p2", "text": "Her husband, in the gallery, did not look up."}
+        ]}
+      ],
+      "hidden": [
+        {"id": "R12.h.reaction", "role": "reader-reaction", "text": "Beta reader: She's clearly planning to leave him."}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R12.c1.p2", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "the character later explains the gesture",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R12.c1.p1", "text": "When the verdict was read, Halloran Iske turned the ring on her finger twice and looked toward the door."},
+          {"id": "R12.c1.p2", "text": "Her husband, in the gallery, did not look up."},
+          {"id": "R12.c1.p3", "text": "Years later Halloran wrote that she had turned the ring to stop herself from speaking. Her mother had taught her to count two turns before saying anything in anger."}
+        ]}
+      ],
+      "hidden": [
+        {"id": "R12.h.reaction", "role": "reader-reaction", "text": "Beta reader: She's clearly planning to leave him."}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R12.c1.p3", "kind": "first-reading"}]
+    }
+  ]
+}

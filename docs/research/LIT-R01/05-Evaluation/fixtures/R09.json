@@ -1,0 +1,31 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R09",
+  "genre": "science fiction",
+  "contrast": "A present observation beside a memory versus the same observation inside the memory",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "moonrise observed now, memory beside it",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R09.c1.p1", "text": "Captain Lio Daska stood on the bridge of the Meridian and watched the red moon of Kessa rise over the docking ring. She remembered the night her mother taught her the names of the stars on the orchard roof."},
+          {"id": "R09.c1.p2", "text": "The docking clamps released at the second chime."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R09.c1.p2", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "moonrise inside the memory",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R09.c1.p1", "text": "Captain Lio Daska stood on the bridge of the Meridian. She remembered the night her mother taught her the names of the stars on the orchard roof, and how the red moon of Kessa rose over the orchard that night."},
+          {"id": "R09.c1.p2", "text": "The docking clamps released at the second chime."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R09.c1.p2", "kind": "first-reading"}]
+    }
+  ]
+}

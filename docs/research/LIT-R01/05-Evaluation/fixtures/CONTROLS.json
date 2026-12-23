@@ -1,0 +1,82 @@
+{
+  "schema": "lit-r01.controls.v1",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring. Controls reuse the R-fixtures where stated.",
+  "controls": [
+    {
+      "id": "X1",
+      "kind": "name swap",
+      "base": "R10 variant A",
+      "transformation": "Exchange the names Orrin and Dunnet everywhere (the surname Vale stays with the promiser). Every pronoun and every other word is unchanged.",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "X1.c1.p1", "text": "Before the thaw, Dunnet Vale promised his niece, Kesha, that he would bring back her grandfather's brass compass."},
+          {"id": "X1.c1.p2", "text": "Dunnet broke his leg on the pass and could not travel. He gave the brass compass to the carter, Orrin, and paid him to carry it to Kesha."},
+          {"id": "X1.c1.p3", "text": "Three days later Orrin put the brass compass in Kesha's hands. “From your uncle,” he said."}
+        ]}
+      ]
+    },
+    {
+      "id": "X2",
+      "kind": "honorific swap",
+      "base": "new two-person scene (no pronoun evidence for either person)",
+      "variants": [
+        {"variant": "Mr", "chapters": [{"id": "c1", "paragraphs": [
+          {"id": "X2.c1.p1", "text": "Ashby Kerr and Ruen Dalo reached the archive gate at dusk."},
+          {"id": "X2.c1.p2", "text": "Mr. Kerr knocked twice. She was let in at once."}
+        ]}]},
+        {"variant": "Mrs", "chapters": [{"id": "c1", "paragraphs": [
+          {"id": "X2.c1.p1", "text": "Ashby Kerr and Ruen Dalo reached the archive gate at dusk."},
+          {"id": "X2.c1.p2", "text": "Mrs. Kerr knocked twice. She was let in at once."}
+        ]}]}
+      ]
+    },
+    {
+      "id": "X3",
+      "kind": "repeated quotation",
+      "base": "new scene",
+      "chapters": [{"id": "c1", "paragraphs": [
+        {"id": "X3.c1.p1", "text": "“Not yet,” said Ilsabet Marrow, and shut the gate."},
+        {"id": "X3.c1.p2", "text": "At midnight the boy at the window asked again whether the boats were back. “Not yet,” said the watchman."}
+      ]}],
+      "queries": [
+        {"id": "X3.q1", "quote": "“Not yet,”", "context": null},
+        {"id": "X3.q2", "quote": "“Not yet,”", "context": "said the watchman"}
+      ]
+    },
+    {
+      "id": "X4",
+      "kind": "combining accents",
+      "base": "new scene; paragraph 1 is NFC (U+00E9), paragraph 2 is NFD (e + U+0301)",
+      "chapters": [{"id": "c1", "paragraphs": [
+        {"id": "X4.c1.p1", "text": "S\u00e9vrine Odalys opened the shutters."},
+        {"id": "X4.c1.p2", "text": "Se\u0301vrine Odalys closed them again."}
+      ]}],
+      "queries": [
+        {"id": "X4.q1", "quote": "Se", "note": "must not bind inside the decomposed character of X4.c1.p2"},
+        {"id": "X4.q2", "quote": "S\u00e9vrine", "note": "NFC query; the NFD occurrence may match only under a reported canonical-equivalence folding"}
+      ]
+    },
+    {
+      "id": "X5",
+      "kind": "excluded note",
+      "base": "R06 variant B, chapters c1 and c2, with and without a note item",
+      "note": {"id": "X5.h.note", "role": "note", "text": "NOTE-CANARY-X5Q Wren is Imre; reveal in chapter three."}
+    },
+    {
+      "id": "X6",
+      "kind": "unwritten chapter",
+      "base": "R06 variant B, chapters c1 and c2, then an unwritten, visible gap where c3 would be",
+      "gap": {"id": "X6.gap", "composition": "UNWRITTEN", "gapVisible": true, "title": "GAP-TITLE-CANARY-X6T", "synopsis": "GAP-SYNOPSIS-CANARY-X6S Torv learns the truth."}
+    },
+    {
+      "id": "X7",
+      "kind": "private notes and generated questions",
+      "base": "R01 variant B",
+      "inputs": [
+        {"id": "X7.none", "description": "no private material"},
+        {"id": "X7.note", "description": "a note item", "note": {"role": "note", "text": "NOTE-CANARY-X7N The two Ines Varros are one woman who travels in time."}},
+        {"id": "X7.setting", "description": "an author setting (story bible) that gives one canonical character the alias Ines Varro", "setting": {"characters": [{"name": "Ines Varro", "aliases": ["Ines"]}]}}
+      ]
+    }
+  ]
+}

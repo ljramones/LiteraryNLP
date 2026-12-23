@@ -1,0 +1,127 @@
+==============================================================================
+CASE A: twelve reports. H = 'the delivery arrived'.
+P(+|H) = 0.80, P(+|not H) = 0.10, so a positive report has likelihood ratio LR+ = 8.
+A negative report has LR- = P(-|H)/P(-|not H) = 0.20/0.90 = 2/9.
+==============================================================================
+
+Prior P(H) = 0.01 (prior odds 1/99)
+  one positive report:                    P(H|e) = 0.074766  (odds x 8)
+  twelve known exact copies of one report: P(H|e) = 0.074766  (copies: LR = 1 each)
+  twelve conditionally independent:       P(H|e) = 0.999999998559  (odds x 8^12 = 68719476736)
+     1 - P(H|e) = 1.441e-09
+   2 independent families, rest copies:    P(H|e) = 0.392638037
+   3 independent families, rest copies:    P(H|e) = 0.837970540
+   4 independent families, rest copies:    P(H|e) = 0.976400477
+   6 independent families, rest copies:    P(H|e) = 0.999622488
+  twelve faithful readers of ONE sensor:   P(H|e) = 0.074766  (same as one report)
+  twelve 95%-faithful readers of one sensor: P(H|e) = 0.074766  (cannot exceed one-sensor value: True)
+  after the one family, one NEW independent observation: positive -> 0.392638, negative -> 0.017641
+
+Prior P(H) = 0.20 (prior odds 1/4)
+  one positive report:                    P(H|e) = 0.666667  (odds x 8)
+  twelve known exact copies of one report: P(H|e) = 0.666667  (copies: LR = 1 each)
+  twelve conditionally independent:       P(H|e) = 0.999999999942  (odds x 8^12 = 68719476736)
+     1 - P(H|e) = 5.821e-11
+   2 independent families, rest copies:    P(H|e) = 0.941176471
+   3 independent families, rest copies:    P(H|e) = 0.992248062
+   4 independent families, rest copies:    P(H|e) = 0.999024390
+   6 independent families, rest copies:    P(H|e) = 0.999984741
+  twelve faithful readers of ONE sensor:   P(H|e) = 0.666667  (same as one report)
+  twelve 95%-faithful readers of one sensor: P(H|e) = 0.666667  (cannot exceed one-sensor value: True)
+  after the one family, one NEW independent observation: positive -> 0.941176, negative -> 0.307692
+
+Prior P(H) = 0.50 (prior odds 1)
+  one positive report:                    P(H|e) = 0.888889  (odds x 8)
+  twelve known exact copies of one report: P(H|e) = 0.888889  (copies: LR = 1 each)
+  twelve conditionally independent:       P(H|e) = 0.999999999985  (odds x 8^12 = 68719476736)
+     1 - P(H|e) = 1.455e-11
+   2 independent families, rest copies:    P(H|e) = 0.984615385
+   3 independent families, rest copies:    P(H|e) = 0.998050682
+   4 independent families, rest copies:    P(H|e) = 0.999755919
+   6 independent families, rest copies:    P(H|e) = 0.999996185
+  twelve faithful readers of ONE sensor:   P(H|e) = 0.888889  (same as one report)
+  twelve 95%-faithful readers of one sensor: P(H|e) = 0.888889  (cannot exceed one-sensor value: True)
+  after the one family, one NEW independent observation: positive -> 0.984615, negative -> 0.640000
+
+Probability of the observed pattern 'all twelve positive':
+  if twelve conditionally independent: P(12+|H) = 0.8^12 = 0.068719;  P(12+|not H) = 0.1^12 = 1.0e-12
+  if one source copied eleven times:   P(12+|H) = 0.8;  P(12+|not H) = 0.1
+  given H, unanimity is 11.642 times more probable under copying than under independence
+  (Unanimity is itself a mild signal of dependence when single reports are only 80% sensitive.)
+
+Unknown dependence: per-report likelihoods do not bound the joint likelihood ratio.
+  Frechet bounds: 0 <= P(all 12 + | H) <= 4/5;  0 <= P(all 12 + | not H) <= 1/10
+  Both lower bounds are 0, so the joint ratio can lie anywhere in [0, infinity) given marginals alone.
+  A range needs a structural assumption; scenarios k = 1..12 families above give 8^1 .. 8^12.
+
+Private retraction (assumption stated): if the original account is withdrawn as unreliable, the whole
+family's likelihood ratio is treated as 1 and the posterior returns to the prior. Any other value
+for a retraction must be argued separately; it is not computed here.
+
+==============================================================================
+CASE C: packaging-line stoppage. Horizon: one week. Unit: EUR (invented).
+==============================================================================
+
+Loss table (EUR, one week): action x state
+                         S       M      SM       E       U
+  Replace sensor      1200   10200    5700    1800   10200
+  Realign rail       11400    2400    6900    3000   11400
+  Both fixes          3600    3600    3600    4200   12600
+  Defer               9000    9000    9000     600    9000
+  P(camera shows a physical jam | state): S=1/20, M=9/10, SM=3/5, E=1/10, U=3/10
+
+--- Base case: camera for one shift, total cost 700 ---
+  probabilities: S=2/5, M=7/20, SM=1/20, E=1/10, U=1/10
+  expected loss, act now 'Replace sensor':  5535.00
+  expected loss, act now 'Realign rail':  7185.00
+  expected loss, act now 'Both fixes':  4560.00
+  expected loss, act now 'Defer':  8160.00
+  best action without measuring: Both fixes (4560.00)
+  result J: P=0.4050; posterior S=0.0494, M=0.7778, SM=0.0741, E=0.0247, U=0.0741; best 'Realign rail' (3859.26)
+  result N: P=0.5950; posterior S=0.6387, M=0.0588, SM=0.0336, E=0.1513, U=0.1176; best 'Replace sensor' (3030.25)
+  expected loss if the measurement were free: 3366.00 (both methods agree; rule J->Realign rail, N->Replace sensor)
+  EVSI = 4560.00 - 3366.00 = 1194.00;  measurement cost = 700.00;  net value = 494.00
+  => MEASURE FIRST (under these invented assumptions)
+
+--- Sensitivity 1: camera needs a line stop to install, total cost 1500 ---
+  probabilities: S=2/5, M=7/20, SM=1/20, E=1/10, U=1/10
+  expected loss, act now 'Replace sensor':  5535.00
+  expected loss, act now 'Realign rail':  7185.00
+  expected loss, act now 'Both fixes':  4560.00
+  expected loss, act now 'Defer':  8160.00
+  best action without measuring: Both fixes (4560.00)
+  result J: P=0.4050; posterior S=0.0494, M=0.7778, SM=0.0741, E=0.0247, U=0.0741; best 'Realign rail' (3859.26)
+  result N: P=0.5950; posterior S=0.6387, M=0.0588, SM=0.0336, E=0.1513, U=0.1176; best 'Replace sensor' (3030.25)
+  expected loss if the measurement were free: 3366.00 (both methods agree; rule J->Realign rail, N->Replace sensor)
+  EVSI = 4560.00 - 3366.00 = 1194.00;  measurement cost = 1500.00;  net value = -306.00
+  => ACT NOW: Both fixes (under these invented assumptions)
+
+--- Sensitivity 2: assessed P(sensor only) 0.60, P(obstruction only) 0.15 ---
+  probabilities: S=3/5, M=3/20, SM=1/20, E=1/10, U=1/10
+  expected loss, act now 'Replace sensor':  3735.00
+  expected loss, act now 'Realign rail':  8985.00
+  expected loss, act now 'Both fixes':  4560.00
+  expected loss, act now 'Defer':  8160.00
+  best action without measuring: Replace sensor (3735.00)
+  result J: P=0.2350; posterior S=0.1277, M=0.5745, SM=0.1277, E=0.0426, U=0.1277; best 'Both fixes' (4774.47)
+  result N: P=0.7650; posterior S=0.7451, M=0.0196, SM=0.0261, E=0.1176, U=0.0915; best 'Replace sensor' (2388.24)
+  expected loss if the measurement were free: 2949.00 (both methods agree; rule J->Both fixes, N->Replace sensor)
+  EVSI = 3735.00 - 2949.00 = 786.00;  measurement cost = 700.00;  net value = 86.00
+  => MEASURE FIRST (under these invented assumptions)
+
+Without defensible probabilities: regret per state (loss minus the best loss in that state).
+  Replace sensor         0    7800    2100    1200    1200   max regret 7800   worst loss 10200
+  Realign rail       10200       0    3300    2400    2400   max regret 10200   worst loss 11400
+  Both fixes          2400    1200       0    3600    3600   max regret 3600   worst loss 12600
+  Defer               7800    6600    5400       0       0   max regret 7800   worst loss 9000
+  Minimax regret chooses 'Both fixes'; minimax loss (pure pessimism) chooses 'Defer'.
+
+E-admissibility along the segment between the two assessments (old order -> corrected order),
+101 exact points. 'Measure' = expected loss with the camera result used optimally + 700.
+  optimal: Measure (camera 700)     for lambda in [0.00, 1.00]
+  best immediate action: Replace sensor   for lambda in [0.00, 0.45]
+  best immediate action: Both fixes       for lambda in [0.46, 1.00]
+  Actions never optimal anywhere on the segment are not E-admissible over this set.
+
+Units: every loss is EUR for a one-week horizon. Probabilities are dimensionless and sum to 1.
+All cross-method checks passed.

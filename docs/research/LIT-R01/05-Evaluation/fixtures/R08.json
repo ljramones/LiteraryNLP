@@ -1,0 +1,43 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R08",
+  "genre": "ordinary fiction (village mystery)",
+  "contrast": "A clue moves from before the reveal to after it",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring. Paragraph IDs travel with their content when it moves.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "clue presented before the confession",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R08.p-theft", "text": "On the night of the harvest fair someone emptied the poor box in the chapel at Wennick."},
+          {"id": "R08.p-clue", "text": "That night, by the chapel gate, the schoolteacher Wynn Hartle noticed fresh white paint on the sexton's boots. The vestry had been painted that afternoon."}
+        ]},
+        {"id": "c2", "paragraphs": [
+          {"id": "R08.p-confess", "text": "On Sunday the sexton, Bram Ollery, stood before the congregation and confessed that he had taken the money."}
+        ]}
+      ],
+      "cutoffs": [
+        {"id": "K1", "through": "c1", "kind": "first-reading"},
+        {"id": "K2", "through": "c2", "kind": "first-reading"}
+      ]
+    },
+    {
+      "variant": "B",
+      "condition": "clue presented after the confession, dated to the fair night",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R08.p-theft", "text": "On the night of the harvest fair someone emptied the poor box in the chapel at Wennick."}
+        ]},
+        {"id": "c2", "paragraphs": [
+          {"id": "R08.p-confess", "text": "On Sunday the sexton, Bram Ollery, stood before the congregation and confessed that he had taken the money."},
+          {"id": "R08.p-clue", "text": "On the night of the fair, by the chapel gate, the schoolteacher Wynn Hartle had noticed fresh white paint on the sexton's boots. The vestry had been painted that afternoon. She told no one until after the confession."}
+        ]}
+      ],
+      "cutoffs": [
+        {"id": "K1", "through": "c1", "kind": "first-reading"},
+        {"id": "K2", "through": "c2", "kind": "first-reading"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R04",
+  "genre": "ordinary fiction (historical river town)",
+  "contrast": "Two reports share an origin versus two independent observations (the commission's worked example, with invented names)",
+  "provenance": "Invented for LIT-R01, 2026-12-23, following the commission's worked example for R04. Public-development material; ineligible for blind scoring.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "the second speaker relays the ferryman",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R04.c1.p1", "text": "Before dawn the ferryman, Hosk Abernay, told the toll clerk, Mabry Fenn, that the chain had broken in the night."},
+          {"id": "R04.c1.p2", "text": "At noon Tavi Quell leaned on the toll window and said to Mabry, “The ferryman told me the chain snapped.”"}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R04.c1.p2", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "the second speaker claims to be an eyewitness",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R04.c1.p1", "text": "Before dawn the ferryman, Hosk Abernay, told the toll clerk, Mabry Fenn, that the chain had broken in the night."},
+          {"id": "R04.c1.p2", "text": "At noon Tavi Quell leaned on the toll window and said to Mabry, “I watched the chain snap from the quay.”"}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R04.c1.p2", "kind": "first-reading"}]
+    }
+  ]
+}

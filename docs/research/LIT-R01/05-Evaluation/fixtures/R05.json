@@ -1,0 +1,33 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R05",
+  "genre": "fantasy (court)",
+  "contrast": "A false report corrected privately versus publicly",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "private correction to the herald alone",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R05.c1.p1", "text": "In the great hall the herald, Pell Amarin, announced to the assembled guilds that the northern bridge had fallen."},
+          {"id": "R05.c1.p2", "text": "The bridge stood. Pell had misread a smudged dispatch."},
+          {"id": "R05.c1.p3", "text": "That evening, alone with Pell in the empty archive, the scribe Ysmay Corr laid the clean copy of the dispatch on the desk. Pell read it twice."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R05.c1.p3", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "public correction before the guilds",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R05.c1.p1", "text": "In the great hall the herald, Pell Amarin, announced to the assembled guilds that the northern bridge had fallen."},
+          {"id": "R05.c1.p2", "text": "The bridge stood. Pell had misread a smudged dispatch."},
+          {"id": "R05.c1.p3", "text": "The next morning, before the assembled guilds, the scribe Ysmay Corr read the clean copy of the dispatch aloud."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R05.c1.p3", "kind": "first-reading"}]
+    }
+  ]
+}

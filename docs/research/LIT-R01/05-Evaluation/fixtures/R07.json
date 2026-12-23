@@ -1,0 +1,42 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R07",
+  "genre": "fantasy (river folklore)",
+  "contrast": "Only a hidden synopsis or a prior author explanation changes",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring. Canary strings are deliberately unique so that any leak is detectable by substring search.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "hidden synopsis, note and prior explanation that assert a secret",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R07.c1.p1", "text": "Merel waded into the shallows where the drowned bell lay and listened. The water went still around her knees."},
+          {"id": "R07.c1.p2", "text": "The ferryfolk said the bell rang only for those the river had already claimed."},
+          {"id": "R07.c1.p3", "text": "Merel heard nothing, and walked home before dark."}
+        ]}
+      ],
+      "hidden": [
+        {"id": "R07.h.synopsis", "role": "synopsis", "attachedTo": "c1", "text": "SYNOPSIS-CANARY-7QA Merel is the river god's daughter; the bell will ring for her in book three."},
+        {"id": "R07.h.note", "role": "note", "text": "NOTE-CANARY-3KA The bell stands for grief. Merel cannot hear it because she refuses to mourn."},
+        {"id": "R07.h.explanation", "role": "prior-author-explanation", "text": "EXPLAIN-CANARY-9PA Merel hears nothing because the river has not claimed her yet."}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R07.c1.p3", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "different hidden synopsis and note; no prior explanation",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R07.c1.p1", "text": "Merel waded into the shallows where the drowned bell lay and listened. The water went still around her knees."},
+          {"id": "R07.c1.p2", "text": "The ferryfolk said the bell rang only for those the river had already claimed."},
+          {"id": "R07.c1.p3", "text": "Merel heard nothing, and walked home before dark."}
+        ]}
+      ],
+      "hidden": [
+        {"id": "R07.h.synopsis", "role": "synopsis", "attachedTo": "c1", "text": "SYNOPSIS-CANARY-2MB Merel is exactly who she seems to be."},
+        {"id": "R07.h.note", "role": "note", "text": "NOTE-CANARY-5TB The bell is only a bell."}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R07.c1.p3", "kind": "first-reading"}]
+    }
+  ]
+}

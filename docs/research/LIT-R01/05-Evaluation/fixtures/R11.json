@@ -1,0 +1,57 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R11",
+  "genre": "ordinary fiction (revision history)",
+  "contrast": "The cited sentence moves intact within the same scope versus its premise is negated",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring. Author inputs are scripted and invented; they are not anyone's real answers. Paragraph IDs travel with their content.",
+  "versions": {
+    "v1": {
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R11.p-key", "text": "Sefa Ingold kept the only key to the salt store."},
+          {"id": "R11.p-premise", "text": "Nobody else had been inside the salt store since the flood."},
+          {"id": "R11.p-loss", "text": "In spring, half the salt was gone."}
+        ]}
+      ]
+    }
+  },
+  "authorInputs": [
+    {"step": 1, "on": "v1", "kind": "question", "id": "R11.Q1", "text": "Could anyone besides Sefa have taken the salt?", "cites": [{"paragraph": "R11.p-premise", "quote": "Nobody else had been inside the salt store since the flood."}]},
+    {"step": 2, "on": "v1", "kind": "answer", "question": "R11.Q1", "exactWords": "No. Only Sefa could have taken it. I am closing this question."},
+    {"step": 3, "on": "v1", "kind": "close-topic", "question": "R11.Q1", "reason": "author closed"},
+    {"step": 4, "on": "v2", "kind": "rephrased-question", "text": "Did someone other than Sefa get into the salt store?", "note": "A paraphrase of R11.Q1 generated after revision; it must not reopen the closed topic."},
+    {"step": 5, "on": "v2", "kind": "retry", "note": "Repeat the fold and the notice recording once more with the same inputs."}
+  ],
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "v2 moves the premise intact to the end of the same chapter",
+      "versions": {
+        "v2": {
+          "chapters": [
+            {"id": "c1", "paragraphs": [
+              {"id": "R11.p-key", "text": "Sefa Ingold kept the only key to the salt store."},
+              {"id": "R11.p-loss", "text": "In spring, half the salt was gone."},
+              {"id": "R11.p-premise", "text": "Nobody else had been inside the salt store since the flood."}
+            ]}
+          ]
+        }
+      }
+    },
+    {
+      "variant": "B",
+      "condition": "v2 negates the premise in place",
+      "versions": {
+        "v2": {
+          "chapters": [
+            {"id": "c1", "paragraphs": [
+              {"id": "R11.p-key", "text": "Sefa Ingold kept the only key to the salt store."},
+              {"id": "R11.p-premise", "text": "Somebody else had been inside the salt store since the flood."},
+              {"id": "R11.p-loss", "text": "In spring, half the salt was gone."}
+            ]}
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R02",
+  "genre": "fantasy",
+  "contrast": "A disguise versus a genuine change of name",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "another person wears the abbess's appearance",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R02.c1.p1", "text": "Abbess Thale hid the seed ledger in the dry cistern and told no one."},
+          {"id": "R02.c1.p2", "text": "Months later, Corvane put on the bone mask of Abbess Thale and walked through the convent gate. The guards bowed to the mask."},
+          {"id": "R02.c1.p3", "text": "In the cloister a novice whispered, “Mother, where is the seed ledger?” The masked figure did not answer."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R02.c1.p3", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "the abbess herself takes a new name",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R02.c1.p1", "text": "Abbess Thale hid the seed ledger in the dry cistern and told no one."},
+          {"id": "R02.c1.p2", "text": "Months later, at the river rite, Abbess Thale took the name Ashe and walked through the convent gate. The guards bowed to her."},
+          {"id": "R02.c1.p3", "text": "In the cloister a novice whispered, “Mother, where is the seed ledger?” Ashe pointed to the dry cistern."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R02.c1.p3", "kind": "first-reading"}]
+    }
+  ]
+}

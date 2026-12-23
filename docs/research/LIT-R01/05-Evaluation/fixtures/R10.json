@@ -1,0 +1,33 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R10",
+  "genre": "fantasy (mountain valley)",
+  "contrast": "A promise fulfilled indirectly versus a similar action by another person",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "the promiser fulfils the promise through an agent",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R10.c1.p1", "text": "Before the thaw, Orrin Vale promised his niece, Kesha, that he would bring back her grandfather's brass compass."},
+          {"id": "R10.c1.p2", "text": "Orrin broke his leg on the pass and could not travel. He gave the brass compass to the carter, Dunnet, and paid him to carry it to Kesha."},
+          {"id": "R10.c1.p3", "text": "Three days later Dunnet put the brass compass in Kesha's hands. “From your uncle,” he said."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R10.c1.p3", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "another person performs a similar action on his own account",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R10.c1.p1", "text": "Before the thaw, Orrin Vale promised his niece, Kesha, that he would bring back her grandfather's brass compass."},
+          {"id": "R10.c1.p2", "text": "Orrin broke his leg on the pass and could not travel."},
+          {"id": "R10.c1.p3", "text": "Three days later Dunnet put a brass compass he had bought at the fair in Kesha's hands. “For the road,” he said."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R10.c1.p3", "kind": "first-reading"}]
+    }
+  ]
+}

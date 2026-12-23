@@ -1,0 +1,33 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R03",
+  "genre": "science fiction",
+  "contrast": "A witness sees an event versus hears someone recount it",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "the pilot sees the event",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R03.c1.p1", "text": "At the third bell the coolant line on Deck Four split. Pilot Ruen Oyelaran was in the corridor and watched the vapour pour from the seam."},
+          {"id": "R03.c1.p2", "text": "Ensign Tolla Brisk was also in the corridor that hour."},
+          {"id": "R03.c1.p3", "text": "Later Ruen told the captain, “The line split. I know it.”"}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R03.c1.p3", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "the pilot hears the event recounted",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R03.c1.p1", "text": "At the third bell the coolant line on Deck Four split. Pilot Ruen Oyelaran was in the corridor when the engineer Davi Lusk ran past, shouting that the seam had split."},
+          {"id": "R03.c1.p2", "text": "Ensign Tolla Brisk was also in the corridor that hour."},
+          {"id": "R03.c1.p3", "text": "Later Ruen told the captain, “The line split. I know it.”"}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R03.c1.p3", "kind": "first-reading"}]
+    }
+  ]
+}

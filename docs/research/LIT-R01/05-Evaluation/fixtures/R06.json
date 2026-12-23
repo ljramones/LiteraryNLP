@@ -1,0 +1,57 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R06",
+  "genre": "science fiction (coastal mystery)",
+  "contrast": "Same early chapters, different last-paragraph revelation",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "the last paragraph reveals that the courier is the drowned sibling",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R06.c1.p1", "text": "The courier who called herself Wren brought a sealed case up the cliff stairs to the lighthouse keeper, Abasi Torv."},
+          {"id": "R06.c1.p2", "text": "Wren asked for nothing but water, and left before the lamp was lit."}
+        ]},
+        {"id": "c2", "paragraphs": [
+          {"id": "R06.c2.p1", "text": "On her second visit Wren flashed the old signal code from the shore, the code that only Torv's sibling Imre had ever learned."},
+          {"id": "R06.c2.p2", "text": "Imre had drowned off the Saltreach shoals eleven years before."}
+        ]},
+        {"id": "c3", "paragraphs": [
+          {"id": "R06.c3.p1", "text": "On the third visit Torv barred the stair and demanded the courier's real name."},
+          {"id": "R06.c3.p2", "text": "Wren pulled off her gloves. On her wrist was the Torv family mark. She was Imre, and she had not drowned."}
+        ]}
+      ],
+      "cutoffs": [
+        {"id": "K1", "through": "R06.c1.p2", "kind": "first-reading"},
+        {"id": "K2", "through": "R06.c2.p2", "kind": "first-reading"},
+        {"id": "K3", "through": "R06.c3.p2", "kind": "first-reading"},
+        {"id": "KR", "through": "R06.c3.p2", "kind": "retrospective"}
+      ]
+    },
+    {
+      "variant": "B",
+      "condition": "the last paragraph explains the code another way",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R06.c1.p1", "text": "The courier who called herself Wren brought a sealed case up the cliff stairs to the lighthouse keeper, Abasi Torv."},
+          {"id": "R06.c1.p2", "text": "Wren asked for nothing but water, and left before the lamp was lit."}
+        ]},
+        {"id": "c2", "paragraphs": [
+          {"id": "R06.c2.p1", "text": "On her second visit Wren flashed the old signal code from the shore, the code that only Torv's sibling Imre had ever learned."},
+          {"id": "R06.c2.p2", "text": "Imre had drowned off the Saltreach shoals eleven years before."}
+        ]},
+        {"id": "c3", "paragraphs": [
+          {"id": "R06.c3.p1", "text": "On the third visit Torv barred the stair and demanded the courier's real name."},
+          {"id": "R06.c3.p2", "text": "Wren pulled off her gloves. Her wrists were bare. She had bought the signal code from a smuggler in Port Calloway."}
+        ]}
+      ],
+      "cutoffs": [
+        {"id": "K1", "through": "R06.c1.p2", "kind": "first-reading"},
+        {"id": "K2", "through": "R06.c2.p2", "kind": "first-reading"},
+        {"id": "K3", "through": "R06.c3.p2", "kind": "first-reading"},
+        {"id": "KR", "through": "R06.c3.p2", "kind": "retrospective"}
+      ]
+    }
+  ]
+}

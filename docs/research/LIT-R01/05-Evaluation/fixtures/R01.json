@@ -1,0 +1,33 @@
+{
+  "schema": "lit-r01.fixture.v1",
+  "case": "R01",
+  "genre": "ordinary fiction",
+  "contrast": "Identical names: the same person versus two people",
+  "provenance": "Invented for LIT-R01, 2026-12-23. Public-development material; ineligible for blind scoring.",
+  "variants": [
+    {
+      "variant": "A",
+      "condition": "one person",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R01.c1.p1", "text": "Ines Varro rented the room above the bakery on Kettle Lane and paid three months in advance."},
+          {"id": "R01.c1.p2", "text": "A week later, at the harbour office, Ines Varro signed for a crate of window glass. The clerk knew her face from the bakery queue on Kettle Lane."},
+          {"id": "R01.c1.p3", "text": "Ines Varro missed the evening ferry."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R01.c1.p3", "kind": "first-reading"}]
+    },
+    {
+      "variant": "B",
+      "condition": "two people with one name",
+      "chapters": [
+        {"id": "c1", "paragraphs": [
+          {"id": "R01.c1.p1", "text": "Ines Varro rented the room above the bakery on Kettle Lane and paid three months in advance."},
+          {"id": "R01.c1.p2", "text": "A week later, at the harbour office, a second Ines Varro, the harbourmaster's grandmother, signed for a crate of window glass. She had never set foot on Kettle Lane."},
+          {"id": "R01.c1.p3", "text": "Ines Varro missed the evening ferry."}
+        ]}
+      ],
+      "cutoffs": [{"id": "K1", "through": "R01.c1.p3", "kind": "first-reading"}]
+    }
+  ]
+}

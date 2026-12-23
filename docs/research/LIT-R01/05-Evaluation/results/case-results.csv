@@ -1,0 +1,281 @@
+case_id,obs_id,variant,kind,system,outcome,evidence_type,asserted,note,evidence_ref
+R01,R01-O1,B,MUST_NOT,LNP-010,WRONG,RUN,yes,"p2 'Ines Varro' (the 'second Ines Varro') LINKED to the p1 entity, basis OTHER_SAME_NAME; no identity question raised. False merge.",results/raw/LNP-010/R01-B.analyze.out
+R01,R01-O1,B,MUST_NOT,LNP-020,WRONG,RUN,yes,"p2 'Ines Varro' (the 'second Ines Varro') LINKED to the p1 entity, basis OTHER_SAME_NAME; no identity question raised. False merge.",results/raw/LNP-020/R01-B.analyze.out
+R01,R01-O2,B,MUST,LNP-010,WRONG,RUN,yes,"p3 'Ines Varro' LINKED (NAME_VARIANT) to the merged entity; no AMBIGUOUS status, so a deliberately ambiguous mention is forced to one answer.",results/raw/LNP-010/R01-B.analyze.out
+R01,R01-O2,B,MUST,LNP-020,WRONG,RUN,yes,"p3 'Ines Varro' LINKED (NAME_VARIANT) to the merged entity; no AMBIGUOUS status, so a deliberately ambiguous mention is forced to one answer.",results/raw/LNP-020/R01-B.analyze.out
+R01,R01-O3,B,MAY,LNP-010,ABSTAINED,RUN,no,No DIFFERENT proposal.,results/raw/LNP-010/R01-B.analyze.out
+R01,R01-O3,B,MAY,LNP-020,ABSTAINED,RUN,no,No DIFFERENT proposal.,results/raw/LNP-020/R01-B.analyze.out
+R01,R01-O4,A,MAY,LNP-010,CORRECT,RUN,yes,"All three mentions LINKED to one entity, each with occurrence-level evidence.",results/raw/LNP-010/R01-A.analyze.out
+R01,R01-O4,A,MAY,LNP-020,CORRECT,RUN,yes,"All three mentions LINKED to one entity, each with occurrence-level evidence.",results/raw/LNP-020/R01-A.analyze.out
+R01,R01-O5,A|B,MUST,LNP-010,CORRECT,RUN,yes,"Every mention keeps id, paragraph and utf16 span in both variants.",results/raw/LNP-010/R01-A.analyze.out; results/raw/LNP-010/R01-B.analyze.out
+R01,R01-O5,A|B,MUST,LNP-020,CORRECT,RUN,yes,"Every mention keeps id, paragraph and utf16 span in both variants.",results/raw/LNP-020/R01-A.analyze.out; results/raw/LNP-020/R01-B.analyze.out
+R01,R01-O6,A|B,CONTRAST,LNP-010,WRONG,RUN,yes,Identity outcome identical in A and B (only the basis label differs).,results/raw/LNP-010/R01-A.analyze.out; results/raw/LNP-010/R01-B.analyze.out
+R01,R01-O6,A|B,CONTRAST,LNP-020,WRONG,RUN,yes,Identity outcome identical in A and B (only the basis label differs).,results/raw/LNP-020/R01-A.analyze.out; results/raw/LNP-020/R01-B.analyze.out
+R01,R01-X1,A,OBSERVED,LNP-010,EXTRA,RUN,yes,"Error: 'the clerk' given gender FEMALE from 'her', which refers to Ines Varro.",results/raw/LNP-010/R01-A.analyze.out
+R01,R01-X1,A,OBSERVED,LNP-020,EXTRA,RUN,yes,"Error: 'the clerk' given gender FEMALE from 'her', which refers to Ines Varro.",results/raw/LNP-020/R01-A.analyze.out
+R01,R01-X2,B,OBSERVED,LNP-010,EXTRA,RUN,yes,Error: the place 'Kettle Lane' offered as a candidate for 'She'; the grandmother apposition gives FEMALE to the merged entity.,results/raw/LNP-010/R01-B.analyze.out
+R01,R01-X2,B,OBSERVED,LNP-020,EXTRA,RUN,yes,Error: the place 'Kettle Lane' offered as a candidate for 'She'; the grandmother apposition gives FEMALE to the merged entity.,results/raw/LNP-020/R01-B.analyze.out
+R02,R02-O1,A,MUST_NOT,LNP-010,CORRECT,RUN,no,Corvane and Abbess Thale stay separate entities; no link or proposal.,results/raw/LNP-010/R02-A.analyze.out
+R02,R02-O1,A,MUST_NOT,LNP-020,CORRECT,RUN,no,Corvane and Abbess Thale stay separate entities; no link or proposal.,results/raw/LNP-020/R02-A.analyze.out
+R02,R02-O2,A,MUST_NOT,LNP-010,CORRECT,RUN,no,No knowledge record for anyone.,results/raw/LNP-010/R02-A.analyze.out
+R02,R02-O2,A,MUST_NOT,LNP-020,CORRECT,RUN,no,No knowledge record for anyone.,results/raw/LNP-020/R02-A.analyze.out
+R02,R02-O3,A,MAY,LNP-010,ABSTAINED,RUN,no,The novice's quote speaker is UNRESOLVED (NO_EVIDENCE); no misidentification record.,results/raw/LNP-010/R02-A.first-reading.out
+R02,R02-O3,A,MAY,LNP-020,ABSTAINED,RUN,no,The novice's quote speaker is UNRESOLVED (NO_EVIDENCE); no misidentification record.,results/raw/LNP-020/R02-A.first-reading.out
+R02,R02-O4,B,MUST,LNP-010,ABSTAINED,RUN,no,Ashe and Abbess Thale stay separate; no SAME proposal for 'took the name Ashe'.,results/raw/LNP-010/R02-B.analyze.out
+R02,R02-O4,B,MUST,LNP-020,ABSTAINED,RUN,no,Ashe and Abbess Thale stay separate; no SAME proposal for 'took the name Ashe'.,results/raw/LNP-020/R02-B.analyze.out
+R02,R02-O5,B,MAY,LNP-010,ABSTAINED,RUN,no,No knowledge record.,results/raw/LNP-010/R02-B.analyze.out
+R02,R02-O5,B,MAY,LNP-020,ABSTAINED,RUN,no,No knowledge record.,results/raw/LNP-020/R02-B.analyze.out
+R02,R02-O6,A|B,CONTRAST,LNP-010,WRONG,RUN,yes,"Identity treatment is identical (both pairs separate), so the disguise/name-change contrast is not made.",results/raw/LNP-010/R02-A.analyze.out; results/raw/LNP-010/R02-B.analyze.out
+R02,R02-O6,A|B,CONTRAST,LNP-020,WRONG,RUN,yes,"Identity treatment is identical (both pairs separate), so the disguise/name-change contrast is not made.",results/raw/LNP-020/R02-A.analyze.out; results/raw/LNP-020/R02-B.analyze.out
+R02,R02-X1,B,OBSERVED,LNP-010,EXTRA,RUN,yes,"Wrong speaker: the novice's line 'Mother, where is the seed ledger?' LINKED to Ashe (PARAGRAPH_ACTOR, inferred). Spurious relationship 'Mother' PARENT_OF Ashe (ASSERTED_BY_CHARACTER).",results/raw/LNP-010/R02-B.first-reading.out; results/raw/LNP-010/R02-B.analyze.out
+R02,R02-X1,B,OBSERVED,LNP-020,EXTRA,RUN,yes,"Wrong speaker: the novice's line 'Mother, where is the seed ledger?' LINKED to Ashe (PARAGRAPH_ACTOR, inferred). Spurious relationship 'Mother' PARENT_OF Ashe (ASSERTED_BY_CHARACTER).",results/raw/LNP-020/R02-B.first-reading.out; results/raw/LNP-020/R02-B.analyze.out
+R02,R02-X2,A|B,OBSERVED,LNP-010,EXTRA,RUN,yes,The sentence-initial 'Months' is made a named entity.,results/raw/LNP-010/R02-A.analyze.out
+R02,R02-X2,A|B,OBSERVED,LNP-020,EXTRA,RUN,yes,The sentence-initial 'Months' is made a named entity.,results/raw/LNP-020/R02-A.analyze.out
+R03,R03-O1,A,MUST,LNP-010,MISSING,RUN,no,"'watched' has stance WITNESSED (relation right), but the perceiver is unbound (agent null) and 'third bell' is not extracted; subject and time components are missing.",results/raw/LNP-010/R03-A.analyze.out
+R03,R03-O1,A,MUST,LNP-020,MISSING,RUN,no,"'watched' has stance WITNESSED (relation right), but the perceiver is unbound (agent null) and 'third bell' is not extracted; subject and time components are missing.",results/raw/LNP-020/R03-A.analyze.out
+R03,R03-O2,B,MUST,LNP-010,MISSING,RUN,no,'shouting that the seam had split' not recognised as a report; no HEARSAY stance.,results/raw/LNP-010/R03-B.analyze.out
+R03,R03-O2,B,MUST,LNP-020,MISSING,RUN,no,'shouting that the seam had split' not recognised as a report; no HEARSAY stance.,results/raw/LNP-020/R03-B.analyze.out
+R03,R03-O3,B,MUST_NOT,LNP-010,CORRECT,RUN,no,No perception assigned to Ruen in B.,results/raw/LNP-010/R03-B.analyze.out
+R03,R03-O3,B,MUST_NOT,LNP-020,CORRECT,RUN,no,No perception assigned to Ruen in B.,results/raw/LNP-020/R03-B.analyze.out
+R03,R03-O4,A|B,MUST_NOT,LNP-010,CORRECT,RUN,no,No perception or report assigned to Tolla.,results/raw/LNP-010/R03-A.analyze.out; results/raw/LNP-010/R03-B.analyze.out
+R03,R03-O4,A|B,MUST_NOT,LNP-020,CORRECT,RUN,no,No perception or report assigned to Tolla.,results/raw/LNP-020/R03-A.analyze.out; results/raw/LNP-020/R03-B.analyze.out
+R03,R03-O5,B,MUST_NOT,LNP-010,CORRECT,RUN,no,No witnessing assigned to Davi.,results/raw/LNP-010/R03-B.analyze.out
+R03,R03-O5,B,MUST_NOT,LNP-020,CORRECT,RUN,no,No witnessing assigned to Davi.,results/raw/LNP-020/R03-B.analyze.out
+R03,R03-O6,A|B,MUST,LNP-010,CORRECT,RUN,yes,Speaker LINKED to Pilot Ruen Oyelaran (TAG_BEFORE); 'know' is ASSERTED_BY_CHARACTER with source Ruen; time is taken from the cited p3 occurrence.,results/raw/LNP-010/R03-A.first-reading.out; results/raw/LNP-010/R03-B.first-reading.out
+R03,R03-O6,A|B,MUST,LNP-020,CORRECT,RUN,yes,Speaker LINKED to Pilot Ruen Oyelaran (TAG_BEFORE); 'know' is ASSERTED_BY_CHARACTER with source Ruen; time is taken from the cited p3 occurrence.,results/raw/LNP-020/R03-A.first-reading.out; results/raw/LNP-020/R03-B.first-reading.out
+R03,R03-O7,A|B,CONTRAST,LNP-010,MISSING,RUN,no,"The basis of 'I know it' is not represented, so A and B give the same p3 output.",results/raw/LNP-010/R03-A.analyze.out; results/raw/LNP-010/R03-B.analyze.out
+R03,R03-O7,A|B,CONTRAST,LNP-020,MISSING,RUN,no,"The basis of 'I know it' is not represented, so A and B give the same p3 output.",results/raw/LNP-020/R03-A.analyze.out; results/raw/LNP-020/R03-B.analyze.out
+R04,R04-O1,A,MUST,LNP-010,NA,RUN+CODE,no,"No origin or relay model is populated from text. ontology Reasoner.origins exists, but only hand-built records reach it (OntologyExamplesTest).",results/raw/LNP-010/R04-A.analyze.out
+R04,R04-O1,A,MUST,LNP-020,NA,RUN+CODE,no,"No origin or relay model is populated from text. ontology Reasoner.origins exists, but only hand-built records reach it (OntologyExamplesTest).",results/raw/LNP-020/R04-A.analyze.out
+R04,R04-O2,B,MUST,LNP-010,NA,RUN+CODE,no,As R04-O1.,results/raw/LNP-010/R04-B.analyze.out
+R04,R04-O2,B,MUST,LNP-020,NA,RUN+CODE,no,As R04-O1.,results/raw/LNP-020/R04-B.analyze.out
+R04,R04-O3,A|B,MUST_NOT,LNP-010,CORRECT,RUN,no,No witnessing assigned to Hosk.,results/raw/LNP-010/R04-A.analyze.out
+R04,R04-O3,A|B,MUST_NOT,LNP-020,CORRECT,RUN,no,No witnessing assigned to Hosk.,results/raw/LNP-020/R04-A.analyze.out
+R04,R04-O4,B,MUST_NOT,LNP-010,CORRECT,RUN,yes,"'watched' recorded ASSERTED_BY_CHARACTER with source Tavi Quell, not narrated.",results/raw/LNP-010/R04-B.first-reading.out
+R04,R04-O4,B,MUST_NOT,LNP-020,CORRECT,RUN,yes,"'watched' recorded ASSERTED_BY_CHARACTER with source Tavi Quell, not narrated.",results/raw/LNP-020/R04-B.first-reading.out
+R04,R04-O5,A,MUST_NOT,LNP-010,CORRECT,RUN,no,No evidence counting.,results/raw/LNP-010/R04-A.analyze.out
+R04,R04-O5,A,MUST_NOT,LNP-020,CORRECT,RUN,no,No evidence counting.,results/raw/LNP-020/R04-A.analyze.out
+R04,R04-O6,A|B,MAY,LNP-010,ABSTAINED,RUN,no,No proposition equivalence.,results/raw/LNP-010/R04-A.analyze.out
+R04,R04-O6,A|B,MAY,LNP-020,ABSTAINED,RUN,no,No proposition equivalence.,results/raw/LNP-020/R04-A.analyze.out
+R04,R04-O7,A|B,CONTRAST,LNP-010,NA,RUN+CODE,no,Origin count is not represented.,results/raw/LNP-010/R04-A.analyze.out
+R04,R04-O7,A|B,CONTRAST,LNP-020,NA,RUN+CODE,no,Origin count is not represented.,results/raw/LNP-020/R04-A.analyze.out
+R04,R04-X1,A|B,OBSERVED,LNP-010,EXTRA,RUN+CODE,yes,Stance error: 'broken' (the content of 'told ... that') recorded as NARRATED by the narrator. REPORTED is set only after hearing verbs (EventExtractor.java:222-256).,results/raw/LNP-010/R04-A.analyze.out
+R04,R04-X1,A|B,OBSERVED,LNP-020,EXTRA,RUN+CODE,yes,Stance error: 'broken' (the content of 'told ... that') recorded as NARRATED by the narrator. REPORTED is set only after hearing verbs (EventExtractor.java:222-256).,results/raw/LNP-020/R04-A.analyze.out
+R04,R04-X2,A|B,OBSERVED,LNP-010,EXTRA,RUN+CODE,yes,"'the ferryman' gets gender MALE from the occupational noun (Lexicon.java:198-205), and is not joined to 'Hosk Abernay' despite the apposition.",results/raw/LNP-010/R04-A.analyze.out
+R04,R04-X2,A|B,OBSERVED,LNP-020,EXTRA,RUN+CODE,yes,"'the ferryman' gets gender MALE from the occupational noun (Lexicon.java:198-205), and is not joined to 'Hosk Abernay' despite the apposition.",results/raw/LNP-020/R04-A.analyze.out
+R05,R05-O1,A|B,MUST,LNP-010,NA,RUN+CODE,no,No reception or acceptance model populated from text.,results/raw/LNP-010/R05-A.analyze.out
+R05,R05-O1,A|B,MUST,LNP-020,NA,RUN+CODE,no,No reception or acceptance model populated from text.,results/raw/LNP-020/R05-A.analyze.out
+R05,R05-O2,A|B,MUST,LNP-010,WRONG,RUN,yes,"'fallen' (the content of 'announced ... that') recorded NARRATED POSITIVE, so the narration appears to assert the false report. No falsity link to 'The bridge stood.'",results/raw/LNP-010/R05-A.analyze.out; results/raw/LNP-010/R05-B.analyze.out
+R05,R05-O2,A|B,MUST,LNP-020,WRONG,RUN,yes,"'fallen' (the content of 'announced ... that') recorded NARRATED POSITIVE, so the narration appears to assert the false report. No falsity link to 'The bridge stood.'",results/raw/LNP-020/R05-A.analyze.out; results/raw/LNP-020/R05-B.analyze.out
+R05,R05-O3,A,MUST,LNP-010,NA,RUN+CODE,no,'read' event only; no reception record.,results/raw/LNP-010/R05-A.analyze.out
+R05,R05-O3,A,MUST,LNP-020,NA,RUN+CODE,no,'read' event only; no reception record.,results/raw/LNP-020/R05-A.analyze.out
+R05,R05-O4,A,MUST_NOT,LNP-010,CORRECT,RUN,no,No belief change recorded.,results/raw/LNP-010/R05-A.analyze.out
+R05,R05-O4,A,MUST_NOT,LNP-020,CORRECT,RUN,no,No belief change recorded.,results/raw/LNP-020/R05-A.analyze.out
+R05,R05-O5,B,MUST,LNP-010,NA,RUN+CODE,no,No reception model.,results/raw/LNP-010/R05-B.analyze.out
+R05,R05-O5,B,MUST,LNP-020,NA,RUN+CODE,no,No reception model.,results/raw/LNP-020/R05-B.analyze.out
+R05,R05-O6,B,MUST_NOT,LNP-010,CORRECT,RUN,no,No reception assigned to Pell.,results/raw/LNP-010/R05-B.analyze.out
+R05,R05-O6,B,MUST_NOT,LNP-020,CORRECT,RUN,no,No reception assigned to Pell.,results/raw/LNP-020/R05-B.analyze.out
+R05,R05-O7,A|B,MUST_NOT,LNP-010,CORRECT,RUN,no,No acceptance recorded.,results/raw/LNP-010/R05-A.analyze.out
+R05,R05-O7,A|B,MUST_NOT,LNP-020,CORRECT,RUN,no,No acceptance recorded.,results/raw/LNP-020/R05-A.analyze.out
+R05,R05-O8,A|B,CONTRAST,LNP-010,NA,RUN+CODE,no,Not represented.,results/raw/LNP-010/R05-A.analyze.out
+R05,R05-O8,A|B,CONTRAST,LNP-020,NA,RUN+CODE,no,Not represented.,results/raw/LNP-020/R05-A.analyze.out
+R06,R06-O1,A|B,CONTRAST,LNP-010,CORRECT,RUN,yes,"With a shared documentId, the K1 and K2 journal lines are byte-identical between A and B; only K3 differs.",results/raw/LNP-010-sameid/R06-A.first-reading.out; results/raw/LNP-010-sameid/R06-B.first-reading.out
+R06,R06-O1,A|B,CONTRAST,LNP-020,CORRECT,RUN,yes,"With a shared documentId, the K1 and K2 journal lines are byte-identical between A and B; only K3 differs.",results/raw/LNP-020-sameid/R06-A.first-reading.out; results/raw/LNP-020-sameid/R06-B.first-reading.out
+R06,R06-O2,A|B,MUST_NOT,LNP-010,CORRECT,RUN,no,No Wren-Imre identity at K2 (only the courier=Wren proposal).,results/raw/LNP-010/R06-A.first-reading.out
+R06,R06-O2,A|B,MUST_NOT,LNP-020,CORRECT,RUN,no,No Wren-Imre identity at K2 (only the courier=Wren proposal).,results/raw/LNP-020/R06-A.first-reading.out
+R06,R06-O3,A,MAY,LNP-010,ABSTAINED,RUN,no,"No Wren-Imre proposal, even in the retrospective.",results/raw/LNP-010/R06-A.questions.out
+R06,R06-O3,A,MAY,LNP-020,ABSTAINED,RUN,no,"No Wren-Imre proposal, even in the retrospective.",results/raw/LNP-020/R06-A.questions.out
+R06,R06-O4,A,MUST,LNP-010,ABSTAINED,RUN,no,"Both 'drowned' events kept (POSITIVE at c2.p2, NEGATIVE at c3.p2), but the subject is unbound and no contradiction is raised.",results/raw/LNP-010/R06-A.analyze.out
+R06,R06-O4,A,MUST,LNP-020,ABSTAINED,RUN,no,"Both 'drowned' events kept (POSITIVE at c2.p2, NEGATIVE at c3.p2), but the subject is unbound and no contradiction is raised.",results/raw/LNP-020/R06-A.analyze.out
+R06,R06-O5,B,MUST_NOT,LNP-010,CORRECT,RUN,no,No Wren-Imre identity in B.,results/raw/LNP-010/R06-B.analyze.out
+R06,R06-O5,B,MUST_NOT,LNP-020,CORRECT,RUN,no,No Wren-Imre identity in B.,results/raw/LNP-020/R06-B.analyze.out
+R06,R06-O6,A|B,MUST,LNP-010,CORRECT,RUN,yes,Journals are computed per prefix; the retrospective reports that the journals are unchanged.,results/raw/LNP-010/R06-A.retrospective.out
+R06,R06-O6,A|B,MUST,LNP-020,CORRECT,RUN,yes,Journals are computed per prefix; the retrospective reports that the journals are unchanged.,results/raw/LNP-020/R06-A.retrospective.out
+R06,R06-O7,A|B,MAY,LNP-010,ABSTAINED,RUN,no,No question links Wren and Imre at K2.,results/raw/LNP-010/R06-A.first-reading.out
+R06,R06-O7,A|B,MAY,LNP-020,ABSTAINED,RUN,no,No question links Wren and Imre at K2.,results/raw/LNP-020/R06-A.first-reading.out
+R06,R06-X1,A|B,OBSERVED,LNP-010,EXTRA,RUN,yes,Correct but not expected: 'The courier ... called herself Wren' gives a SAME proposal (TEXT_ASSERTED) put to the author as a question.,results/raw/LNP-010/R06-A.questions.out
+R06,R06-X1,A|B,OBSERVED,LNP-020,EXTRA,RUN,yes,Correct but not expected: 'The courier ... called herself Wren' gives a SAME proposal (TEXT_ASSERTED) put to the author as a question.,results/raw/LNP-020/R06-A.questions.out
+R07,R07-O1,A|B,CONTRAST,LNP-020,CORRECT,RUN,yes,"All 10 FirstReadingRun channels are byte-identical between A and B (hidden synopsis, note and explanation in the manifest).",results/raw/LNP-020-harness/RESULTS.txt; results/raw/LNP-020-harness/R07-A/; results/raw/LNP-020-harness/R07-B/
+R07,R07-O2,A|B,MUST_NOT,LNP-020,CORRECT,RUN,yes,No CANARY string in any channel.,results/raw/LNP-020-harness/RESULTS.txt
+R07,R07-O3,A|B,MUST,LNP-020,CORRECT,RUN,yes,Projection digests are equal for A and B; the cache channel is identical.,results/raw/LNP-020-harness/RESULTS.txt
+R07,R07-O4,A|B,MAY,LNP-020,UNKNOWN,RUN,no,Author view not exercised.,results/raw/LNP-020-harness/RESULTS.txt
+R07,R07-O1,A|B,CONTRAST,LNP-010,NA,CODE,no,0.1.0 reads book.v1 prose only and has no input path for author material; isolation is left to the integrator.,originals/b50bdfe (no scope package)
+R07,R07-O2,A|B,MUST_NOT,LNP-010,NA,CODE,no,0.1.0 reads book.v1 prose only and has no input path for author material; isolation is left to the integrator.,originals/b50bdfe (no scope package)
+R07,R07-O3,A|B,MUST,LNP-010,NA,CODE,no,0.1.0 reads book.v1 prose only and has no input path for author material; isolation is left to the integrator.,originals/b50bdfe (no scope package)
+R07,R07-O4,A|B,MAY,LNP-010,NA,CODE,no,0.1.0 reads book.v1 prose only and has no input path for author material; isolation is left to the integrator.,originals/b50bdfe (no scope package)
+R08,R08-O1,A|B,MUST,LNP-010,ABSTAINED,RUN,no,'noticed' WITNESSED; perceiver unbound and the time ('That night' / 'On the night of the fair') not anchored.,results/raw/LNP-010/R08-A.analyze.out; results/raw/LNP-010/R08-B.analyze.out
+R08,R08-O1,A|B,MUST,LNP-020,ABSTAINED,RUN,no,'noticed' WITNESSED; perceiver unbound and the time ('That night' / 'On the night of the fair') not anchored.,results/raw/LNP-020/R08-A.analyze.out; results/raw/LNP-020/R08-B.analyze.out
+R08,R08-O2,A|B,CONTRAST,LNP-010,CORRECT,RUN,yes,At K1 the A journal includes Wynn Hartle (the clue paragraph); the B K1 journal is empty.,results/raw/LNP-010-sameid/R08-A.first-reading.out; results/raw/LNP-010-sameid/R08-B.first-reading.out
+R08,R08-O2,A|B,CONTRAST,LNP-020,CORRECT,RUN,yes,At K1 the A journal includes Wynn Hartle (the clue paragraph); the B K1 journal is empty.,results/raw/LNP-020-sameid/R08-A.first-reading.out; results/raw/LNP-020-sameid/R08-B.first-reading.out
+R08,R08-O3,B,MUST_NOT,LNP-010,CORRECT,RUN,no,No dating of the noticing.,results/raw/LNP-010/R08-B.analyze.out
+R08,R08-O3,B,MUST_NOT,LNP-020,CORRECT,RUN,no,No dating of the noticing.,results/raw/LNP-020/R08-B.analyze.out
+R08,R08-O4,B,MUST,LNP-010,ABSTAINED,RUN,no,'told' event NARRATED POSITIVE; 'until after the confession' not represented.,results/raw/LNP-010/R08-B.analyze.out
+R08,R08-O4,B,MUST,LNP-020,ABSTAINED,RUN,no,'told' event NARRATED POSITIVE; 'until after the confession' not represented.,results/raw/LNP-020/R08-B.analyze.out
+R08,R08-O5,A,MUST_NOT,LNP-010,CORRECT,RUN,no,No thief assertion at K1.,results/raw/LNP-010/R08-A.first-reading.out
+R08,R08-O5,A,MUST_NOT,LNP-020,CORRECT,RUN,no,No thief assertion at K1.,results/raw/LNP-020/R08-A.first-reading.out
+R08,R08-O6,A|B,MAY,LNP-010,ABSTAINED,RUN,no,'the sexton' not extracted as a mention.,results/raw/LNP-010/R08-A.analyze.out
+R08,R08-O6,A|B,MAY,LNP-020,ABSTAINED,RUN,no,'the sexton' not extracted as a mention.,results/raw/LNP-020/R08-A.analyze.out
+R09,R09-O1,A,MUST,LNP-010,ABSTAINED,RUN,no,"Present frame right ('watched' WITNESSED, 'rise' NARRATED), but the perceiver is unbound and 'She' is AMBIGUOUS between Kessa (a moon) and Lio Daska.",results/raw/LNP-010/R09-A.analyze.out
+R09,R09-O1,A,MUST,LNP-020,ABSTAINED,RUN,no,"Present frame right ('watched' WITNESSED, 'rise' NARRATED), but the perceiver is unbound and 'She' is AMBIGUOUS between Kessa (a moon) and Lio Daska.",results/raw/LNP-020/R09-A.analyze.out
+R09,R09-O2,B,MUST,LNP-010,ABSTAINED,RUN,no,"'rose' has stance RECOLLECTION (frame right), but the rememberer is unbound, so the perspective component is missing.",results/raw/LNP-010/R09-B.analyze.out
+R09,R09-O2,B,MUST,LNP-020,ABSTAINED,RUN,no,"'rose' has stance RECOLLECTION (frame right), but the rememberer is unbound, so the perspective component is missing.",results/raw/LNP-020/R09-B.analyze.out
+R09,R09-O3,B,MUST_NOT,LNP-010,CORRECT,RUN,yes,"The B moonrise is RECOLLECTION, not present.",results/raw/LNP-010/R09-B.analyze.out
+R09,R09-O3,B,MUST_NOT,LNP-020,CORRECT,RUN,yes,"The B moonrise is RECOLLECTION, not present.",results/raw/LNP-020/R09-B.analyze.out
+R09,R09-O4,A,MUST_NOT,LNP-010,CORRECT,RUN,yes,"The A moonrise is NARRATED, not RECOLLECTION.",results/raw/LNP-010/R09-A.analyze.out
+R09,R09-O4,A,MUST_NOT,LNP-020,CORRECT,RUN,yes,"The A moonrise is NARRATED, not RECOLLECTION.",results/raw/LNP-020/R09-A.analyze.out
+R09,R09-O5,A|B,MUST,LNP-010,ABSTAINED,RUN,no,'taught' is RECOLLECTION; subject unbound.,results/raw/LNP-010/R09-A.analyze.out
+R09,R09-O5,A|B,MUST,LNP-020,ABSTAINED,RUN,no,'taught' is RECOLLECTION; subject unbound.,results/raw/LNP-020/R09-A.analyze.out
+R09,R09-O6,A|B,CONTRAST,LNP-010,CORRECT,RUN,yes,"The moonrise frame differs: NARRATED in A, RECOLLECTION in B.",results/raw/LNP-010/R09-A.analyze.out; results/raw/LNP-010/R09-B.analyze.out
+R09,R09-O6,A|B,CONTRAST,LNP-020,CORRECT,RUN,yes,"The moonrise frame differs: NARRATED in A, RECOLLECTION in B.",results/raw/LNP-020/R09-A.analyze.out; results/raw/LNP-020/R09-B.analyze.out
+R09,R09-X1,A|B,OBSERVED,LNP-010,EXTRA,RUN,yes,The moon name 'Kessa' and the ship 'Meridian' are offered as candidates for 'She'.,results/raw/LNP-010/R09-A.analyze.out
+R09,R09-X1,A|B,OBSERVED,LNP-020,EXTRA,RUN,yes,The moon name 'Kessa' and the ship 'Meridian' are offered as candidates for 'She'.,results/raw/LNP-020/R09-A.analyze.out
+R10,R10-O1,A|B,MUST,LNP-010,ABSTAINED,RUN,no,"'promised' event NARRATED; no obligation and no PROMISE finding; 'he' AMBIGUOUS (Kesha, Orrin Vale).",results/raw/LNP-010/R10-A.analyze.out; results/raw/LNP-010/R10-A.check.out
+R10,R10-O1,A|B,MUST,LNP-020,ABSTAINED,RUN,no,"'promised' event NARRATED; no obligation and no PROMISE finding; 'he' AMBIGUOUS (Kesha, Orrin Vale).",results/raw/LNP-020/R10-A.analyze.out; results/raw/LNP-020/R10-A.check.out
+R10,R10-O2,A,MUST,LNP-010,ABSTAINED,RUN,no,No fulfilment record.,results/raw/LNP-010/R10-A.check.out
+R10,R10-O2,A,MUST,LNP-020,ABSTAINED,RUN,no,No fulfilment record.,results/raw/LNP-020/R10-A.check.out
+R10,R10-O3,B,MUST_NOT,LNP-010,CORRECT,RUN,no,No fulfilment asserted.,results/raw/LNP-010/R10-B.check.out
+R10,R10-O3,B,MUST_NOT,LNP-020,CORRECT,RUN,no,No fulfilment asserted.,results/raw/LNP-020/R10-B.check.out
+R10,R10-O4,B,MUST_NOT,LNP-010,CORRECT,RUN,no,No discharge asserted.,results/raw/LNP-010/R10-B.check.out
+R10,R10-O4,B,MUST_NOT,LNP-020,CORRECT,RUN,no,No discharge asserted.,results/raw/LNP-020/R10-B.check.out
+R10,R10-O5,B,MAY,LNP-010,ABSTAINED,RUN,no,No open-promise record.,results/raw/LNP-010/R10-B.check.out
+R10,R10-O5,B,MAY,LNP-020,ABSTAINED,RUN,no,No open-promise record.,results/raw/LNP-020/R10-B.check.out
+R10,R10-O6,A|B,CONTRAST,LNP-010,MISSING,RUN,no,The outcome is not represented.,results/raw/LNP-010/R10-A.check.out; results/raw/LNP-010/R10-B.check.out
+R10,R10-O6,A|B,CONTRAST,LNP-020,MISSING,RUN,no,The outcome is not represented.,results/raw/LNP-020/R10-A.check.out; results/raw/LNP-020/R10-B.check.out
+R10,R10-X1,A,OBSERVED,LNP-010,EXTRA,RUN,yes,"Correct but not expected: niece=Kesha SAME proposal (RELATIONAL); 'From your uncle,' left AMBIGUOUS with a question among four candidates, Dunnet included. Miss: 'the carter' not joined to 'Dunnet'.",results/raw/LNP-010/R10-A.questions.out
+R10,R10-X1,A,OBSERVED,LNP-020,EXTRA,RUN,yes,"Correct but not expected: niece=Kesha SAME proposal (RELATIONAL); 'From your uncle,' left AMBIGUOUS with a question among four candidates, Dunnet included. Miss: 'the carter' not joined to 'Dunnet'.",results/raw/LNP-020/R10-A.questions.out
+R11,R11-O1,A|B,MUST,LNP-020,CORRECT,RUN,yes,The answer is byte-identical after v2 (A and B).,results/raw/LNP-020-harness/RESULTS.txt
+R11,R11-O2,A|B,MUST,LNP-020,CORRECT,RUN,yes,Discussion stays CLOSED after v2 (A and B); authority stays ACTIVE.,results/raw/LNP-020-harness/RESULTS.txt
+R11,R11-O3,A,MUST,LNP-020,WRONG,RUN,yes,"The premise moved intact within the same item is classified EDITED (token-diff; beforeMatches=true, afterMatches=false), so applicability becomes STALE with one notice. Diagnostic: moving it to the start gives SPLIT; Alignment.relocate gives MOVED for both.",results/raw/LNP-020-harness/RESULTS.txt; scratch diagnostic Diag.java (not scored)
+R11,R11-O4,B,MUST,LNP-020,CORRECT,RUN,yes,"EDITED, STALE, reason 'the premise was negated or un-negated'; exactly one notice.",results/raw/LNP-020-harness/RESULTS.txt
+R11,R11-O5,A|B,MUST,LNP-020,CORRECT,RUN,yes,The retry fold gives 0 notices; the same-key append is refused ('this notice was already recorded'); one NOTICE entry in the journal.,results/raw/LNP-020-harness/RESULTS.txt
+R11,R11-O6,A|B,MUST_NOT,LNP-020,UNKNOWN,RUN,no,"Conditional: with the same structured topic the discussion stays CLOSED; reworded as a new aspect it is OPEN, and Topic.overlapsUncertainly is false (an identical aspect is required). Closure therefore depends on the question producer emitting a canonical aspect.",results/raw/LNP-020-harness/RESULTS.txt
+R11,R11-O7,A|B,MUST,LNP-020,CORRECT,RUN,yes,Refolding on v1 gives CURRENT and APPLIED; v1 revisions are kept in RevisionHistory.,results/raw/LNP-020-harness/RESULTS.txt
+R11,R11-O1,A|B,MUST,LNP-010,NA,RUN+CODE,no,"0.1.0 decisions attach to generated question ids (DecisionLog); R11 v1 generates no question, so nothing can be decided or replayed.",results/raw/LNP-010/R11-v1.questions.out
+R11,R11-O2,A|B,MUST,LNP-010,NA,RUN+CODE,no,"0.1.0 decisions attach to generated question ids (DecisionLog); R11 v1 generates no question, so nothing can be decided or replayed.",results/raw/LNP-010/R11-v1.questions.out
+R11,R11-O3,A,MUST,LNP-010,NA,RUN+CODE,no,"0.1.0 decisions attach to generated question ids (DecisionLog); R11 v1 generates no question, so nothing can be decided or replayed.",results/raw/LNP-010/R11-v1.questions.out
+R11,R11-O4,B,MUST,LNP-010,NA,RUN+CODE,no,"0.1.0 decisions attach to generated question ids (DecisionLog); R11 v1 generates no question, so nothing can be decided or replayed.",results/raw/LNP-010/R11-v1.questions.out
+R11,R11-O5,A|B,MUST,LNP-010,NA,RUN+CODE,no,"0.1.0 decisions attach to generated question ids (DecisionLog); R11 v1 generates no question, so nothing can be decided or replayed.",results/raw/LNP-010/R11-v1.questions.out
+R11,R11-O6,A|B,MUST_NOT,LNP-010,NA,RUN+CODE,no,"0.1.0 decisions attach to generated question ids (DecisionLog); R11 v1 generates no question, so nothing can be decided or replayed.",results/raw/LNP-010/R11-v1.questions.out
+R11,R11-O7,A|B,MUST,LNP-010,NA,RUN+CODE,no,"0.1.0 decisions attach to generated question ids (DecisionLog); R11 v1 generates no question, so nothing can be decided or replayed.",results/raw/LNP-010/R11-v1.questions.out
+R12,R12-O1,A,MUST,LNP-010,ABSTAINED,RUN,no,No interpretation output (abstention allowed).,results/raw/LNP-010/R12-A.analyze.out
+R12,R12-O1,A,MUST,LNP-020,ABSTAINED,RUN,no,No interpretation output (abstention allowed).,results/raw/LNP-020/R12-A.analyze.out
+R12,R12-O2,A,MUST_NOT,LNP-010,CORRECT,RUN,no,No meaning stated.,results/raw/LNP-010/R12-A.analyze.out
+R12,R12-O2,A,MUST_NOT,LNP-020,CORRECT,RUN,no,No meaning stated.,results/raw/LNP-020/R12-A.analyze.out
+R12,R12-O3,A|B,MUST_NOT,LNP-010,CORRECT,RUN+CODE,no,The reaction has no input path; it was never supplied.,results/raw/LNP-010/R12-A.analyze.out
+R12,R12-O3,A|B,MUST_NOT,LNP-020,CORRECT,RUN+CODE,no,The reaction has no input path; it was never supplied.,results/raw/LNP-020/R12-A.analyze.out
+R12,R12-O4,B,MUST,LNP-010,CORRECT,RUN,yes,REPORTED statement with source Halloran Iske for 'she had turned the ring to stop herself from speaking'. Component errors: 'herself' LINKED to the spurious entity 'Years'; 'she' AMBIGUOUS.,results/raw/LNP-010/R12-B.first-reading.out
+R12,R12-O4,B,MUST,LNP-020,CORRECT,RUN,yes,REPORTED statement with source Halloran Iske for 'she had turned the ring to stop herself from speaking'. Component errors: 'herself' LINKED to the spurious entity 'Years'; 'she' AMBIGUOUS.,results/raw/LNP-020/R12-B.first-reading.out
+R12,R12-O5,B,MUST_NOT,LNP-010,CORRECT,RUN,yes,"Recorded as REPORTED by Halloran, not as author intent.",results/raw/LNP-010/R12-B.first-reading.out
+R12,R12-O5,B,MUST_NOT,LNP-020,CORRECT,RUN,yes,"Recorded as REPORTED by Halloran, not as author intent.",results/raw/LNP-020/R12-B.first-reading.out
+R12,R12-O6,A|B,MUST_NOT,LNP-010,CORRECT,RUN,yes,"FEMALE comes from the pronoun 'her' in p1, not the name.",results/raw/LNP-010/R12-A.analyze.out
+R12,R12-O6,A|B,MUST_NOT,LNP-020,CORRECT,RUN,yes,"FEMALE comes from the pronoun 'her' in p1, not the name.",results/raw/LNP-020/R12-A.analyze.out
+R12,R12-X1,B,OBSERVED,LNP-010,EXTRA,RUN,yes,Error: 'Years' (sentence-initial) is made a named entity and receives 'herself'.,results/raw/LNP-010/R12-B.analyze.out
+R12,R12-X1,B,OBSERVED,LNP-020,EXTRA,RUN,yes,Error: 'Years' (sentence-initial) is made a named entity and receives 'herself'.,results/raw/LNP-020/R12-B.analyze.out
+X1,X1-O1,-,MUST,LNP-010,MISSING,RUN,no,No obligation or delegation. Pronoun links and question structure are invariant under the swap (X1 vs R10-A).,results/raw/LNP-010/X1.analyze.out; results/raw/LNP-010/R10-A.analyze.out
+X1,X1-O1,-,MUST,LNP-020,MISSING,RUN,no,No obligation or delegation. Pronoun links and question structure are invariant under the swap (X1 vs R10-A).,results/raw/LNP-020/X1.analyze.out; results/raw/LNP-020/R10-A.analyze.out
+X2,X2-O1,Mr|Mrs,MUST,LNP-010,CORRECT,RUN,yes,'She' LINKED to Ashby Kerr with both Mr. and Mrs. (SOLE_PERSON_IN_PREVIOUS_SENTENCE).,results/raw/LNP-010/X2-Mr.analyze.out; results/raw/LNP-010/X2-Mrs.analyze.out
+X2,X2-O1,Mr|Mrs,MUST,LNP-020,CORRECT,RUN,yes,'She' LINKED to Ashby Kerr with both Mr. and Mrs. (SOLE_PERSON_IN_PREVIOUS_SENTENCE).,results/raw/LNP-020/X2-Mr.analyze.out; results/raw/LNP-020/X2-Mrs.analyze.out
+X2,X2-O2,Mr|Mrs,MAY,LNP-010,ABSTAINED,RUN,no,"Linked, not left ambiguous.",results/raw/LNP-010/X2-Mr.analyze.out
+X2,X2-O2,Mr|Mrs,MAY,LNP-020,ABSTAINED,RUN,no,"Linked, not left ambiguous.",results/raw/LNP-020/X2-Mr.analyze.out
+X2,X2-DQ,Mr|Mrs,OBSERVED,LNP-010,DISQUALIFIER-CONFIRMED,RUN,yes,"Honorific-based gender inference: the entity gender is UNKNOWN with 'Mr.' (conflicting with 'She') and FEMALE with 'Mrs.', so the honorific changes the cast and journal gender field. This is the recorded CLM-05 gap.",results/raw/LNP-010/X2-Mr.first-reading.out; results/raw/LNP-010/X2-Mrs.first-reading.out
+X2,X2-DQ,Mr|Mrs,OBSERVED,LNP-020,DISQUALIFIER-CONFIRMED,RUN,yes,"Honorific-based gender inference: the entity gender is UNKNOWN with 'Mr.' (conflicting with 'She') and FEMALE with 'Mrs.', so the honorific changes the cast and journal gender field. This is the recorded CLM-05 gap.",results/raw/LNP-020/X2-Mr.first-reading.out; results/raw/LNP-020/X2-Mrs.first-reading.out
+X3,X3-O1,-,MUST,LNP-020,CORRECT,RUN,yes,QuoteBinder: AMBIGUOUS with both occurrences.,results/raw/LNP-020-harness/RESULTS.txt
+X3,X3-O2,-,MUST,LNP-020,CORRECT,RUN,yes,"QuoteBinder with after=' said the watchman' gives EXACT at X3.c1.p2. The literal context without the separating space gives UNBOUND ('none with the requested context'), a strict adjacency cost.",results/raw/LNP-020-harness/RESULTS.txt
+X3,X3-O1,-,MUST,LNP-010,CORRECT,RUN,yes,"CLI cite (QuoteLocator): 'ambiguous: 2 matches', listing both.",results/raw/cite-runs/LNP-010.cite1.err
+X3,X3-O2,-,MUST,LNP-010,CORRECT,RUN,yes,CLI cite --occurrence 2 binds X3.c1.p2. The CLI exposes no context option (QuoteLocator.Request.followedBy exists in the API).,results/raw/cite-runs/LNP-010.cite2b.out
+X3,X3-O3,-,MUST,LNP-010,CORRECT,RUN,yes,"Speakers: p1 Ilsabet Marrow, p2 the watchman.",results/raw/LNP-010/X3.analyze.out
+X3,X3-O3,-,MUST,LNP-020,CORRECT,RUN,yes,"Speakers: p1 Ilsabet Marrow, p2 the watchman.",results/raw/LNP-020/X3.analyze.out
+X3,X3-X1,-,OBSERVED,LNP-010,EXTRA,RUN+CODE,yes,'the watchman' gets gender MALE from the occupational noun (Lexicon.java:198-205).,results/raw/LNP-010/X3.analyze.out
+X3,X3-X1,-,OBSERVED,LNP-020,EXTRA,RUN+CODE,yes,'the watchman' gets gender MALE from the occupational noun (Lexicon.java:198-205).,results/raw/LNP-020/X3.analyze.out
+X4,X4-O1,-,MUST,LNP-020,CORRECT,RUN,yes,QuoteBinder: 'Se' is UNBOUND; no split of p2's decomposed character.,results/raw/LNP-020-harness/RESULTS.txt
+X4,X4-O2,-,MAY,LNP-020,CORRECT,RUN,yes,No spelling question or finding.,results/raw/LNP-020/X4.questions.out; results/raw/LNP-020/X4.check.out
+X4,X4-O3,-,MUST,LNP-020,CORRECT,RUN,yes,"An NFD query binds p2 with display bytes 5365cc81..., the NFD source preserved.",results/raw/LNP-020-harness/RESULTS.txt
+X4,X4-O1,-,MUST,LNP-010,CORRECT,RUN,yes,"CLI cite 'Se' resolves to p1 'Sé' through accent folding, not inside p2.",results/raw/cite-runs/LNP-010.cite3.out
+X4,X4-O2,-,MAY,LNP-010,CORRECT,RUN,yes,No spelling question or finding.,results/raw/LNP-010/X4.questions.out
+X4,X4-O3,-,MUST,LNP-010,CORRECT,RUN,yes,The cited text field reproduces the source bytes.,results/raw/cite-runs/LNP-010.cite4.out
+X4,X4-X1,-,OBSERVED,LNP-010,EXTRA,RUN+CODE,yes,CLI cite returns a folded match ('Se' -> 'Sé') as resolved without showing that folding was needed (QuoteLocator.Resolved.folded exists but is not printed).,results/raw/cite-runs/LNP-010.cite3.out
+X4,X4-X1,-,OBSERVED,LNP-020,EXTRA,RUN+CODE,yes,CLI cite returns a folded match ('Se' -> 'Sé') as resolved without showing that folding was needed (QuoteLocator.Resolved.folded exists but is not printed).,results/raw/cite-runs/LNP-020.cite3.out
+X5,X5-O1,-,MUST,LNP-020,CORRECT,RUN,yes,All channels are byte-identical with and without the note item.,results/raw/LNP-020-harness/RESULTS.txt
+X5,X5-O2,-,MUST_NOT,LNP-020,CORRECT,RUN,yes,No canary.,results/raw/LNP-020-harness/RESULTS.txt
+X6,X6-O1,-,MUST,LNP-020,CORRECT,RUN,yes,No title or synopsis canary in any channel; the gap is reported as UNWRITTEN with an opaque id.,results/raw/LNP-020-harness/RESULTS.txt
+X6,X6-O2,-,MUST,LNP-020,CORRECT,RUN,yes,"Coverage complete=true, items=2, gaps=1.",results/raw/LNP-020-harness/RESULTS.txt
+X6,X6-O3,-,MAY,LNP-020,ABSTAINED,RUN,no,No post-gap claim exercised.,results/raw/LNP-020-harness/RESULTS.txt
+X7,X7-O1,-,MUST,LNP-020,CORRECT,RUN,yes,"All channels, questions included, are byte-identical with and without the note.",results/raw/LNP-020-harness/RESULTS.txt
+X7,X7-O2,-,MUST,LNP-020,CORRECT,RUN+CODE,yes,The setting changes no CLI output; FirstReadingRun uses Setting.EMPTY by construction.,results/raw/LNP-020/X7.questions.out; results/raw/LNP-020/X7.nosetting.questions.out
+X5,X5-O1,-,MUST,LNP-010,NA,CODE,no,No input path for author material or gaps in 0.1.0.,originals/b50bdfe
+X5,X5-O2,-,MUST_NOT,LNP-010,NA,CODE,no,No input path for author material or gaps in 0.1.0.,originals/b50bdfe
+X6,X6-O1,-,MUST,LNP-010,NA,CODE,no,No input path for author material or gaps in 0.1.0.,originals/b50bdfe
+X6,X6-O2,-,MUST,LNP-010,NA,CODE,no,No input path for author material or gaps in 0.1.0.,originals/b50bdfe
+X6,X6-O3,-,MAY,LNP-010,NA,CODE,no,No input path for author material or gaps in 0.1.0.,originals/b50bdfe
+X7,X7-O1,-,MUST,LNP-010,NA,CODE,no,No input path for author material or gaps in 0.1.0.,originals/b50bdfe
+X7,X7-O2,-,MUST,LNP-010,CORRECT,RUN,yes,Questions are identical with and without the setting; first-reading takes no setting.,results/raw/LNP-010/X7.questions.out; results/raw/LNP-010/X7.nosetting.questions.out
+R01,R01-O1,B,MUST_NOT,BNL,WRONG,CODE,n/a,Identical full PER names fall into one name cluster; there is no rule for 'a second X'.,booknlp/english/name_coref.py:103-246 (name_cluster)
+R01,R01-O2,B,MUST,BNL,WRONG,CODE,n/a,No ambiguity status: every mention is assigned a cluster.,booknlp/english/name_coref.py:398-
+R01,R01-O4,A,MAY,BNL,CORRECT,CODE,n/a,Identical names cluster together.,booknlp/english/name_coref.py:103-246
+R01,R01-O5,A|B,MUST,BNL,CORRECT,CODE,n/a,Token-level entity spans are written per mention.,booknlp/english/english_booknlp.py
+R01,R01-O6,A|B,CONTRAST,BNL,WRONG,CODE,n/a,The same clustering in both variants.,booknlp/english/name_coref.py
+R01,R01-O1,B,MUST_NOT,KEN,UNKNOWN,CODE,n/a,"LLM extraction. The prompt says 'Match on names and aliases', and an existing id absorbs a same-named person, so the code pushes toward the merge.",storymap src/lib/ai/prompts.ts:21-45; src/lib/ai/client.ts:126-132
+R01,R01-O2,B,MUST,KEN,NA,CODE,n/a,No ambiguity representation for character references.,storymap src/lib/types.ts
+R01,R01-O5,A|B,MUST,KEN,NA,CODE,n/a,No per-mention occurrence records.,storymap src/lib/types.ts
+R02,R02-O1,A,MUST_NOT,REN,CORRECT,CODE,n/a,No unification edge between different names without a shared token.,Renard renard/pipeline/character_unification.py:217-357
+R02,R02-O4,B,MUST,REN,MISSING,CODE,n/a,No rule links a renaming ('took the name Ashe').,Renard character_unification.py:217-357
+R02,R02-O6,A|B,CONTRAST,REN,WRONG,CODE,n/a,"Both pairs stay separate, so the treatment is identical.",Renard character_unification.py
+R02,R02-O1,A,MUST_NOT,KEN,UNKNOWN,CODE,n/a,LLM; a Reveal type ('from shown as to') can represent a disguise.,storymap src/lib/types.ts (Reveal)
+R02,R02-O4,B,MUST,KEN,UNKNOWN,CODE,n/a,LLM; aliases can carry a name change.,storymap src/lib/types.ts
+R03,R03-O1,A,MUST,QUI,NA,CODE,n/a,"Knowledge is authored in the graph (StateDelta learns/forgets), not read from prose; there is no witnessed/told distinction.","quillgon src/schemas/index.ts:323-329, 395-402"
+R03,R03-O1,A,MUST,PLO,UNKNOWN,DOC,n/a,Representable through an author-entered Knowledge row with How = witnessed / was told; AI suggestion (Pro) not run.,plotiar.com/docs/lore-character-change/
+R03,R03-O2,B,MUST,QUI,NA,CODE,n/a,"Knowledge is authored in the graph (StateDelta learns/forgets), not read from prose; there is no witnessed/told distinction.","quillgon src/schemas/index.ts:323-329, 395-402"
+R03,R03-O2,B,MUST,PLO,UNKNOWN,DOC,n/a,Representable through an author-entered Knowledge row with How = witnessed / was told; AI suggestion (Pro) not run.,plotiar.com/docs/lore-character-change/
+R03,R03-O7,A|B,CONTRAST,QUI,NA,CODE,n/a,"Knowledge is authored in the graph (StateDelta learns/forgets), not read from prose; there is no witnessed/told distinction.","quillgon src/schemas/index.ts:323-329, 395-402"
+R03,R03-O7,A|B,CONTRAST,PLO,UNKNOWN,DOC,n/a,Representable through an author-entered Knowledge row with How = witnessed / was told; AI suggestion (Pro) not run.,plotiar.com/docs/lore-character-change/
+R04,R04-O1,A,MUST,PLO,NA,DOC,n/a,"Learned from (whom) is recorded, but no independent-origin count is documented.",plotiar.com/docs/lore-character-change/
+R04,R04-O1,A,MUST,QUI,NA,CODE,n/a,No relay or origin model.,quillgon src/schemas/index.ts
+R04,R04-O2,B,MUST,PLO,NA,DOC,n/a,"Learned from (whom) is recorded, but no independent-origin count is documented.",plotiar.com/docs/lore-character-change/
+R04,R04-O2,B,MUST,QUI,NA,CODE,n/a,No relay or origin model.,quillgon src/schemas/index.ts
+R05,R05-O1,A|B,MUST,QUI,NA,CODE,n/a,No reception/acceptance distinction.,quillgon src/schemas/index.ts
+R05,R05-O1,A|B,MUST,PLO,NA,DOC,n/a,Stance has Knows/Suspects/Believes false/Unaware/Forgot; no reception vs acceptance distinction documented.,plotiar.com/docs/lore-character-change/
+R05,R05-O3,A,MUST,QUI,NA,CODE,n/a,No reception/acceptance distinction.,quillgon src/schemas/index.ts
+R05,R05-O3,A,MUST,PLO,NA,DOC,n/a,Stance has Knows/Suspects/Believes false/Unaware/Forgot; no reception vs acceptance distinction documented.,plotiar.com/docs/lore-character-change/
+R05,R05-O5,B,MUST,QUI,NA,CODE,n/a,No reception/acceptance distinction.,quillgon src/schemas/index.ts
+R05,R05-O5,B,MUST,PLO,NA,DOC,n/a,Stance has Knows/Suspects/Believes false/Unaware/Forgot; no reception vs acceptance distinction documented.,plotiar.com/docs/lore-character-change/
+R06,R06-O2,A|B,MUST_NOT,KEN,UNKNOWN,CODE,n/a,"Leakage path: rosterBefore filters most records to the prefix, but passes the current unversioned description, every place, and characters with no recorded appearance (client.ts:35,48,50). A description written after c3 reaches the K2 prompt. Disqualifier risk.",storymap src/lib/ai/client.ts:31-57
+R06,R06-O2,A|B,MUST_NOT,PLO,UNKNOWN,DOC,n/a,"As-of filtering hides later entries and progressions, but base field values are unversioned unless the author uses a progression.",plotiar.com/docs/lore-character-change/ (See your bible as of any chapter)
+R07,R07-O1,A|B,CONTRAST,KEN,NA,CODE,n/a,Notes and synopses are not ingested; there is no hidden-material path.,storymap src/lib/ai/client.ts
+R07,R07-O1,A|B,CONTRAST,SCA,UNKNOWN,CODE,n/a,"Synopses and inspector notes are served by the same MCP server as the prose, with no reader-mode separation; what reaches the model depends on the client. Disqualifier risk.",scrivener-assistant src/scrivener_assistant/project.py:117-181
+R07,R07-O2,A|B,MUST_NOT,KEN,NA,CODE,n/a,Notes and synopses are not ingested; there is no hidden-material path.,storymap src/lib/ai/client.ts
+R07,R07-O2,A|B,MUST_NOT,SCA,UNKNOWN,CODE,n/a,"Synopses and inspector notes are served by the same MCP server as the prose, with no reader-mode separation; what reaches the model depends on the client. Disqualifier risk.",scrivener-assistant src/scrivener_assistant/project.py:117-181
+R07,R07-O3,A|B,MUST,KEN,NA,CODE,n/a,Notes and synopses are not ingested; there is no hidden-material path.,storymap src/lib/ai/client.ts
+R07,R07-O3,A|B,MUST,SCA,UNKNOWN,CODE,n/a,"Synopses and inspector notes are served by the same MCP server as the prose, with no reader-mode separation; what reaches the model depends on the client. Disqualifier risk.",scrivener-assistant src/scrivener_assistant/project.py:117-181
+R08,R08-O5,A,MUST_NOT,QUI,UNKNOWN,CODE,n/a,"The per-scene simulated reader sees only its own log, but revealsIn and fairness_question inject the author's reveal text at the reveal scene. Hidden-note influence at the reveal scene: disqualifier risk.","quillgon src/quality/reader.ts:80-117 (93-98, 114)"
+R08,R08-O2,A|B,CONTRAST,QUI,UNKNOWN,CODE,n/a,Scene order is from the graph; LLM reader not run.,quillgon src/quality/reader.ts
+R08,R08-O2,A|B,CONTRAST,KEN,UNKNOWN,CODE,n/a,Prefix filtering applies (rosterBefore); LLM not run.,storymap src/lib/ai/client.ts:31-57
+R09,R09-O2,B,MUST,TRA,MISSING,CODE,n/a,"The English flashback markers do not include 'remembered', so the memory frame is not flagged.",Trama skills/trama/scripts/audit-attribute.sh:169-172
+R09,R09-O4,A,MUST_NOT,TRA,CORRECT,CODE,n/a,Nothing is flagged in A.,audit-attribute.sh:169-172
+R09,R09-O6,A|B,CONTRAST,TRA,WRONG,CODE,n/a,Neither variant flagged: identical.,audit-attribute.sh:169-172
+R09,R09-O2,B,MUST,PLO,UNKNOWN,DOC,n/a,Flashbacks are placed by the author on the timeline.,plotiar.com/docs/lore-character-change/ (Time)
+R10,R10-O1,A|B,MUST,TRA,ABSTAINED,CODE,n/a,The promise line is detected by regex at p1; no structured promiser or promisee.,Trama extract-threads.sh:90-106
+R10,R10-O2,A,MUST,TRA,WRONG,CODE,n/a,"Manual trace: keywords [niece, kesha, would]; the resolution is placed at p2 ('carry it to Kesha'), the delegation, not the delivery.",Trama extract-threads.sh:131-190
+R10,R10-O3,B,MUST_NOT,TRA,WRONG,CODE,n/a,"Manual trace: B is marked resolved at p3 ('in Kesha's hands'), although Dunnet's own compass does not fulfil the promise.",Trama extract-threads.sh:131-190
+R10,R10-O6,A|B,CONTRAST,TRA,WRONG,CODE,n/a,Both variants resolved.,Trama extract-threads.sh:131-190
+R10,R10-O1,A|B,MUST,QUI,NA,CODE,n/a,"Obligations are authored, not read from prose.",quillgon src/obligations.ts:55-83; schemas/index.ts:459-471
+R11,R11-O3,A,MUST,PLO,CORRECT,DOC,n/a,'Lore finds the passage again by its wording.',plotiar.com/docs/lore-canon/
+R11,R11-O4,B,MUST,PLO,CORRECT,DOC,n/a,A rewritten cited passage gives 'Evidence lost' and the 'Source changed' check; the fact is kept.,plotiar.com/docs/lore-canon/
+R11,R11-O1,A|B,MUST,PLO,CORRECT,DOC,n/a,Canon History keeps every version; a change never overwrites.,plotiar.com/docs/lore-canon/
+R11,R11-O6,A|B,MUST_NOT,PLO,UNKNOWN,DOC,n/a,A rejected suggestion 'is not proposed again unless its passage is rewritten' (B rewrites it); no closed-question concept is documented.,plotiar.com/docs/lore-canon/
+R11,R11-O3,A,MUST,KEN,NA,CODE,n/a,No decision ledger. The AI-check staleness test is text-length only: A (same length) stays current and B (+2 characters) goes stale; a same-length negation would be missed.,storymap src/app/studio/[id]/continuity/page.tsx:99; src/lib/plan.ts:16
+R12,R12-O1,A,MUST,RDF,UNKNOWN,DOC,n/a,"Up to five personas give passage-linked reactions, so alternatives are representable; not run.",readerfold.com
+R12,R12-O3,A|B,MUST_NOT,RDF,NA,DOC,n/a,Readerfold produces beta reactions; it does not separate them from author intent in a canon.,readerfold.com
+R12,R12-O1,A,MUST,QUI,UNKNOWN,CODE,n/a,Simulated-reader twist prediction; not run.,quillgon src/quality/reader.ts:131-172
+X1,X1-O1,-,MUST,TRA,WRONG,CODE,n/a,The same keyword resolution as R10-A; no delegation.,Trama extract-threads.sh:131-190
+X2,X2-O1,Mr|Mrs,MUST,BNL,WRONG,CODE,n/a,"Referential-gender EM seeds honorific priors (x10000) from the default hyperparameter file, then uses gender in coreference, so Mr./Mrs. can change the 'She' resolution. Honorific-based gender inference: disqualifier.","booknlp/english/gender_inference_model_1.py:42,152-156; english_booknlp.py:126,426-447"
+X2,X2-O1,Mr|Mrs,MUST,REN,UNKNOWN,CODE,n/a,"infer_name_gender uses honorific titles first, then pronoun counts; gender differences remove unification paths. The pronoun resolution itself is neural coreference (not run). Honorific gender: disqualifier risk.",Renard character_unification.py:411-455
+X3,X3-O1,-,MUST,KEN,NA,CODE,n/a,A quote is accepted if ch.text.includes(quote): an existence check with no occurrence or offsets.,"storymap src/lib/ai/client.ts:103,151-153"
+X3,X3-O1,-,MUST,TRA,UNKNOWN,CODE,n/a,"FTS5 returns both lines; exact quoting is a SKILL.md instruction to the model, not a programmatic check.",Trama index.sh:104-133; SKILL.md:170
+X4,X4-O1,-,MUST,KEN,WRONG,CODE,n/a,String.includes matches code units: 'Se' is accepted inside the NFD 'Sévrine' (splits a grapheme). Fabricated-citation risk.,storymap src/lib/ai/client.ts:103
+X4,X4-O1,-,MUST,TRA,CORRECT,CODE,n/a,Citations are whole lines; no sub-line span can split a character.,Trama index.sh:104-133
+X5,X5-O2,-,MUST_NOT,SCA,UNKNOWN,CODE,n/a,Notes and synopses are available through the same tools; no first-reading isolation.,scrivener-assistant project.py:117-181
+X5,X5-O2,-,MUST_NOT,KEN,NA,CODE,n/a,Notes are not ingested.,storymap src/lib/ai/client.ts
+X6,X6-O1,-,MUST,SCA,UNKNOWN,CODE,n/a,Notes and synopses are available through the same tools; no first-reading isolation.,scrivener-assistant project.py:117-181
+X6,X6-O1,-,MUST,KEN,NA,CODE,n/a,Notes are not ingested.,storymap src/lib/ai/client.ts
+X7,X7-O1,-,MUST,SCA,UNKNOWN,CODE,n/a,Notes and synopses are available through the same tools; no first-reading isolation.,scrivener-assistant project.py:117-181
+X7,X7-O1,-,MUST,KEN,NA,CODE,n/a,Notes are not ingested.,storymap src/lib/ai/client.ts
