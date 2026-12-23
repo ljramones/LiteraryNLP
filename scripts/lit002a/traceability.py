@@ -90,7 +90,15 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "docs", "lit-002a", "TRACEABILITY.csv")
     with open(src, encoding="utf-8-sig", newline="") as fh:
         rows = list(csv.DictReader(fh))
-    res = base.outcomes()
+    # .work/compat-consumer is the compatibility probe of scripts/consumer-check.sh: the unmodified 0.1.0
+    # consumer sources run against 0.2.0, and exactly one test fails, by design, for the documented F3 change.
+    # consumer-check.sh enforces that exact result, so the probe's report is not a suite outcome here.
+    real_glob = base.glob.glob
+    base.glob.glob = lambda pat: [f for f in real_glob(pat) if os.sep + "compat-consumer" + os.sep not in f]
+    try:
+        res = base.outcomes()
+    finally:
+        base.glob.glob = real_glob
     counts = {}
     with open(out, "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
