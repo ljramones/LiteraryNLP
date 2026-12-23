@@ -1,0 +1,1470 @@
+{
+  "schema": "literarynlp.evaluation.v1",
+  "java": "25.0.4",
+  "fixtureHashes": {
+    "segmentation/independent.json": "sha256:684dd2a8ca2efe46091f79f82ee9c508cb6c6806ec626923c2b0f828bb3f2590",
+    "independent/bread-before-kings.book.json": "sha256:44b55b627a8369a7f998d92893f48638d8090468ae646e0099f87fee0d2dbef8",
+    "independent/bread-before-kings.labels.json": "sha256:0f88e8187e3dc4accdeaab2fab5ea8fe9970902288fdd23edc418741116fe5d3",
+    "independent/bread-before-kings.setting.json": "sha256:02cf335f4d05312c5669dbdebbe651b94bad2aead6053b17b446a308020e475a",
+    "independent/heron-at-saltmarrow.book.json": "sha256:d5742d7a8fcdd273ee0da293eec15c257d870a4665ebbca6cefa290d41ecaae4",
+    "independent/heron-at-saltmarrow.labels.json": "sha256:41ac7db1018fc94043260589ce57811ea6186faa7d7639f486d2a2d829f22885",
+    "independent/heron-at-saltmarrow.setting.json": "sha256:0989a821ec4150dfcc2e9f4a19178460d2d78f048250bd06efef68cc985e6805",
+    "independent/tidewell-log.book.json": "sha256:d8b024d63e68876032d73ce4f8c288565c4834731b3853a23956989bdf5893be",
+    "independent/tidewell-log.labels.json": "sha256:1f92b65b85526f650c6184f239703356112a6a0c3b1fed00caffad77231a5ab8",
+    "independent/tidewell-log.setting.json": "sha256:9fe4e39c312d920e436bbfe149643d08d37132d1850c27b6a65e2028774302b2",
+    "pairs/pairs.json": "sha256:9a3d25689506203632306da454d3de932464cde8b34e3cf0a2debd2d8aa262e4"
+  },
+  "segmentation": {
+    "independent": {
+      "literarynlp": {
+        "cases": 29,
+        "casesAllSentencesRight": 29,
+        "goldBoundaries": 58,
+        "systemBoundaries": 58,
+        "boundariesRight": 58,
+        "tokenCases": 0,
+        "tokenCasesRight": 0,
+        "errors": []
+      },
+      "baseline": {
+        "cases": 29,
+        "casesAllSentencesRight": 14,
+        "goldBoundaries": 58,
+        "systemBoundaries": 76,
+        "boundariesRight": 57,
+        "tokenCases": 0,
+        "tokenCasesRight": 0,
+        "errors": ["I1 sentences: expected [Dr. Halvesen met Mr. Pell at the St. Ivo gate., Neither of them spoke.], got [Dr., Halvesen met Mr., Pell at the St., Ivo gate., Neither of them spoke.]", "I2 sentences: expected [The letter was signed J. R. Amberley., It had been opened twice.], got [The letter was signed J., R., Amberley., It had been opened twice.]", "I3 sentences: expected [\"Who's at the door?\" asked Pell., Nobody answered.], got [\"Who's at the door?\", asked Pell., Nobody answered.]", "I4 sentences: expected [\"Run!\" she shouted, and the dogs ran., The gate swung shut behind them.], got [\"Run!\", she shouted, and the dogs ran., The gate swung shut behind them.]", "I7 sentences: expected [\"I wondered... no, it doesn't matter,\" he said., She let it go.], got [\"I wondered..., no, it doesn't matter,\" he said., She let it go.]", "I9 sentences: expected [\"If the rope holds—\", \"It won't,\" said Iska.], got [\"If the rope holds—\" \"It won't,\" said Iska.]", "I12 sentences: expected [By 4.30 p.m. on the Friday the hall was empty., Only the clock was talking.], got [By 4.30 p.m., on the Friday the hall was empty., Only the clock was talking.]", "I14 sentences: expected [The Mk. IV drone docked beside relay HX-9., Its battery read 12.4 V.], got [The Mk., IV drone docked beside relay HX-9., Its battery read 12.4 V.]", "I16 sentences: expected [Room No. 7 was locked., The key hung on a nail beside it.], got [Room No., 7 was locked., The key hung on a nail beside it.]", "I17 sentences: expected [“Is it from her?” asked the baker., The widow shook her head.], got [“Is it from her?”, asked the baker., The widow shook her head.]", "I21 sentences: expected [Bring the usual things, e.g. rope, tar and lamp oil, etc., The boat leaves at noon.], got [Bring the usual things, e.g., rope, tar and lamp oil, etc., The boat leaves at noon.]", "I22 sentences: expected [Station log, Brannoch Deep, 10 July., Entered by H. V. Saltire, commanding.], got [Station log, Brannoch Deep, 10 July., Entered by H., V., Saltire, commanding.]", "I24 sentences: expected [He said the price was fair (it was not!) and shook my hand., I counted my fingers afterwards.], got [He said the price was fair (it was not!), and shook my hand., I counted my fingers afterwards.]", "I27 sentences: expected [Mrs. Varrow-Lin, 61, kept bees on St. Brannan’s Row., She sold the honey by the jar.], got [Mrs., Varrow-Lin, 61, kept bees on St., Brannan’s Row., She sold the honey by the jar.]", "I28 sentences: expected [She asked, \"Is it far?\" and nobody knew.], got [She asked, \"Is it far?\", and nobody knew.]"]
+      }
+    }
+  },
+  "stories": {
+    "independent/bread-before-kings": {
+      "documentId": "indep-bread-before-kings",
+      "bookRevision": "sha256:0257b64efb1f0a8e6017833d68dae0ef7a6e4a3ecfed029150c18ad422a6d177",
+      "cast": {
+        "mentions": {
+          "goldMentions": 123,
+          "spanMatched": 97,
+          "linked": 96,
+          "linkedToWrongCharacter": 5,
+          "ambiguous": 1,
+          "ambiguousIncludingTruth": 1,
+          "unresolved": 0,
+          "goldSamePersonPairs": 997,
+          "systemSamePersonPairs": 263,
+          "correctSamePersonPairs": 245,
+          "wrongLinks": ["c2.p13 'Ruck' -> Anselm Ruck", "c3.p4 'Teodor Haska' -> Teodor Haska", "c3.p9 'Ruck' -> Anselm Ruck", "c3.p11 'the man' -> a man", "c5.p3 'Teodor Haska' -> Teodor Haska"]
+        },
+        "speakers": {
+          "goldQuotes": 50,
+          "matchedQuotes": 50,
+          "correct": 34,
+          "wrong": 0,
+          "abstained": 15,
+          "abstainedIncludingTruth": 1,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 1,
+          "goldUnknownAttributed": 0,
+          "inferredCorrect": 4,
+          "inferredWrong": 0,
+          "errors": []
+        },
+        "speakersBaseline": {
+          "goldQuotes": 50,
+          "matchedQuotes": 50,
+          "correct": 24,
+          "wrong": 25,
+          "abstained": 0,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "errors": ["c1.p3:1-14 -> Kestrel (gold GENDARME)", "c1.p3:74-111 -> Kestrel (gold GENDARME)", "c1.p3:159-180 -> Kestrel (gold GENDARME)", "c1.p6:41-60 -> Widow Orla Kett (gold MAGISTRATE)", "c1.p8:1-55 -> Teo Haska (gold ORLA_KETT)", "c1.p8:74-117 -> Teo Haska (gold ORLA_KETT)", "c2.p2:1-23 -> Lina Venn (gold CORVIN_DASK)", "c2.p2:109-185 -> Lina Venn (gold CORVIN_DASK)", "c2.p3:190-209 -> Teo Haska (gold MAGISTRATE)", "c2.p4:1-30 -> Teo Haska (gold LINA_VENN)", "c2.p5:1-115 -> Teo Haska (gold CORVIN_DASK)", "c2.p5:129-177 -> Teo Haska (gold CORVIN_DASK)", "c2.p7:1-43 -> Teo Haska (gold CORVIN_DASK)", "c2.p11:1-13 -> Lina Venn (gold CORVIN_DASK)", "c2.p11:34-60 -> Lina Venn (gold CORVIN_DASK)", "c2.p14:1-11 -> Lina Venn (gold CORVIN_DASK)", "c3.p4:63-284 -> Lina Venn (gold TEO_HASKA)", "c3.p4:123-170 -> Lina Venn (gold SERGEANT)", "c3.p4:193-257 -> Lina Venn (gold TEODOR_HASKA_ELDER)", "c3.p9:49-54 -> Lina Venn (text does not establish a speaker)", "c3.p11:72-80 -> Lina Venn (gold ORLA_KETT)", "c3.p11:93-155 -> Lina Venn (gold ORLA_KETT)", "c3.p11:98-111 -> Lina Venn (gold ORLA_KETT)", "c3.p11:118-133 -> Lina Venn (gold ORLA_KETT)", "c4.p3:265-335 -> Lina Venn (gold CLERK)", "c4.p6:91-142 -> old Haska (gold MAGISTRATE_HOLL)"]
+        },
+        "addressees": {
+          "truePositive": 12,
+          "falsePositive": 2,
+          "falseNegative": 34
+        },
+        "hearers": {
+          "goldNotHearers": 0,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 0,
+          "goldPossibleHearers": 3,
+          "possibleHearersFound": 3
+        }
+      },
+      "castBookNlpFaithful": {
+        "mentions": {
+          "goldMentions": 123,
+          "spanMatched": 97,
+          "linked": 97,
+          "linkedToWrongCharacter": 7,
+          "ambiguous": 0,
+          "ambiguousIncludingTruth": 0,
+          "unresolved": 0,
+          "goldSamePersonPairs": 997,
+          "systemSamePersonPairs": 287,
+          "correctSamePersonPairs": 249,
+          "wrongLinks": ["c2.p13 'Ruck' -> Anselm Ruck", "c3.p4 'Teodor Haska' -> Teodor Haska", "c3.p8 'Haska' -> Teodor Haska", "c3.p9 'Ruck' -> Anselm Ruck", "c4.p6 'Haska' -> Teo Haska", "c4.p6 'Teodor' -> Teodor Haska", "c5.p3 'Teodor Haska' -> Teodor Haska"]
+        },
+        "speakers": {
+          "goldQuotes": 50,
+          "matchedQuotes": 50,
+          "correct": 34,
+          "wrong": 6,
+          "abstained": 9,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 1,
+          "goldUnknownAttributed": 0,
+          "inferredCorrect": 4,
+          "inferredWrong": 5,
+          "errors": ["c1.p3:1-14 -> Lina Venn (gold GENDARME)", "c1.p3:74-111 -> Lina Venn (gold GENDARME)", "c1.p3:159-180 -> Lina Venn (gold GENDARME)", "c2.p4:1-30 -> the widow (gold LINA_VENN)", "c2.p5:1-115 -> Teo Haska (gold CORVIN_DASK)", "c2.p5:129-177 -> Teo Haska (gold CORVIN_DASK)"]
+        },
+        "addressees": {
+          "truePositive": 12,
+          "falsePositive": 2,
+          "falseNegative": 34
+        },
+        "hearers": {
+          "goldNotHearers": 0,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 0,
+          "goldPossibleHearers": 3,
+          "possibleHearersFound": 3
+        }
+      },
+      "events": {
+        "goldEvents": 25,
+        "triggersFound": 6,
+        "systemEvents": 155,
+        "polarity": {
+          "labelled": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "modality": {
+          "labelled": 6,
+          "correct": 5,
+          "wrong": 1,
+          "abstained": 0
+        },
+        "stance": {
+          "labelled": 6,
+          "correct": 5,
+          "wrong": 1,
+          "abstained": 0
+        },
+        "subject": {
+          "labelled": 3,
+          "correct": 0,
+          "wrong": 1,
+          "abstained": 2
+        },
+        "source": {
+          "labelled": 6,
+          "correct": 5,
+          "wrong": 1,
+          "abstained": 0
+        },
+        "time": {
+          "labelled": 1,
+          "correct": 1,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "disagreements": ["E1 trigger 'had been born' not found", "E2 trigger 'Left' not found", "E3 stance: expected HEARSAY, got ASSERTED_BY_CHARACTER", "E3 subject: expected CORVIN_DASK, got ?", "E3 source: expected CORVIN_DASK, got TEO_HASKA", "E4 trigger 'had walked' not found", "E5 trigger 'came over' not found", "E6 trigger 'never asked' not found", "E7 trigger 'had not come over' not found", "E8 trigger 'had taken her in' not found", "E11 trigger 'read it out' not found", "E12 trigger 'have lit' not found", "E13 subject: expected TEO_HASKA, abstained", "E14 modality: expected HYPOTHETICAL, got ACTUAL", "E14 subject: expected TEO_HASKA, abstained", "E15 trigger 'had said' not found", "E16 trigger 'had died' not found", "E17 trigger 'had never been' not found", "E18 trigger 'had ridden' not found", "E19 trigger 'went out' not found", "E20 trigger 'released' not found", "E22 trigger 'had fallen' not found", "E23 trigger 'had married' not found", "E24 trigger 'had been hanged' not found", "E25 trigger 'irons' not found"]
+      },
+      "dates": {
+        "labelled": 30,
+        "found": 13,
+        "kindCorrect": 13,
+        "unlabelledFound": 3,
+        "notes": ["c1.p2 'that winter' not found", "c1.p9 'an hour ago' not found", "c1.p10 'the summer she was sixteen' not found", "c2.p5 'the first thaw' not found", "c2.p8 'the cholera year' not found", "c2.p9 '’58' not found", "c3.p8 'yesterday' not found", "c4.p3 'a week after that' not found", "c4.p4 'an afternoon' not found", "c4.p5 'the eighth night' not found", "c4.p6 'the ninth day' not found", "c5.p1 'the spring of Year II of the Thaw' not found", "c5.p1 'the 3rd of Seedmonth, Year II' not found", "c5.p2 'the first warm day' not found", "c5.p2 'most of a week' not found", "c5.p3 'the winter' not found", "c5.p4 'the same evening' not found", "unlabelled expression c3.p1[164,175) 'sixty years'", "unlabelled expression c4.p3[46,58) 'a week after'", "unlabelled expression c5.p2[116,122) 'a week'"]
+      },
+      "editorial": {
+        "temporal": {
+          "passed": 1,
+          "items": [
+            {
+              "id": "T1",
+              "expected": "WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T2",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "'snow' in 11 March 1871 at Velmora is in season"
+            },
+            {
+              "id": "T3",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T4",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T5",
+              "expected": "PRESERVED_AS_WRITTEN",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T6",
+              "expected": "PRESERVED_AS_WRITTEN",
+              "got": "not checked",
+              "passed": false
+            }
+          ],
+          "total": 6
+        },
+        "promises": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "P1",
+              "expected": "FULFILLED",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            },
+            {
+              "id": "P2",
+              "expected": "OUTSTANDING",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            }
+          ],
+          "total": 2
+        },
+        "spelling": {
+          "expected": 0,
+          "expectedFound": 0,
+          "flagged": 2,
+          "mustNotFlag": 5,
+          "mustNotFlagViolations": 1
+        }
+      },
+      "editorialAfterSpellingAnswers": {
+        "temporal": {
+          "passed": 1,
+          "items": [
+            {
+              "id": "T1",
+              "expected": "WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T2",
+              "expected": "NO_WARNING",
+              "got": "CONSISTENT",
+              "passed": true,
+              "finding": "'snow' in 11 March 1871 at Velmora is in season"
+            },
+            {
+              "id": "T3",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T4",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T5",
+              "expected": "PRESERVED_AS_WRITTEN",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T6",
+              "expected": "PRESERVED_AS_WRITTEN",
+              "got": "not checked",
+              "passed": false
+            }
+          ],
+          "total": 6
+        },
+        "promises": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "P1",
+              "expected": "FULFILLED",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            },
+            {
+              "id": "P2",
+              "expected": "OUTSTANDING",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            }
+          ],
+          "total": 2
+        },
+        "spelling": {
+          "expected": 0,
+          "expectedFound": 0,
+          "flagged": 2,
+          "mustNotFlag": 5,
+          "mustNotFlagViolations": 1
+        },
+        "note": "after the author answers each labelled spelling question as a typo (simulated answers from the labels)"
+      },
+      "relationships": {
+        "labelled": 10,
+        "found": 2,
+        "system": 4,
+        "notes": ["R1 LINA_VENN ALIAS Aurélie Doss not found", "R2 LINA_VENN ALIAS Kestrel not found", "R3 LINA_VENN ALIAS Lina Haska not found", "R4 TEO_HASKA ALIAS the Lamplighter not found", "R5 TEO_HASKA ALIAS Pavel Stroud not found", "R6 CORVIN_DASK ALIAS Anselm Ruck not found", "R9 LINA_VENN SPOUSE TEO_HASKA not found", "R10 ORLA_KETT COUSIN KETT_COUSIN not found", "unlabelled: Maren Venn RELATED Maren Venn's girl"]
+      },
+      "revelations": {
+        "passed": 0,
+        "items": [
+          {
+            "surface": "the woman carrying a basket of shirts",
+            "entity": "LINA_VENN",
+            "revealedAt": "c1.p2",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "a harsh voice",
+            "entity": "MAGISTRATE",
+            "revealedAt": "c1.p7",
+            "describedEntityFound": false,
+            "namedEntityFound": false,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "the courier",
+            "entity": "CORVIN_DASK",
+            "revealedAt": "c4.p4",
+            "describedEntityFound": true,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "a man in the kitchen",
+            "entity": "CORVIN_DASK",
+            "revealedAt": "c4.p4",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "A gentleman in a grey overcoat",
+            "entity": "CORVIN_DASK",
+            "revealedAt": "c4.p4",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "the Lamplighter",
+            "entity": "TEO_HASKA",
+            "revealedAt": "c3.p8",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          }
+        ],
+        "total": 6
+      },
+      "ambiguities": {
+        "passed": 0,
+        "items": [
+          {
+            "id": "A1",
+            "kind": "SAME_NAME",
+            "got": "13 distinct characters in the retrospective view",
+            "passed": false
+          },
+          {
+            "id": "A2",
+            "kind": "SAME_NAME",
+            "got": "3 distinct characters in the retrospective view",
+            "passed": false
+          },
+          {
+            "id": "A3",
+            "kind": "SPEAKER",
+            "got": "UNRESOLVED []",
+            "passed": false
+          },
+          {
+            "id": "A4",
+            "kind": "IDENTITY",
+            "got": "not found",
+            "passed": false
+          },
+          {
+            "id": "A5",
+            "kind": "IDENTITY",
+            "got": "not found",
+            "passed": false
+          }
+        ],
+        "total": 5
+      },
+      "properties": {
+        "identityProposals": 12,
+        "proposalsApprovedWithoutAuthor": 0,
+        "authorIdentityAssertionsWithoutDecisions": 0,
+        "entitiesMergedInAnalysis": 0
+      },
+      "pythonBookNlp": {
+        "inputSha256": "sha256:40896459269b9cf176d8bbacdcbedae10c3f12126fb571b4828f075b730ea624",
+        "tokens": 2065,
+        "tokensVerified": 2065,
+        "entityRows": 331,
+        "quotes": 46,
+        "mentions": {
+          "goldMentions": 123,
+          "spanMatched": 104,
+          "linked": 104,
+          "linkedToWrongCharacter": 6,
+          "ambiguous": 0,
+          "goldSamePersonPairs": 997,
+          "systemSamePersonPairs": 278,
+          "correctSamePersonPairs": 256,
+          "wrongLinks": ["c2.p13:81-85 'Ruck' in cluster 13 (mostly ANSELM_RUCK, gold CORVIN_DASK)", "c3.p4:123-135 'Teodor Haska' in cluster 18 (mostly TEODOR_HASKA_ELDER, gold TEO_HASKA)", "c3.p9:49-53 'Ruck' in cluster 13 (mostly ANSELM_RUCK, gold CORVIN_DASK)", "c4.p3:292-306 'the magistrate' in cluster 118 (mostly MAGISTRATE, gold MAGISTRATE_HOLL)", "c4.p6:177-191 'the magistrate' in cluster 118 (mostly MAGISTRATE, gold MAGISTRATE_HOLL)", "c5.p3:63-75 'Teodor Haska' in cluster 18 (mostly TEODOR_HASKA_ELDER, gold TEO_HASKA)"]
+        },
+        "speakers": {
+          "goldQuotes": 50,
+          "matchedQuotes": 46,
+          "correct": 39,
+          "wrong": 6,
+          "abstained": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "errors": ["c1.p6:41-60 -> The widow [cluster 36 = ORLA_KETT] (gold MAGISTRATE)", "c2.p2:1-23 -> he [cluster 46 = null] (gold CORVIN_DASK)", "c2.p2:109-185 -> he [cluster 46 = null] (gold CORVIN_DASK)", "c2.p5:1-115 -> He [cluster 46 = null] (gold CORVIN_DASK)", "c2.p5:129-177 -> He [cluster 46 = null] (gold CORVIN_DASK)", "c3.p9:49-54 -> The widow (text does not establish a speaker)", "c4.p6:91-142 -> old Haska [cluster 12 = TEO_HASKA] (gold MAGISTRATE_HOLL)"]
+        },
+        "source": "genuine Python BookNLP 1.0.7 (small) outputs, imported and verified"
+      }
+    },
+    "independent/heron-at-saltmarrow": {
+      "documentId": "indep-heron-at-saltmarrow",
+      "bookRevision": "sha256:dbf955bfdc7e56b0390524e6c83bc6c406cfb69802a4255a7bddff6746314994",
+      "cast": {
+        "mentions": {
+          "goldMentions": 76,
+          "spanMatched": 60,
+          "linked": 55,
+          "linkedToWrongCharacter": 6,
+          "ambiguous": 5,
+          "ambiguousIncludingTruth": 0,
+          "unresolved": 0,
+          "goldSamePersonPairs": 425,
+          "systemSamePersonPairs": 273,
+          "correctSamePersonPairs": 199,
+          "wrongLinks": ["c1.p3 'Tam' -> Old Tam Gully", "c2.p3 'Gran' -> Gran", "c2.p5 'Gran' -> Gran", "c2.p7 'Tam' -> Old Tam Gully", "c2.p8 'Gran' -> Gran", "c2.p9 'Gran' -> Gran"]
+        },
+        "speakers": {
+          "goldQuotes": 46,
+          "matchedQuotes": 46,
+          "correct": 14,
+          "wrong": 5,
+          "abstained": 23,
+          "abstainedIncludingTruth": 8,
+          "goldUnknown": 4,
+          "goldUnknownAbstained": 4,
+          "goldUnknownAttributed": 0,
+          "inferredCorrect": 2,
+          "inferredWrong": 2,
+          "errors": ["c2.p5:1-21 -> Gran (gold IMBREL)", "c2.p5:35-47 -> Gran (gold IMBREL)", "c2.p8:116-138 -> Gran (gold IMBREL)", "c4.p10:1-64 -> Gran (gold IMBREL)", "c4.p10:97-131 -> Gran (gold IMBREL)"]
+        },
+        "speakersBaseline": {
+          "goldQuotes": 46,
+          "matchedQuotes": 46,
+          "correct": 22,
+          "wrong": 20,
+          "abstained": 0,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 4,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 4,
+          "errors": ["c2.p5:1-21 -> Gran (gold IMBREL)", "c2.p5:35-47 -> Gran (gold IMBREL)", "c2.p8:116-138 -> Gran (gold IMBREL)", "c3.p2:1-23 -> Dell (gold TAMSIN_ROOK)", "c3.p2:34-73 -> Dell (gold TAMSIN_ROOK)", "c3.p6:51-110 -> Gran (gold GRAN_MOTHER)", "c3.p7:1-17 -> Gran (text does not establish a speaker)", "c3.p10:1-11 -> Gran (gold TAMSIN_ROOK)", "c4.p2:1-20 -> Gran (gold WARDEN)", "c4.p2:111-251 -> Dell (gold WARDEN)", "c4.p3:1-14 -> Dell (gold TAMSIN_ROOK)", "c4.p4:1-24 -> Warden (gold WARDEN)", "c4.p6:1-29 -> Dell (gold TAMSIN_ROOK)", "c4.p8:1-12 -> Gran (gold IMBREL)", "c4.p8:89-303 -> Gran (gold IMBREL)", "c4.p9:1-13 -> Gran (gold TAMSIN_ROOK)", "c4.p10:1-64 -> Gran (gold IMBREL)", "c4.p10:97-131 -> Gran (gold IMBREL)", "c4.p11:1-15 -> Gran (gold TAMSIN_ROOK)", "c4.p14:55-75 -> Old Tam Gully (gold IMBREL)", "c5.p3:212-232 -> Quell Point (gold COUNCIL_BOAT)", "c5.p6:151-176 -> Harlowe Cross (text does not establish a speaker)", "c5.p6:189-198 -> Harlowe Cross (text does not establish a speaker)", "c5.p7:113-148 -> Harlowe Cross (text does not establish a speaker)"]
+        },
+        "addressees": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "falseNegative": 37
+        },
+        "hearers": {
+          "goldNotHearers": 2,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 2,
+          "goldPossibleHearers": 11,
+          "possibleHearersFound": 3
+        }
+      },
+      "castBookNlpFaithful": {
+        "mentions": {
+          "goldMentions": 76,
+          "spanMatched": 60,
+          "linked": 60,
+          "linkedToWrongCharacter": 13,
+          "ambiguous": 0,
+          "ambiguousIncludingTruth": 0,
+          "unresolved": 0,
+          "goldSamePersonPairs": 425,
+          "systemSamePersonPairs": 367,
+          "correctSamePersonPairs": 224,
+          "wrongLinks": ["c1.p3 'Tam' -> Old Tam Gully", "c2.p3 'Gran' -> Gran Edie", "c2.p5 'Gran' -> Gran Edie", "c2.p6 'Edie' -> Gran Edie", "c2.p7 'Tam' -> Old Tam Gully", "c2.p8 'Gran' -> Gran Edie", "c2.p9 'Gran' -> Gran Edie", "c3.p4 'Tam' -> Old Tam Gully", "c3.p6 'My mother' -> my mother", "c4.p14 'Tam' -> Old Tam Gully", "c5.p3 'Tam' -> Old Tam Gully", "c5.p3 'Tam' -> Old Tam Gully", "c5.p6 'Tam' -> Old Tam Gully"]
+        },
+        "speakers": {
+          "goldQuotes": 46,
+          "matchedQuotes": 46,
+          "correct": 22,
+          "wrong": 5,
+          "abstained": 15,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 4,
+          "goldUnknownAbstained": 1,
+          "goldUnknownAttributed": 3,
+          "inferredCorrect": 2,
+          "inferredWrong": 2,
+          "errors": ["c2.p5:1-21 -> Gran Edie (gold IMBREL)", "c2.p5:35-47 -> Gran Edie (gold IMBREL)", "c2.p8:116-138 -> Gran Edie (gold IMBREL)", "c4.p10:1-64 -> Gran Edie (gold IMBREL)", "c4.p10:97-131 -> Gran Edie (gold IMBREL)", "c5.p6:151-176 -> a thief (text does not establish a speaker)", "c5.p6:189-198 -> a thief (text does not establish a speaker)", "c5.p7:113-148 -> a thief (text does not establish a speaker)"]
+        },
+        "addressees": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "falseNegative": 37
+        },
+        "hearers": {
+          "goldNotHearers": 2,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 2,
+          "goldPossibleHearers": 11,
+          "possibleHearersFound": 3
+        }
+      },
+      "events": {
+        "goldEvents": 25,
+        "triggersFound": 11,
+        "systemEvents": 158,
+        "polarity": {
+          "labelled": 11,
+          "correct": 11,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "modality": {
+          "labelled": 11,
+          "correct": 9,
+          "wrong": 2,
+          "abstained": 0
+        },
+        "stance": {
+          "labelled": 11,
+          "correct": 7,
+          "wrong": 4,
+          "abstained": 0
+        },
+        "subject": {
+          "labelled": 10,
+          "correct": 2,
+          "wrong": 1,
+          "abstained": 7
+        },
+        "source": {
+          "labelled": 11,
+          "correct": 2,
+          "wrong": 9,
+          "abstained": 0
+        },
+        "time": {
+          "labelled": 2,
+          "correct": 1,
+          "wrong": 0,
+          "abstained": 1
+        },
+        "disagreements": ["E1 trigger 'had been found' not found", "E2 stance: expected HEARSAY, got NARRATED", "E2 subject: expected IMBREL, abstained", "E2 source: expected EDITH_ROOK, got NARRATOR", "E3 subject: expected TAM_GULLY, abstained", "E4 modality: expected FUTURE, got ACTUAL", "E4 subject: expected COUNCIL_BOAT, abstained", "E5 stance: expected HEARSAY, got ASSERTED_BY_CHARACTER", "E5 subject: expected COUNCIL_BOAT, abstained", "E5 source: expected UNKNOWN, got TAM_GULLY", "E6 stance: expected WITNESSED, got ASSERTED_BY_CHARACTER", "E6 subject: expected TAMSIN_ROOK, abstained", "E6 source: expected TAMSIN_ROOK, got UNKNOWN", "E7 trigger 'were talking' not found", "E8 trigger 'been' not found", "E9 trigger 'hasn’t' not found", "E10 modality: expected HYPOTHETICAL, got ACTUAL", "E10 source: expected GRAN_MOTHER, got UNKNOWN", "E11 trigger 'was going to be' not found", "E12 trigger 'wasn’t' not found", "E13 trigger 'forming' not found", "E14 trigger 'borrowed' not found", "E15 stance: expected RECOLLECTION, got ASSERTED_BY_CHARACTER", "E15 subject: expected IMBREL, abstained", "E15 source: expected IMBREL, got UNKNOWN", "E16 subject: expected TAM_GULLY, got IMBREL", "E16 source: expected IMBREL, got UNKNOWN", "E17 trigger 'have made' not found", "E18 trigger 'walk out' not found", "E19 subject: expected TAM_GULLY, abstained", "E19 source: expected TAMSIN_ROOK, got NARRATOR", "E20 source: expected TAMSIN_ROOK, got NARRATOR", "E20 time: expected the spring I went away to college, abstained", "E21 source: expected TAMSIN_ROOK, got NARRATOR", "E22 trigger 'never came' not found", "E23 trigger 'have not spoken' not found", "E24 trigger 'set out' not found", "E25 trigger 'stepped off' not found"]
+      },
+      "dates": {
+        "labelled": 25,
+        "found": 11,
+        "kindCorrect": 11,
+        "unlabelledFound": 2,
+        "notes": ["c1.p2 'the year of the great flood' not found", "c1.p2 'the year after' not found", "c2.p1 'a week after my ninth birthday' not found", "c2.p1 'that summer' not found", "c2.p2 'that morning' not found", "c2.p3 'the Thursday of that week' not found", "c3.p6 'the year of the flood' not found", "c3.p9 'tomorrow' not found", "c4.p14 'that afternoon' not found", "c5.p1 'the spring I went away to college' not found", "c5.p1 'the winter after' not found", "c5.p5 'the Thursday' not found", "c5.p5 'the weekend' not found", "c5.p6 'Saturday morning' not found", "unlabelled expression c1.p4[87,93) 'a year'", "unlabelled expression c2.p1[21,33) 'a week after'"]
+      },
+      "editorial": {
+        "temporal": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "T1",
+              "expected": "WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T2",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T3",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T4",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T5",
+              "expected": "UNCERTAIN",
+              "got": "not checked",
+              "passed": false
+            }
+          ],
+          "total": 5
+        },
+        "promises": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "P1",
+              "expected": "FULFILLED",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            }
+          ],
+          "total": 1
+        },
+        "spelling": {
+          "expected": 1,
+          "expectedFound": 0,
+          "flagged": 1,
+          "mustNotFlag": 4,
+          "mustNotFlagViolations": 0
+        }
+      },
+      "editorialAfterSpellingAnswers": {
+        "temporal": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "T1",
+              "expected": "WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T2",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T3",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T4",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T5",
+              "expected": "UNCERTAIN",
+              "got": "not checked",
+              "passed": false
+            }
+          ],
+          "total": 5
+        },
+        "promises": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "P1",
+              "expected": "FULFILLED",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            }
+          ],
+          "total": 1
+        },
+        "spelling": {
+          "expected": 1,
+          "expectedFound": 0,
+          "flagged": 1,
+          "mustNotFlag": 4,
+          "mustNotFlagViolations": 0
+        },
+        "note": "after the author answers each labelled spelling question as a typo (simulated answers from the labels)"
+      },
+      "relationships": {
+        "labelled": 11,
+        "found": 0,
+        "system": 0,
+        "notes": ["R1 TAMSIN_ROOK COUSIN DELL not found", "R2 TAMSIN_ROOK FRIEND DELL not found", "R3 EDITH_ROOK GRANDPARENT_OF TAMSIN_ROOK not found", "R4 GRAN_MOTHER PARENT_OF EDITH_ROOK not found", "R5 TAMSIN_MOTHER PARENT_OF TAMSIN_ROOK not found", "R6 TAM_GULLY ALIAS Old Tam not found", "R7 TAM_GULLY ALIAS Tam Gully not found", "R8 IMBREL ALIAS the Grey Lady not found", "R9 TAMSIN_ROOK ALIAS Tam not found", "R10 EDITH_ROOK ALIAS Edie not found", "R11 IMBREL RELATED TAM_GULLY not found"]
+      },
+      "revelations": {
+        "passed": 0,
+        "items": [
+          {
+            "surface": "Gran",
+            "entity": "IMBREL",
+            "revealedAt": "c4.p8",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "a grey heron",
+            "entity": "IMBREL",
+            "revealedAt": "c4.p8",
+            "describedEntityFound": true,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "the Grey Lady",
+            "entity": "IMBREL",
+            "revealedAt": "c4.p10",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "that woman from the council",
+            "entity": "WARDEN",
+            "revealedAt": "c4.p1",
+            "describedEntityFound": false,
+            "namedEntityFound": false,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          }
+        ],
+        "total": 4
+      },
+      "ambiguities": {
+        "passed": 1,
+        "items": [
+          {
+            "id": "A1",
+            "kind": "SAME_NAME",
+            "got": "2 distinct characters in the retrospective view",
+            "passed": true
+          },
+          {
+            "id": "A2",
+            "kind": "IDENTITY",
+            "got": "not found",
+            "passed": false
+          },
+          {
+            "id": "A3",
+            "kind": "IDENTITY",
+            "got": "AMBIGUOUS [TAM_GULLY, e:c2.p8:116-123]",
+            "passed": false
+          },
+          {
+            "id": "A4",
+            "kind": "SPEAKER",
+            "got": "UNRESOLVED []",
+            "passed": false
+          },
+          {
+            "id": "A5",
+            "kind": "SPEAKER",
+            "got": "AMBIGUOUS [e:c4.p1:187-197, e:c5.p5:147-154, e:c5.p5:53-66, DELL]",
+            "passed": false
+          },
+          {
+            "id": "A6",
+            "kind": "SPEAKER",
+            "got": "AMBIGUOUS [e:c4.p1:187-197, e:c5.p5:147-154, e:c5.p5:53-66, DELL]",
+            "passed": false
+          },
+          {
+            "id": "A7",
+            "kind": "SPEAKER",
+            "got": "AMBIGUOUS [e:c4.p1:187-197, e:c5.p5:147-154, e:c5.p5:53-66]",
+            "passed": false
+          },
+          {
+            "id": "A8",
+            "kind": "IDENTITY",
+            "got": "LINKED e:c4.p1:187-197",
+            "passed": false
+          }
+        ],
+        "total": 8
+      },
+      "properties": {
+        "identityProposals": 0,
+        "proposalsApprovedWithoutAuthor": 0,
+        "authorIdentityAssertionsWithoutDecisions": 0,
+        "entitiesMergedInAnalysis": 0
+      },
+      "pythonBookNlp": {
+        "inputSha256": "sha256:684471aeb05a25d4adaa198527416ec8c156305ee79a1c2b0a17572ea0cbd526",
+        "tokens": 2057,
+        "tokensVerified": 2057,
+        "entityRows": 358,
+        "quotes": 47,
+        "mentions": {
+          "goldMentions": 76,
+          "spanMatched": 68,
+          "linked": 68,
+          "linkedToWrongCharacter": 13,
+          "ambiguous": 0,
+          "goldSamePersonPairs": 425,
+          "systemSamePersonPairs": 390,
+          "correctSamePersonPairs": 240,
+          "wrongLinks": ["c1.p3:19-22 'Tam' in cluster 8 (mostly TAM_GULLY, gold TAMSIN_ROOK)", "c2.p3:77-81 'Gran' in cluster 9 (mostly EDITH_ROOK, gold IMBREL)", "c2.p5:23-27 'Gran' in cluster 9 (mostly EDITH_ROOK, gold IMBREL)", "c2.p6:14-18 'Edie' in cluster 9 (mostly EDITH_ROOK, gold IMBREL)", "c2.p7:85-88 'Tam' in cluster 8 (mostly TAM_GULLY, gold TAMSIN_ROOK)", "c2.p8:5-9 'Gran' in cluster 9 (mostly EDITH_ROOK, gold IMBREL)", "c2.p9:85-89 'Gran' in cluster 9 (mostly EDITH_ROOK, gold IMBREL)", "c3.p4:143-146 'Tam' in cluster 8 (mostly TAM_GULLY, gold TAMSIN_ROOK)", "c3.p6:1-10 'My mother' in cluster 33 (mostly TAMSIN_MOTHER, gold GRAN_MOTHER)", "c4.p14:71-74 'Tam' in cluster 8 (mostly TAM_GULLY, gold TAMSIN_ROOK)", "c5.p3:193-196 'Tam' in cluster 8 (mostly TAM_GULLY, gold TAMSIN_ROOK)", "c5.p3:228-231 'Tam' in cluster 8 (mostly TAM_GULLY, gold TAMSIN_ROOK)", "c5.p6:172-175 'Tam' in cluster 8 (mostly TAM_GULLY, gold TAMSIN_ROOK)"]
+        },
+        "speakers": {
+          "goldQuotes": 46,
+          "matchedQuotes": 40,
+          "correct": 19,
+          "wrong": 19,
+          "abstained": 0,
+          "goldUnknown": 2,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 2,
+          "errors": ["c2.p5:1-21 -> Gran [cluster 9 = EDITH_ROOK] (gold IMBREL)", "c2.p5:35-47 -> Gran [cluster 9 = EDITH_ROOK] (gold IMBREL)", "c2.p8:116-138 -> she [cluster 9 = EDITH_ROOK] (gold IMBREL)", "c3.p2:1-23 -> I [cluster 0 = null] (gold TAMSIN_ROOK)", "c3.p2:34-73 -> I [cluster 0 = null] (gold TAMSIN_ROOK)", "c3.p4:26-80 -> she [cluster 9 = EDITH_ROOK] (gold DELL)", "c3.p4:115-147 -> she [cluster 9 = EDITH_ROOK] (gold DELL)", "c3.p7:1-17 -> she (text does not establish a speaker)", "c3.p10:1-11 -> I [cluster 0 = null] (gold TAMSIN_ROOK)", "c4.p2:1-20 -> Gran [cluster 9 = EDITH_ROOK] (gold WARDEN)", "c4.p2:111-251 -> Dell [cluster 12 = DELL] (gold WARDEN)", "c4.p3:1-14 -> I [cluster 0 = null] (gold TAMSIN_ROOK)", "c4.p6:1-29 -> I [cluster 0 = null] (gold TAMSIN_ROOK)", "c4.p8:1-12 -> Gran [cluster 9 = EDITH_ROOK] (gold IMBREL)", "c4.p8:89-303 -> Gran [cluster 9 = EDITH_ROOK] (gold IMBREL)", "c4.p9:1-13 -> I [cluster 0 = null] (gold TAMSIN_ROOK)", "c4.p10:1-64 -> She [cluster 71 = null] (gold IMBREL)", "c4.p10:97-131 -> She [cluster 71 = null] (gold IMBREL)", "c4.p11:1-15 -> I [cluster 0 = null] (gold TAMSIN_ROOK)", "c5.p3:212-232 -> I [cluster 0 = null] (gold COUNCIL_BOAT)", "c5.p7:113-148 -> she (text does not establish a speaker)"]
+        },
+        "source": "genuine Python BookNLP 1.0.7 (small) outputs, imported and verified"
+      }
+    },
+    "independent/tidewell-log": {
+      "documentId": "indep-tidewell-log",
+      "bookRevision": "sha256:0ed56ac6c3758b087c11ee8a09c9d0ae03008b54672235177e9bd69b91121b6b",
+      "cast": {
+        "mentions": {
+          "goldMentions": 127,
+          "spanMatched": 112,
+          "linked": 106,
+          "linkedToWrongCharacter": 11,
+          "ambiguous": 6,
+          "ambiguousIncludingTruth": 6,
+          "unresolved": 0,
+          "goldSamePersonPairs": 1065,
+          "systemSamePersonPairs": 823,
+          "correctSamePersonPairs": 647,
+          "wrongLinks": ["c2.p1 'Dr. Oriel Vance' -> Oriel Vance", "c2.p1 'Vance' -> Oriel Vance", "c2.p2 'Vance' -> Oriel Vance", "c2.p3 'Vance' -> Oriel Vance", "c2.p11 'Vance' -> Oriel Vance", "c2.p13 'Vance' -> Oriel Vance", "c2.p13 'Vance' -> Oriel Vance", "c2.p13 'Vance' -> Oriel Vance", "c3.p2 'Dr. Vance' -> Oriel Vance", "c3.p7 'Oriel' -> Oriel Vance", "c5.p5 'Vance' -> Oriel Vance"]
+        },
+        "speakers": {
+          "goldQuotes": 71,
+          "matchedQuotes": 71,
+          "correct": 37,
+          "wrong": 1,
+          "abstained": 32,
+          "abstainedIncludingTruth": 7,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 1,
+          "goldUnknownAttributed": 0,
+          "inferredCorrect": 3,
+          "inferredWrong": 0,
+          "errors": ["c2.p11:141-193 -> Oriel Vance (gold ORIEL_VANCE)"]
+        },
+        "speakersBaseline": {
+          "goldQuotes": 71,
+          "matchedQuotes": 71,
+          "correct": 42,
+          "wrong": 28,
+          "abstained": 0,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "errors": ["c1.p2:1-7 -> Tidewell Station (gold HALLA_BRANNOCK)", "c1.p2:35-42 -> Tidewell Station (gold HALLA_BRANNOCK)", "c1.p3:1-48 -> Tidewell Station (gold ORIEL_AI)", "c1.p3:173-248 -> Tidewell Station (gold ORIEL_AI)", "c1.p5:1-139 -> Halla Brannock (gold ORIEL_AI)", "c1.p5:41-90 -> Halla Brannock (gold ORIEL_AI)", "c1.p9:1-14 -> Juno Marsh (gold HALLA_BRANNOCK)", "c1.p12:1-7 -> Juno Marsh (gold HALLA_BRANNOCK)", "c1.p12:20-33 -> Juno Marsh (gold HALLA_BRANNOCK)", "c1.p13:1-114 -> Juno Marsh (gold ORIEL_AI)", "c2.p10:1-12 -> Halla Brannock (gold NOOR_ABERNATHY)", "c2.p11:121-242 -> Halla Brannock (gold NOOR_ABERNATHY)", "c2.p11:141-193 -> Halla Brannock (gold ORIEL_VANCE)", "c2.p13:260-272 -> Oriel Vance (gold ORIEL_VANCE)", "c2.p13:291-329 -> Oriel Vance (gold ORIEL_VANCE)", "c3.p2:203-234 -> Halla Brannock (gold DOV_ACHTERBERG)", "c3.p3:1-34 -> Halla Brannock (gold WICK)", "c3.p3:75-106 -> Halla Brannock (gold WICK)", "c3.p5:1-16 -> Oriel Vance (gold WICK)", "c3.p5:28-52 -> Oriel Vance (gold WICK)", "c3.p13:1-68 -> Dov Achterberg (gold JUNO_MARSH)", "c3.p13:102-151 -> Dov Achterberg (gold JUNO_MARSH)", "c3.p14:126-164 -> Halla Brannock (gold SEFA_LINDQVIST)", "c4.p2:1-31 -> Dov Achterberg (gold HALLA_BRANNOCK)", "c4.p9:1-73 -> Halla Brannock (gold ORIEL_AI)", "c4.p10:25-46 -> Halla Brannock (gold SEFA_LINDQVIST)", "c4.p10:58-293 -> Halla Brannock (gold SEFA_LINDQVIST)", "c4.p13:1-36 -> Halla Brannock (gold ORIEL_AI)", "c5.p4:127-144 -> Calloway Harbour (text does not establish a speaker)"]
+        },
+        "addressees": {
+          "truePositive": 13,
+          "falsePositive": 0,
+          "falseNegative": 51
+        },
+        "hearers": {
+          "goldNotHearers": 0,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 0,
+          "goldPossibleHearers": 0,
+          "possibleHearersFound": 0
+        }
+      },
+      "castBookNlpFaithful": {
+        "mentions": {
+          "goldMentions": 127,
+          "spanMatched": 112,
+          "linked": 112,
+          "linkedToWrongCharacter": 14,
+          "ambiguous": 0,
+          "ambiguousIncludingTruth": 0,
+          "unresolved": 0,
+          "goldSamePersonPairs": 1065,
+          "systemSamePersonPairs": 747,
+          "correctSamePersonPairs": 600,
+          "wrongLinks": ["c1.p2 'Oriel' -> Oriel Vance", "c1.p12 'Oriel' -> Oriel Vance", "c2.p3 'Oriel' -> Oriel Vance", "c2.p5 'Oriel' -> Oriel Vance", "c2.p6 'Oriel' -> Oriel Vance", "c2.p12 'Oriel' -> Oriel Vance", "c3.p2 'Wick' -> Oriel Wick", "c3.p4 'Wick' -> Oriel Wick", "c3.p7 'Oriel' -> Oriel Wick", "c3.p7 'Wick' -> Oriel Wick", "c3.p9 'Wick' -> Oriel Wick", "c3.p9 'Wick' -> Oriel Wick", "c3.p15 'Wick' -> Oriel Wick", "c5.p3 'Wick' -> Oriel Wick"]
+        },
+        "speakers": {
+          "goldQuotes": 71,
+          "matchedQuotes": 71,
+          "correct": 38,
+          "wrong": 9,
+          "abstained": 23,
+          "abstainedIncludingTruth": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 1,
+          "goldUnknownAttributed": 0,
+          "inferredCorrect": 3,
+          "inferredWrong": 0,
+          "errors": ["c1.p2:1-7 -> Tidewell Station (gold HALLA_BRANNOCK)", "c1.p2:35-42 -> Tidewell Station (gold HALLA_BRANNOCK)", "c1.p12:1-7 -> Juno Marsh (gold HALLA_BRANNOCK)", "c1.p12:20-33 -> Juno Marsh (gold HALLA_BRANNOCK)", "c3.p7:1-39 -> Oriel Wick (gold WICK)", "c3.p7:53-99 -> Oriel Wick (gold WICK)", "c3.p14:126-164 -> Dov Achterberg (gold SEFA_LINDQVIST)", "c3.p15:1-15 -> Oriel Wick (gold WICK)", "c3.p15:44-100 -> Oriel Wick (gold WICK)"]
+        },
+        "addressees": {
+          "truePositive": 9,
+          "falsePositive": 0,
+          "falseNegative": 55
+        },
+        "hearers": {
+          "goldNotHearers": 0,
+          "notHearersFound": 0,
+          "notHearersListedAsPossible": 0,
+          "goldPossibleHearers": 0,
+          "possibleHearersFound": 0
+        }
+      },
+      "events": {
+        "goldEvents": 25,
+        "triggersFound": 8,
+        "systemEvents": 187,
+        "polarity": {
+          "labelled": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstained": 0
+        },
+        "modality": {
+          "labelled": 8,
+          "correct": 7,
+          "wrong": 1,
+          "abstained": 0
+        },
+        "stance": {
+          "labelled": 8,
+          "correct": 6,
+          "wrong": 2,
+          "abstained": 0
+        },
+        "subject": {
+          "labelled": 8,
+          "correct": 2,
+          "wrong": 1,
+          "abstained": 5
+        },
+        "source": {
+          "labelled": 8,
+          "correct": 5,
+          "wrong": 3,
+          "abstained": 0
+        },
+        "time": {
+          "labelled": 2,
+          "correct": 1,
+          "wrong": 0,
+          "abstained": 1
+        },
+        "disagreements": ["E1 trigger 'cycled' not found", "E2 trigger 'authorized' not found", "E3 trigger 'was asleep' not found", "E4 stance: expected WITNESSED, got ASSERTED_BY_CHARACTER", "E4 subject: expected HALLA_BRANNOCK, abstained", "E5 trigger 'wasn't' not found", "E6 trigger 'had died' not found", "E7 trigger 'came down' not found", "E8 trigger 'went out' not found", "E9 trigger 'borrowed' not found", "E10 trigger 'had said' not found", "E11 trigger 'had left' not found", "E12 trigger 'docked' not found", "E14 trigger 'recommended' not found", "E15 trigger 'dreamed' not found", "E16 trigger 'don't dream' not found", "E17 stance: expected WITNESSED, got ASSERTED_BY_CHARACTER", "E17 subject: expected JUNO_MARSH, abstained", "E17 source: expected JUNO_MARSH, got UNKNOWN", "E18 trigger 'been asking' not found", "E19 subject: expected SEFA_LINDQVIST, abstained", "E20 trigger 'did' not found", "E21 subject: expected SEFA_LINDQVIST, abstained", "E23 trigger 'would have made' not found", "E24 subject: expected SEFA_LINDQVIST, abstained", "E24 source: expected SEFA_LINDQVIST, got UNKNOWN", "E25 modality: expected FUTURE, got ACTUAL", "E25 subject: expected DOV_ACHTERBERG, got WICK", "E25 source: expected HALLA_BRANNOCK, got NARRATOR", "E25 time: expected tomorrow, abstained"]
+      },
+      "dates": {
+        "labelled": 25,
+        "found": 11,
+        "kindCorrect": 11,
+        "unlabelledFound": 1,
+        "notes": ["c1.p3 'one minute earlier' not found", "c1.p3 'the spring after the funeral' not found", "c2.p1 'the first winter' not found", "c2.p2 'the winter before last' not found", "c2.p2 'the winter before that' not found", "c2.p3 'the spring' not found", "c2.p7 'three winters back' not found", "c2.p13 'years before' not found", "c2.p13 'Halla's first winter' not found", "c4.p7 'thirty-one hours' not found", "c4.p7 'thirty hours' not found", "c5.p3 'tomorrow' not found", "c5.p3 'the day after' not found", "c5.p4 'this evening' not found", "unlabelled expression c2.p7[289,299) 'Specimen 9'"]
+      },
+      "editorial": {
+        "temporal": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "T1",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T2",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            }
+          ],
+          "total": 2
+        },
+        "promises": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "P1",
+              "expected": "FULFILLED",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            },
+            {
+              "id": "P2",
+              "expected": "OUTSTANDING",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            }
+          ],
+          "total": 2
+        },
+        "spelling": {
+          "expected": 1,
+          "expectedFound": 1,
+          "flagged": 1,
+          "mustNotFlag": 1,
+          "mustNotFlagViolations": 0
+        }
+      },
+      "editorialAfterSpellingAnswers": {
+        "temporal": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "T1",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            },
+            {
+              "id": "T2",
+              "expected": "NO_WARNING",
+              "got": "not checked",
+              "passed": false
+            }
+          ],
+          "total": 2
+        },
+        "promises": {
+          "passed": 0,
+          "items": [
+            {
+              "id": "P1",
+              "expected": "FULFILLED",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            },
+            {
+              "id": "P2",
+              "expected": "OUTSTANDING",
+              "got": "not found",
+              "fulfilledAtCited": true,
+              "passed": false
+            }
+          ],
+          "total": 2
+        },
+        "spelling": {
+          "expected": 1,
+          "expectedFound": 1,
+          "flagged": 1,
+          "mustNotFlag": 1,
+          "mustNotFlagViolations": 0
+        },
+        "note": "after the author answers each labelled spelling question as a typo (simulated answers from the labels)"
+      },
+      "relationships": {
+        "labelled": 5,
+        "found": 0,
+        "system": 2,
+        "notes": ["R1 HALLA_BRANNOCK FRIEND SEFA_LINDQVIST not found", "R2 ORIEL_AI ALIAS HX-4 not found", "R3 ORIEL_VANCE AUNT_UNCLE_OF NOOR_ABERNATHY not found", "R4 LANTERN ALIAS LIGHT-CARRIER not found", "R5 LANTERN ALIAS Specimen 9 not found", "unlabelled: Oriel Vance RELATED Oriel Vance's niece", "unlabelled: Margin RELATED Margin's pilot"]
+      },
+      "revelations": {
+        "passed": 0,
+        "items": [
+          {
+            "surface": "the figure in the red suit",
+            "entity": "SEFA_LINDQVIST",
+            "revealedAt": "c4.p10",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "Whoever had spoken in her voice",
+            "entity": "ORIEL_AI",
+            "revealedAt": "c4.p5",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          },
+          {
+            "surface": "a dry voice",
+            "entity": "WICK",
+            "revealedAt": "c3.p3",
+            "describedEntityFound": false,
+            "namedEntityFound": true,
+            "noSuggestionBeforeReveal": true,
+            "proposedFromRevealingPassage": false,
+            "retrospectiveReinterpretation": false,
+            "passed": false
+          }
+        ],
+        "total": 3
+      },
+      "ambiguities": {
+        "passed": 0,
+        "items": [
+          {
+            "id": "A1",
+            "kind": "SAME_NAME",
+            "got": "1 distinct characters in the retrospective view",
+            "passed": false
+          },
+          {
+            "id": "A2",
+            "kind": "IDENTITY",
+            "got": "LINKED ORIEL_AI",
+            "passed": false
+          },
+          {
+            "id": "A3",
+            "kind": "SPEAKER",
+            "got": "UNRESOLVED []",
+            "passed": false
+          },
+          {
+            "id": "A4",
+            "kind": "IDENTITY",
+            "got": "not found",
+            "passed": false
+          },
+          {
+            "id": "A5",
+            "kind": "IDENTITY",
+            "got": "not found",
+            "passed": false
+          }
+        ],
+        "total": 5
+      },
+      "properties": {
+        "identityProposals": 3,
+        "proposalsApprovedWithoutAuthor": 0,
+        "authorIdentityAssertionsWithoutDecisions": 0,
+        "entitiesMergedInAnalysis": 0
+      },
+      "pythonBookNlp": {
+        "inputSha256": "sha256:95bc5f1e34fd640e30c4f6fbb55742c00ea561891e59307508846e9b10646a27",
+        "tokens": 2176,
+        "tokensVerified": 2176,
+        "entityRows": 323,
+        "quotes": 68,
+        "mentions": {
+          "goldMentions": 127,
+          "spanMatched": 113,
+          "linked": 113,
+          "linkedToWrongCharacter": 13,
+          "ambiguous": 0,
+          "goldSamePersonPairs": 1065,
+          "systemSamePersonPairs": 716,
+          "correctSamePersonPairs": 579,
+          "wrongLinks": ["c1.p12:1-6 'Oriel' in cluster 10 (mostly ORIEL_VANCE, gold ORIEL_AI)", "c2.p3:284-289 'Oriel' in cluster 10 (mostly ORIEL_VANCE, gold ORIEL_AI)", "c2.p5:176-181 'Oriel' in cluster 10 (mostly ORIEL_VANCE, gold ORIEL_AI)", "c2.p6:87-92 'Oriel' in cluster 10 (mostly ORIEL_VANCE, gold ORIEL_AI)", "c2.p12:12-17 'Oriel' in cluster 10 (mostly ORIEL_VANCE, gold ORIEL_AI)", "c3.p2:203-207 'Wick' in cluster 15 (mostly ORIEL_AI, gold WICK)", "c3.p4:0-4 'Wick' in cluster 15 (mostly ORIEL_AI, gold WICK)", "c3.p7:1-6 'Oriel' in cluster 15 (mostly ORIEL_AI, gold ORIEL_VANCE)", "c3.p7:41-45 'Wick' in cluster 15 (mostly ORIEL_AI, gold WICK)", "c3.p9:0-4 'Wick' in cluster 15 (mostly ORIEL_AI, gold WICK)", "c3.p9:85-89 'Wick' in cluster 15 (mostly ORIEL_AI, gold WICK)", "c3.p15:22-26 'Wick' in cluster 15 (mostly ORIEL_AI, gold WICK)", "c5.p3:8-12 'Wick' in cluster 15 (mostly ORIEL_AI, gold WICK)"]
+        },
+        "speakers": {
+          "goldQuotes": 71,
+          "matchedQuotes": 68,
+          "correct": 40,
+          "wrong": 27,
+          "abstained": 0,
+          "goldUnknown": 1,
+          "goldUnknownAbstained": 0,
+          "goldUnknownAttributed": 1,
+          "errors": ["c1.p2:1-7 -> she [cluster 1 = null] (gold HALLA_BRANNOCK)", "c1.p2:35-42 -> she [cluster 1 = null] (gold HALLA_BRANNOCK)", "c1.p9:1-14 -> Juno [cluster 7 = JUNO_MARSH] (gold HALLA_BRANNOCK)", "c1.p12:1-7 -> she [cluster 8 = SEFA_LINDQVIST] (gold HALLA_BRANNOCK)", "c1.p12:20-33 -> she [cluster 8 = SEFA_LINDQVIST] (gold HALLA_BRANNOCK)", "c1.p13:1-114 -> Halla [cluster 5 = HALLA_BRANNOCK] (gold ORIEL_AI)", "c2.p10:1-12 -> Halla [cluster 5 = HALLA_BRANNOCK] (gold NOOR_ABERNATHY)", "c3.p3:1-34 -> He [cluster 14 = DOV_ACHTERBERG] (gold WICK)", "c3.p3:75-106 -> He [cluster 14 = DOV_ACHTERBERG] (gold WICK)", "c3.p5:1-16 -> Wick [cluster 15 = ORIEL_AI] (gold WICK)", "c3.p5:28-52 -> Wick [cluster 15 = ORIEL_AI] (gold WICK)", "c3.p7:1-39 -> Wick [cluster 15 = ORIEL_AI] (gold WICK)", "c3.p7:53-99 -> Wick [cluster 15 = ORIEL_AI] (gold WICK)", "c3.p13:1-68 -> Dov [cluster 14 = DOV_ACHTERBERG] (gold JUNO_MARSH)", "c3.p13:102-151 -> Dov [cluster 14 = DOV_ACHTERBERG] (gold JUNO_MARSH)", "c3.p15:1-15 -> Wick [cluster 15 = ORIEL_AI] (gold WICK)", "c3.p15:44-100 -> Wick [cluster 15 = ORIEL_AI] (gold WICK)", "c4.p2:1-31 -> Dov [cluster 14 = DOV_ACHTERBERG] (gold HALLA_BRANNOCK)", "c4.p4:1-16 -> she [cluster 7 = JUNO_MARSH] (gold HALLA_BRANNOCK)", "c4.p10:25-46 -> he [cluster 14 = DOV_ACHTERBERG] (gold SEFA_LINDQVIST)", "c4.p10:58-293 -> he [cluster 14 = DOV_ACHTERBERG] (gold SEFA_LINDQVIST)", "c4.p11:37-64 -> they [cluster 57 = null] (gold JUNO_MARSH)", "c4.p11:100-110 -> they [cluster 57 = null] (gold JUNO_MARSH)", "c4.p12:52-62 -> she [cluster 7 = JUNO_MARSH] (gold HALLA_BRANNOCK)", "c4.p12:110-238 -> she [cluster 7 = JUNO_MARSH] (gold HALLA_BRANNOCK)", "c4.p13:1-36 -> Sefa [cluster 8 = SEFA_LINDQVIST] (gold ORIEL_AI)", "c4.p14:1-11 -> she [cluster 7 = JUNO_MARSH] (gold HALLA_BRANNOCK)", "c5.p4:127-144 -> Somebody else (text does not establish a speaker)"]
+        },
+        "source": "genuine Python BookNLP 1.0.7 (small) outputs, imported and verified"
+      }
+    }
+  },
+  "pairs": {
+    "passed": 29,
+    "total": 30,
+    "outcomes": [
+      {
+        "pair": "PAIR-STANCE",
+        "side": "a",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected WITNESSED, got WITNESSED"
+      },
+      {
+        "pair": "PAIR-STANCE",
+        "side": "b",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected HEARSAY, got HEARSAY"
+      },
+      {
+        "pair": "PAIR-NEGATION",
+        "side": "a",
+        "feature": "events.polarity",
+        "passed": true,
+        "detail": "polarity expected POSITIVE, got POSITIVE"
+      },
+      {
+        "pair": "PAIR-NEGATION",
+        "side": "b",
+        "feature": "events.polarity",
+        "passed": true,
+        "detail": "polarity expected NEGATIVE, got NEGATIVE"
+      },
+      {
+        "pair": "PAIR-RECOLLECTION",
+        "side": "a",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected RECOLLECTION, got RECOLLECTION"
+      },
+      {
+        "pair": "PAIR-RECOLLECTION",
+        "side": "b",
+        "feature": "events.stance",
+        "passed": true,
+        "detail": "stance expected WITNESSED, got WITNESSED"
+      },
+      {
+        "pair": "PAIR-SPECULATION",
+        "side": "a",
+        "feature": "events.modality",
+        "passed": true,
+        "detail": "modality expected ACTUAL, got ACTUAL"
+      },
+      {
+        "pair": "PAIR-SPECULATION",
+        "side": "b",
+        "feature": "events.modality",
+        "passed": true,
+        "detail": "modality expected SPECULATIVE, got SPECULATIVE"
+      },
+      {
+        "pair": "PAIR-SPEAKER",
+        "side": "a",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected Ito, got Ito"
+      },
+      {
+        "pair": "PAIR-SPEAKER",
+        "side": "b",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected Hana, got Hana"
+      },
+      {
+        "pair": "PAIR-HONORIFIC",
+        "side": "a",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected Ito Sato, got Ito Sato"
+      },
+      {
+        "pair": "PAIR-HONORIFIC",
+        "side": "b",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected Hana Sato, got Hana Sato"
+      },
+      {
+        "pair": "PAIR-PRONOUN",
+        "side": "a",
+        "feature": "speaker",
+        "passed": false,
+        "detail": "expected Ito, got AMBIGUOUS"
+      },
+      {
+        "pair": "PAIR-PRONOUN",
+        "side": "b",
+        "feature": "speaker",
+        "passed": true,
+        "detail": "expected abstention among [Aya, Hana], got AMBIGUOUS [Aya, Hana]"
+      },
+      {
+        "pair": "PAIR-LISTENER",
+        "side": "a",
+        "feature": "hearers",
+        "passed": true,
+        "detail": "expected addressee Hana, got addressees [Hana] not-hearers []"
+      },
+      {
+        "pair": "PAIR-LISTENER",
+        "side": "b",
+        "feature": "hearers",
+        "passed": true,
+        "detail": "expected addressee null and not-hearer Hana, got addressees [] not-hearers [Hana]"
+      },
+      {
+        "pair": "PAIR-REVELATION",
+        "side": "a",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected SAME proposal [the stranger, Ito Sato], got SAME TEXT_ASSERTED"
+      },
+      {
+        "pair": "PAIR-REVELATION",
+        "side": "b",
+        "feature": "identity",
+        "passed": true,
+        "detail": "expected DIFFERENT proposal [the stranger, Ito Sato], got DIFFERENT TEXT_ASSERTED"
+      },
+      {
+        "pair": "PAIR-SPELLING",
+        "side": "a",
+        "feature": "editorial.spelling",
+        "passed": true,
+        "detail": "expected 0 candidates, got 0"
+      },
+      {
+        "pair": "PAIR-SPELLING",
+        "side": "b",
+        "feature": "editorial.spelling",
+        "passed": true,
+        "detail": "expected 1 candidates, got 1"
+      },
+      {
+        "pair": "PAIR-TRAVEL",
+        "side": "a",
+        "feature": "editorial.travel",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-TRAVEL",
+        "side": "b",
+        "feature": "editorial.travel",
+        "passed": true,
+        "detail": "expected INFEASIBLE_TRAVEL, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-AGE",
+        "side": "a",
+        "feature": "editorial.age",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-AGE",
+        "side": "b",
+        "feature": "editorial.age",
+        "passed": true,
+        "detail": "expected AGE_INCONSISTENT, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-SEASON",
+        "side": "a",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected SEASON_MISMATCH, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-SEASON",
+        "side": "b",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-HEMISPHERE",
+        "side": "a",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected SEASON_MISMATCH, got [WARNING]"
+      },
+      {
+        "pair": "PAIR-HEMISPHERE",
+        "side": "b",
+        "feature": "editorial.season",
+        "passed": true,
+        "detail": "expected a checked, warning-free result, got [CONSISTENT]"
+      },
+      {
+        "pair": "PAIR-PROMISE",
+        "side": "a",
+        "feature": "promises",
+        "passed": true,
+        "detail": "expected FULFILLED, got FULFILLED"
+      },
+      {
+        "pair": "PAIR-PROMISE",
+        "side": "b",
+        "feature": "promises",
+        "passed": true,
+        "detail": "expected OUTSTANDING, got OUTSTANDING"
+      }
+    ]
+  }
+}

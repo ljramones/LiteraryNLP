@@ -1,6 +1,8 @@
 # Comparison: Python BookNLP, LiteraryNLP cautious, BookNLP-faithful and the baseline
 
 Four systems were scored on the same two invented stories, with the same scorer and gold labels.
+The same four on the three stories of the independent release corpus are in
+[QUALIFICATION.md §5](QUALIFICATION.md#5-independent-qualification-release).
 
 | System | What it is |
 |---|---|
