@@ -207,7 +207,7 @@ public final class JournalStore implements Closeable {
     }
 
     private Path generationDir(long g) {
-        return dir.resolve(String.format("g%06d", g));
+        return dir.resolve(String.format(java.util.Locale.ROOT, "g%06d", g));
     }
 
     private void scan(List<String> actions) throws IOException {
@@ -379,7 +379,7 @@ public final class JournalStore implements Closeable {
         int n = 1;
         Path file;
         do {
-            file = q.resolve(String.format("g%06d-tail-%04d.bin", generation, n++));
+            file = q.resolve(String.format(java.util.Locale.ROOT, "g%06d-tail-%04d.bin", generation, n++));
         } while (Files.exists(file));
         try (FileChannel out = FileChannel.open(file, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
             restrict(file, false);
@@ -776,7 +776,7 @@ public final class JournalStore implements Closeable {
         atomicWrite(intentDir.resolve("intent.json"), CanonicalJson.write(intent), intentDir);
         faults.at(Faults.Point.BEFORE_RECORD, -1);
 
-        Path tmp = dir.resolve(String.format("g%06d.tmp", next));
+        Path tmp = dir.resolve(String.format(java.util.Locale.ROOT, "g%06d.tmp", next));
         deleteTree(tmp);
         Files.createDirectories(tmp);
         byte[] prev = ZERO.clone();
@@ -893,7 +893,7 @@ public final class JournalStore implements Closeable {
         try (Stream<Path> list = Files.list(dir)) {
             for (Path p : list.toList()) {
                 String n = p.getFileName().toString();
-                if (n.matches("g\\d{6}(\\.tmp)?") && !n.equals(String.format("g%06d", keep))) {
+                if (n.matches("g\\d{6}(\\.tmp)?") && !n.equals(String.format(java.util.Locale.ROOT, "g%06d", keep))) {
                     ok &= deleteTree(p);
                 }
             }
@@ -923,7 +923,7 @@ public final class JournalStore implements Closeable {
             boolean ok = cleanup(to);
             actions.add(ok ? "completed the cleanup of an interrupted purge" : "cleanup of an interrupted purge is still incomplete");
         } else {
-            deleteTree(dir.resolve(String.format("g%06d.tmp", to)));
+            deleteTree(dir.resolve(String.format(java.util.Locale.ROOT, "g%06d.tmp", to)));
             deleteTree(generationDir(to));
             Files.deleteIfExists(intent);
             actions.add("abandoned an interrupted purge before activation; nothing was purged; run it again");

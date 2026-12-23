@@ -309,7 +309,7 @@ public final class Reasoner {
                     "presumed opportunity as a present participant");
         } else {
             access = new StageResult(Stage.ACCESS, StageStatus.ESTABLISHED, rule(1), up.id(), List.of(), "explicit "
-                    + up.mode().name().toLowerCase());
+                    + up.mode().name().toLowerCase(java.util.Locale.ROOT));
         }
         st.add(access);
         // R2 receipt.

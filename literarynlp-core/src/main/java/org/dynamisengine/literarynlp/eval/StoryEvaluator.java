@@ -224,7 +224,7 @@ public final class StoryEvaluator {
             }
             temporal.add(r);
         }
-        m.put("temporal", Map.of("passed", pass, "total", total, "items", temporal));
+        m.put("temporal", summary(pass, total, temporal));
 
         List<Object> promises = new ArrayList<>();
         int pp = 0;
@@ -251,7 +251,7 @@ public final class StoryEvaluator {
             r.put("passed", ok);
             promises.add(r);
         }
-        m.put("promises", Map.of("passed", pp, "total", promises.size(), "items", promises));
+        m.put("promises", summary(pp, promises.size(), promises));
 
         Map<String, Object> spelling = Json.object(labels, "spelling");
         List<Set<String>> flagged = new ArrayList<>();
@@ -400,7 +400,7 @@ public final class StoryEvaluator {
             m.put("passed", ok);
             items.add(m);
         }
-        return Map.of("passed", pass, "total", gold.size(), "items", items);
+        return summary(pass, gold.size(), items);
     }
 
     private static Map<String, Object> ambiguities(Book book, Cast cast, Retrospective retro, Map<String, Object> labels,
@@ -476,7 +476,7 @@ public final class StoryEvaluator {
             m.put("passed", ok);
             items.add(m);
         }
-        return Map.of("passed", pass, "total", gold.size(), "items", items);
+        return summary(pass, gold.size(), items);
     }
 
     private static String nfc(String s) {
@@ -494,5 +494,14 @@ public final class StoryEvaluator {
     /** Pretty JSON of an evaluation, with keys in insertion order. */
     public static String report(Map<String, Object> evaluation) {
         return Json.writePretty(new LinkedHashMap<>(evaluation));
+    }
+
+    /** A check summary in a fixed member order: passed, total, items (F2: never {@code Map.of}). */
+    private static Map<String, Object> summary(int passed, int total, Object items) {
+        Map<String, Object> m = new java.util.LinkedHashMap<>();
+        m.put("passed", passed);
+        m.put("total", total);
+        m.put("items", items);
+        return m;
     }
 }

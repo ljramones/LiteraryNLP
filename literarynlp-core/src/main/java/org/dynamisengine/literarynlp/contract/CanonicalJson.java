@@ -120,6 +120,9 @@ public final class CanonicalJson {
             case Integer i -> writeInteger(out, i.longValue());
             case String s -> writeString(out, s, limits.maxStringChars());
             case Map<?, ?> m -> writeObject(out, m, limits, depth);
+            case Collection<?> c when c.size() > 1 && !(c instanceof java.util.SequencedCollection<?>) ->
+                    throw new CanonicalJsonException("a " + c.getClass().getName() + " has no defined order; an array "
+                            + "needs a list or another sequenced collection", -1);
             case Collection<?> c -> writeArray(out, c, limits, depth);
             default -> throw new CanonicalJsonException("not a canonical JSON value: " + value.getClass().getName(), -1);
         }

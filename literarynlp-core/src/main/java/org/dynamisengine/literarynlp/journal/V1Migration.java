@@ -118,7 +118,7 @@ public final class V1Migration {
             return Outcome.refused(Status.CONFLICT, "the target store cannot be opened for writing");
         }
         JournalStore store = c.result();
-        Path receiptFile = store.directory().resolve(String.format("g%06d", store.head().generation())).resolve(RECEIPT);
+        Path receiptFile = store.directory().resolve(String.format(java.util.Locale.ROOT, "g%06d", store.head().generation())).resolve(RECEIPT);
         if (c.result().readOnly()) {
             return Outcome.refused(Status.CONFLICT, "the target store is read-only: " + c.result().recovery().readOnlyReason());
         }

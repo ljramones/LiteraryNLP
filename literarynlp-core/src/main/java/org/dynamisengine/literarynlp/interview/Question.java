@@ -52,9 +52,9 @@ public record Question(String id, Kind kind, double score, String prompt, String
      */
     public record Explanation(String id, String text, Decision.Type type, Map<String, String> payload,
                               List<Evidence> evidence, Effect effect) {
-        /** Defensive copies. */
+        /** Defensive copies; payload members in key order, so the output never depends on the map given (F2). */
         public Explanation {
-            payload = Collections.unmodifiableMap(new LinkedHashMap<>(payload));
+            payload = Collections.unmodifiableMap(new LinkedHashMap<>(new java.util.TreeMap<>(payload)));
             evidence = List.copyOf(evidence);
         }
 

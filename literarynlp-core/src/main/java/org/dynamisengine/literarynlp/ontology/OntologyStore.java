@@ -74,7 +74,7 @@ public final class OntologyStore {
                 return Outcome.refused(Status.INVALID_INPUT, "duplicate record " + r.id());
             }
             if (r.id().kind() != expectedKind(r)) {
-                return Outcome.refused(Status.INVALID_INPUT, r.id() + " is not a " + expectedKind(r).name().toLowerCase());
+                return Outcome.refused(Status.INVALID_INPUT, r.id() + " is not a " + expectedKind(r).name().toLowerCase(java.util.Locale.ROOT));
             }
         }
         for (OntRecord r : m.values()) {

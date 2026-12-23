@@ -165,4 +165,15 @@ class CanonicalJsonTest {
                 () -> CanonicalJson.writeLines(List.of("a long string value"), small), "limits apply per line");
         assertEquals(2, CanonicalJson.parseLines("[1]\n[2]\n".getBytes(java.nio.charset.StandardCharsets.UTF_8), small).size());
     }
+
+    @Test
+    void anUnorderedCollectionIsRefusedBecauseAnArrayNeedsAnOrder() {
+        CanonicalJson.CanonicalJsonException e = assertThrows(CanonicalJson.CanonicalJsonException.class,
+                () -> CanonicalJson.write(Map.of("kinds", java.util.Set.of("a", "b"))));
+        assertTrue(e.getMessage().contains("no defined order"), e.getMessage());
+        assertThrows(CanonicalJson.CanonicalJsonException.class, () -> CanonicalJson.write(new java.util.HashSet<>(List.of(1L, 2L))));
+        assertEquals("[\"a\",\"b\"]", CanonicalJson.writeString(new java.util.TreeSet<>(java.util.Set.of("b", "a"))));
+        assertEquals("[\"b\",\"a\"]", CanonicalJson.writeString(new java.util.LinkedHashSet<>(List.of("b", "a"))));
+        assertEquals("[\"x\"]", CanonicalJson.writeString(java.util.Set.of("x")), "one element has one order");
+    }
 }

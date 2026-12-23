@@ -47,9 +47,9 @@ public record Decision(String id, int seq, String questionId, Question.Kind kind
         REVOKE
     }
 
-    /** Defensive copies. */
+    /** Defensive copies; payload members in key order, so the output never depends on the map given (F2). */
     public Decision {
-        payload = Collections.unmodifiableMap(new LinkedHashMap<>(payload));
+        payload = Collections.unmodifiableMap(new LinkedHashMap<>(new java.util.TreeMap<>(payload)));
         citations = List.copyOf(citations);
         anchors = Collections.unmodifiableMap(new LinkedHashMap<>(anchors));
         note = note == null ? "" : note;
