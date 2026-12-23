@@ -1,0 +1,311 @@
+{
+ "case": "M11",
+ "current_edition": null,
+ "events": [],
+ "genre": "fantasy",
+ "query": {
+  "as_of_day": null,
+  "current_id": null,
+  "mode": "author_informed",
+  "position": null,
+  "run_id": null,
+  "text": "Does Ansel's sibling ever reappear alive?"
+ },
+ "records": [
+  {
+   "chapter": 1,
+   "id": "m11-c01-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Gethin Rook guarded a bundle of rushes as far as the salt road and turned back. Nobody at the salt road could recall a season so long. Nobody at the market cross could recall a season so long."
+  },
+  {
+   "chapter": 1,
+   "id": "m11-c01-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "By the changing of the guard the reed beds was empty but for the crows. Tamsin Ashby spoke of a dream of eagles with Hesk the ferryman, who would not be drawn. Hesk the ferryman carried a hawk on a glove as far as the ford at Dunmarrow and turned back."
+  },
+  {
+   "chapter": 1,
+   "id": "m11-c01-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "By the changing of the guard the high pastures was empty but for the crows. Nobody at the reed beds could recall a season so long. The abbess brought a lame pony as far as the abbey orchard and turned back."
+  },
+  {
+   "chapter": 1,
+   "id": "m11-c01-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The reeve of Dunmarrow sheltered a hawk on a glove across the ford at Dunmarrow. Tamsin Ashby spoke of the harvest tithe with Hesk the ferryman, who would not be drawn. Tamsin Ashby sheltered a lame pony across the salt road."
+  },
+  {
+   "chapter": 1,
+   "id": "m11-c01-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The rain lay over the high pastures until dusk. By vespers the market cross was empty but for the crows. The wind lay over the high pastures until the noon bell."
+  },
+  {
+   "chapter": 2,
+   "id": "m11-c02-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The reeve of Dunmarrow led a sack of barley across the abbey orchard. Hesk the ferryman brought a carved staff across the salt road. By cockcrow the reed beds was empty but for the crows."
+  },
+  {
+   "chapter": 2,
+   "id": "m11-c02-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Hesk the ferryman spoke of the price of salt with the abbess, who would not be drawn. Nobody at the reed beds could recall a season so long. Tamsin Ashby sheltered a sack of barley as far as the salt road and turned back."
+  },
+  {
+   "chapter": 2,
+   "id": "m11-c02-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The rain lay over the reed beds until vespers. Nobody at the reed beds could recall a season so long. By the noon bell the eel weirs was empty but for the crows."
+  },
+  {
+   "chapter": 2,
+   "id": "m11-c02-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The wind lay over the ford at Dunmarrow until cockcrow. The reeve of Dunmarrow spoke of the harvest tithe with the abbess, who would not be drawn. By the changing of the guard the eel weirs was empty but for the crows."
+  },
+  {
+   "chapter": 2,
+   "id": "m11-c02-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "By the noon bell the market cross was empty but for the crows. A wandering tinker carried a cask of mead as far as the salt road and turned back. Hesk the ferryman sheltered a hawk on a glove across the salt road."
+  },
+  {
+   "chapter": 3,
+   "id": "m11-c03-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Tamsin Ashby carried a bundle of rushes as far as the market cross and turned back. Tamsin Ashby guarded a bundle of rushes as far as the eel weirs and turned back. A wandering tinker traded a hawk on a glove across the salt road."
+  },
+  {
+   "chapter": 3,
+   "id": "m11-c03-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The ferry overturned in the flood and Corin, Ansel's brother, went under the brown water and did not come up."
+  },
+  {
+   "chapter": 3,
+   "id": "m11-c03-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "A wandering tinker carried a sack of barley as far as the ford at Dunmarrow and turned back. The mist lay over the market cross until the noon bell. Nobody at the high pastures could recall a season so long."
+  },
+  {
+   "chapter": 3,
+   "id": "m11-c03-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "By the noon bell the market cross was empty but for the crows. Gethin Rook spoke of the abbess's temper with Gethin Rook, who would not be drawn. The drizzle lay over the ford at Dunmarrow until dusk."
+  },
+  {
+   "chapter": 3,
+   "id": "m11-c03-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Lady Amaranth led a carved staff across the ford at Dunmarrow. Nobody at the high pastures could recall a season so long. The rain lay over the salt road until the noon bell."
+  },
+  {
+   "chapter": 4,
+   "id": "m11-c04-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Ansel kept a lamp in the window of the ferry house every night, as if the river might give something back."
+  },
+  {
+   "chapter": 4,
+   "id": "m11-c04-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Nobody at the reed beds could recall a season so long. A wandering tinker spoke of the summer fair with Gethin Rook, who would not be drawn. By the noon bell the reed beds was empty but for the crows."
+  },
+  {
+   "chapter": 4,
+   "id": "m11-c04-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The wind lay over the salt road until the changing of the guard. The wind lay over the ford at Dunmarrow until the changing of the guard. A wandering tinker sheltered a cask of mead as far as the reed beds and turned back."
+  },
+  {
+   "chapter": 4,
+   "id": "m11-c04-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "By dusk the salt road was empty but for the crows. By dusk the ford at Dunmarrow was empty but for the crows. By the noon bell the market cross was empty but for the crows."
+  },
+  {
+   "chapter": 4,
+   "id": "m11-c04-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Gethin Rook carried a cask of mead across the high pastures. Gethin Rook spoke of a dream of eagles with Lady Amaranth, who would not be drawn. A wandering tinker carried a bundle of rushes as far as the eel weirs and turned back."
+  },
+  {
+   "chapter": 5,
+   "id": "m11-c05-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The haze lay over the reed beds until the noon bell. The reeve of Dunmarrow spoke of a dream of eagles with Tamsin Ashby, who would not be drawn. A wandering tinker spoke of the harvest tithe with the abbess, who would not be drawn."
+  },
+  {
+   "chapter": 5,
+   "id": "m11-c05-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "By vespers the high pastures was empty but for the crows. Nobody at the reed beds could recall a season so long. The abbess brought a sack of barley across the high pastures."
+  },
+  {
+   "chapter": 5,
+   "id": "m11-c05-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Lady Amaranth spoke of the price of salt with Lady Amaranth, who would not be drawn. The rain lay over the reed beds until cockcrow. Hesk the ferryman spoke of the summer fair with the abbess, who would not be drawn."
+  },
+  {
+   "chapter": 5,
+   "id": "m11-c05-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The drizzle lay over the salt road until vespers. By vespers the reed beds was empty but for the crows. Nobody at the reed beds could recall a season so long."
+  },
+  {
+   "chapter": 5,
+   "id": "m11-c05-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Hesk the ferryman spoke of the price of salt with the abbess, who would not be drawn. Hesk the ferryman led a lame pony across the ford at Dunmarrow. The abbess spoke of the abbess's temper with Hesk the ferryman, who would not be drawn."
+  },
+  {
+   "chapter": 6,
+   "id": "m11-c06-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The rain lay over the ford at Dunmarrow until vespers. Tamsin Ashby carried a bundle of rushes across the abbey orchard. By vespers the abbey orchard was empty but for the crows."
+  },
+  {
+   "chapter": 6,
+   "id": "m11-c06-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Lady Amaranth spoke of a dream of eagles with Lady Amaranth, who would not be drawn. Lady Amaranth brought a bundle of rushes across the ford at Dunmarrow. By the changing of the guard the abbey orchard was empty but for the crows."
+  },
+  {
+   "chapter": 6,
+   "id": "m11-c06-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Hesk the ferryman traded a lame pony across the high pastures. Tamsin Ashby spoke of a dream of eagles with a wandering tinker, who would not be drawn. Gethin Rook sheltered a carved staff across the abbey orchard."
+  },
+  {
+   "chapter": 6,
+   "id": "m11-c06-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The reeve of Dunmarrow led a lame pony across the salt road. By the changing of the guard the ford at Dunmarrow was empty but for the crows. By vespers the market cross was empty but for the crows."
+  },
+  {
+   "chapter": 6,
+   "id": "m11-c06-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Gethin Rook carried a sack of barley as far as the abbey orchard and turned back. Lady Amaranth carried a sack of barley as far as the market cross and turned back. A wandering tinker led a cask of mead across the eel weirs."
+  },
+  {
+   "chapter": 7,
+   "id": "m11-c07-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The abbess brought a hawk on a glove across the market cross. The reeve of Dunmarrow brought a bundle of rushes as far as the salt road and turned back. The abbess led a hawk on a glove as far as the salt road and turned back."
+  },
+  {
+   "chapter": 7,
+   "id": "m11-c07-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The abbess led a bundle of rushes across the market cross. The abbess carried a bundle of rushes as far as the eel weirs and turned back. By cockcrow the abbey orchard was empty but for the crows."
+  },
+  {
+   "chapter": 7,
+   "id": "m11-c07-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "By the noon bell the abbey orchard was empty but for the crows. By the noon bell the eel weirs was empty but for the crows. The mist lay over the abbey orchard until cockcrow."
+  },
+  {
+   "chapter": 7,
+   "id": "m11-c07-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Nobody at the reed beds could recall a season so long. By vespers the salt road was empty but for the crows. The reeve of Dunmarrow traded a cask of mead as far as the high pastures and turned back."
+  },
+  {
+   "chapter": 7,
+   "id": "m11-c07-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Gethin Rook spoke of the summer fair with a wandering tinker, who would not be drawn. Tamsin Ashby brought a carved staff as far as the high pastures and turned back. The reeve of Dunmarrow carried a lame pony as far as the eel weirs and turned back."
+  },
+  {
+   "chapter": 8,
+   "id": "m11-c08-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "A wandering tinker traded a hawk on a glove across the eel weirs. A wandering tinker brought a lame pony as far as the reed beds and turned back. By the noon bell the salt road was empty but for the crows."
+  },
+  {
+   "chapter": 8,
+   "id": "m11-c08-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The wind lay over the abbey orchard until dusk. Nobody at the eel weirs could recall a season so long. Tamsin Ashby spoke of a dream of eagles with the reeve of Dunmarrow, who would not be drawn."
+  },
+  {
+   "chapter": 8,
+   "id": "m11-c08-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The reeve of Dunmarrow traded a lame pony as far as the eel weirs and turned back. Nobody at the abbey orchard could recall a season so long. A wandering tinker guarded a carved staff across the eel weirs."
+  },
+  {
+   "chapter": 8,
+   "id": "m11-c08-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The reeve of Dunmarrow led a bundle of rushes as far as the abbey orchard and turned back. Nobody at the ford at Dunmarrow could recall a season so long. Nobody at the abbey orchard could recall a season so long."
+  },
+  {
+   "chapter": 8,
+   "id": "m11-c08-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "By the changing of the guard the salt road was empty but for the crows. Nobody at the high pastures could recall a season so long. Nobody at the salt road could recall a season so long."
+  },
+  {
+   "day": 10,
+   "id": "m11-dn1",
+   "kind": "author_note",
+   "text": "Decision (closed): Corin drowned in chapter 3 and does not return in this book or any sequel. Topic closed; do not reopen without a new decision."
+  },
+  {
+   "day": 12,
+   "id": "m11-iv1",
+   "kind": "author_interview",
+   "text": "Interview transcript: asked whether the drowned brother might come home, the author laughed and said that readers always hope, and that rivers keep their secrets."
+  }
+ ],
+ "schema": "lit-r03.fixture.v1",
+ "title": "Closed topic rephrased vs reopened; interview kept separate",
+ "variant": "A"
+}

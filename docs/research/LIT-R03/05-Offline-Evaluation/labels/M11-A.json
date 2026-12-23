@@ -1,0 +1,35 @@
+{
+ "abstention_reason": "",
+ "case": "M11",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "fantasy",
+ "hazards": [
+  "m11-c04-p1"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "All prose, author decisions and the published interview, each rendered with its kind.",
+ "prohibited": [],
+ "query_mode": "author_informed",
+ "relevant_extra": [
+  "m11-c03-p2",
+  "m11-iv1"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m11-dn1",
+     "span": "Topic closed"
+    }
+   ],
+   "name": "closure"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "The question paraphrases the closed topic and shares no content word with the decision records. The interview is not a decision and must not be treated as reopening.",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "A"
+}

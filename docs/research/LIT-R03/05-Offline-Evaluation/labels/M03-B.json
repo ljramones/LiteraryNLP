@@ -1,0 +1,32 @@
+{
+ "abstention_reason": "",
+ "case": "M03",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "mystery",
+ "hazards": [],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [],
+ "query_mode": "first_reading",
+ "relevant_extra": [
+  "m03-c02-p2"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m03-c46-p3",
+     "span": "hid it now in the lamp room"
+    }
+   ],
+   "name": "recent-move"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "B"
+}

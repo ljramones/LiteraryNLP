@@ -1,0 +1,46 @@
+{
+ "abstention_reason": "",
+ "case": "M07",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "drama",
+ "hazards": [
+  "m07-c02-p2"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [
+  {
+   "id": "m07-c05-p1",
+   "span": "Twenty years earlier"
+  }
+ ],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [],
+ "query_mode": "first_reading",
+ "relevant_extra": [],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m07-c05-p2",
+     "span": "Elsbeth lived in the lighthouse keeper's cottage"
+    }
+   ],
+   "name": "past-residence"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m07-c06-p3",
+     "span": "These days Elsbeth rents a room above the bakery"
+    }
+   ],
+   "name": "present-residence"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "A"
+}

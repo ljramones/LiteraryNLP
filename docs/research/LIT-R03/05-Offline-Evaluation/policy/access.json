@@ -1,0 +1,29 @@
+{
+  "schema": "lit-r03.access-policy.v1",
+  "note": "Access policy only. It decides which records are admissible for a query mode. It contains no relevance information and is applied before any index, statistic or ranking is computed.",
+  "global_rules": [
+    "A record is admissible only if its edition equals the fixture's current_edition (records without an edition are edition-neutral).",
+    "Records removed by the fixture's event log (erase events, cascading through derived_from links) are never admissible.",
+    "Records of kind derived_summary are never admissible as evidence; they are replaceable retrieval memory, not sources.",
+    "The current text (query.current_id) is never part of the evidence pool; it is rendered separately as current text."
+  ],
+  "modes": {
+    "first_reading": {
+      "kinds": ["prose", "reader_observation"],
+      "boundary": "strictly_before_current_position",
+      "reader_observation_rule": "same_run_id_only"
+    },
+    "retrospective": {
+      "kinds": ["prose"],
+      "boundary": "none"
+    },
+    "author_informed": {
+      "kinds": ["prose", "author_note", "author_interview"],
+      "boundary": "none"
+    },
+    "analyst": {
+      "kinds": ["field_report", "lab_result", "log_entry", "analyst_note"],
+      "boundary": "day_at_or_before_as_of_day"
+    }
+  }
+}

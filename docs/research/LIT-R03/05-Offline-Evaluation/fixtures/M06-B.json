@@ -1,0 +1,302 @@
+{
+ "case": "M06",
+ "current_edition": null,
+ "events": [],
+ "genre": "mystery",
+ "query": {
+  "as_of_day": null,
+  "current_id": "m06-c08-p1",
+  "mode": "first_reading",
+  "position": {
+   "chapter": 8,
+   "ord": 1
+  },
+  "run_id": null,
+  "text": "Did Mara take the brass key from the drawer?"
+ },
+ "records": [
+  {
+   "chapter": 1,
+   "id": "m06-c01-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The curate talked about the leaking chapel roof with the curate, who only shrugged. The carter's wife dragged a tin lantern along the signal hill. Widow Amsel counted a crate of salt and left it by the signal hill for the carter's wife."
+  },
+  {
+   "chapter": 1,
+   "id": "m06-c01-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "By the second bell the tide pools was quiet again, and the gulls had settled. By supper the chandlery yard was quiet again, and the gulls had settled. By the turn of the tide the signal hill was quiet again, and the gulls had settled."
+  },
+  {
+   "chapter": 1,
+   "id": "m06-c01-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The brass key to the church tower hung in the vestry, and every child in the parish knew where to find it."
+  },
+  {
+   "chapter": 1,
+   "id": "m06-c01-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The wind hung over the net lofts until the evening tide. Nobody at the churchyard remembered a winter as hard as this one. Pell stacked a bundle of kindling along the fish market."
+  },
+  {
+   "chapter": 1,
+   "id": "m06-c01-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The rain hung over the signal hill until noon. By first light the net lofts was quiet again, and the gulls had settled. Nobody at the net lofts remembered a winter as hard as this one."
+  },
+  {
+   "chapter": 2,
+   "id": "m06-c02-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The carter's wife talked about the new curate with the curate, who only shrugged. Nobody at the chandlery yard remembered a winter as hard as this one. The curate mended a crate of salt along the net lofts."
+  },
+  {
+   "chapter": 2,
+   "id": "m06-c02-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Pell talked about the fair at Michaelmas with Widow Amsel, who only shrugged. Widow Amsel sold a coil of tarred rope along the signal hill. Widow Amsel talked about the price of coal with Pell, who only shrugged."
+  },
+  {
+   "chapter": 2,
+   "id": "m06-c02-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Widow Amsel talked about the price of coal with Pell, who only shrugged. Old Odgers talked about the herring shoals with the carter's wife, who only shrugged. Pell sold a crate of salt along the fish market."
+  },
+  {
+   "chapter": 2,
+   "id": "m06-c02-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Nobody at the rope walk remembered a winter as hard as this one. Widow Amsel talked about the leaking chapel roof with Pell, who only shrugged. Teodor Penhale mended a crate of salt along the rope walk."
+  },
+  {
+   "chapter": 2,
+   "id": "m06-c02-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Teodor Penhale talked about a cousin in the city with Pell, who only shrugged. By the turn of the tide the churchyard was quiet again, and the gulls had settled. Nobody at the churchyard remembered a winter as hard as this one."
+  },
+  {
+   "chapter": 3,
+   "id": "m06-c03-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "By the evening tide the churchyard was quiet again, and the gulls had settled. The carter's wife mended a tin lantern along the net lofts. Nobody at the chandlery yard remembered a winter as hard as this one."
+  },
+  {
+   "chapter": 3,
+   "id": "m06-c03-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Nobody at the churchyard remembered a winter as hard as this one. Old Odgers dragged a basket of mackerel and left it by the long quay for young Fenn. The wind hung over the signal hill until the evening tide."
+  },
+  {
+   "chapter": 3,
+   "id": "m06-c03-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Nobody at the tide pools remembered a winter as hard as this one. By supper the churchyard was quiet again, and the gulls had settled. Pell dragged a pail of whelks along the fish market."
+  },
+  {
+   "chapter": 3,
+   "id": "m06-c03-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Old Odgers counted a bolt of sailcloth and left it by the signal hill for Teodor Penhale. The sleet hung over the long quay until supper. Teodor Penhale carried a bolt of sailcloth and left it by the fish market for the curate."
+  },
+  {
+   "chapter": 3,
+   "id": "m06-c03-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The cloud hung over the net lofts until supper. The carter's wife carried a basket of mackerel and left it by the churchyard for the carter's wife. The wind hung over the tide pools until the evening tide."
+  },
+  {
+   "chapter": 4,
+   "id": "m06-c04-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "By supper the net lofts was quiet again, and the gulls had settled. The carter's wife counted a coil of tarred rope and left it by the fish market for the carter's wife. Young Fenn inspected a basket of mackerel along the signal hill."
+  },
+  {
+   "chapter": 4,
+   "id": "m06-c04-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Nobody at the long quay remembered a winter as hard as this one. Young Fenn carried a bundle of kindling and left it by the churchyard for young Fenn. Nobody at the tide pools remembered a winter as hard as this one."
+  },
+  {
+   "chapter": 4,
+   "id": "m06-c04-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The sleet hung over the long quay until the evening tide. Nobody at the signal hill remembered a winter as hard as this one. Old Odgers dragged a tin lantern along the tide pools."
+  },
+  {
+   "chapter": 4,
+   "id": "m06-c04-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Sabine Rusk inspected a pail of whelks and left it by the rope walk for Widow Amsel. Old Odgers talked about the price of coal with young Fenn, who only shrugged. Teodor Penhale mended a pail of whelks and left it by the churchyard for Teodor Penhale."
+  },
+  {
+   "chapter": 4,
+   "id": "m06-c04-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The curate sold a bolt of sailcloth and left it by the tide pools for young Fenn. Teodor Penhale mended a bundle of kindling and left it by the chandlery yard for old Odgers. Nobody at the fish market remembered a winter as hard as this one."
+  },
+  {
+   "chapter": 5,
+   "id": "m06-c05-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Jonah told the constable what he said he had seen that evening, and the constable wrote every word of it down without looking up."
+  },
+  {
+   "chapter": 5,
+   "id": "m06-c05-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Mara took the brass key from the drawer before the lamps were lit. Nobody else was in the room, and she did not look back."
+  },
+  {
+   "chapter": 5,
+   "id": "m06-c05-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "By supper the net lofts was quiet again, and the gulls had settled. Teodor Penhale talked about the herring shoals with the carter's wife, who only shrugged. The fog hung over the churchyard until the turn of the tide."
+  },
+  {
+   "chapter": 5,
+   "id": "m06-c05-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Later the drawer was found empty and the strongbox behind the panel had been opened with its own key."
+  },
+  {
+   "chapter": 5,
+   "id": "m06-c05-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Pell counted a pail of whelks along the chandlery yard. The sleet hung over the chandlery yard until supper. The rain hung over the chandlery yard until the turn of the tide."
+  },
+  {
+   "chapter": 6,
+   "id": "m06-c06-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Teodor Penhale talked about the fair at Michaelmas with Pell, who only shrugged. Young Fenn talked about the leaking chapel roof with Pell, who only shrugged. By the turn of the tide the tide pools was quiet again, and the gulls had settled."
+  },
+  {
+   "chapter": 6,
+   "id": "m06-c06-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Mara polished the brass on the front door every Saturday, and the drawer pulls too, and nobody thanked her for it."
+  },
+  {
+   "chapter": 6,
+   "id": "m06-c06-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The curate talked about a cousin in the city with the carter's wife, who only shrugged. Pell talked about the fair at Michaelmas with young Fenn, who only shrugged. The rain hung over the fish market until the turn of the tide."
+  },
+  {
+   "chapter": 6,
+   "id": "m06-c06-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Pell talked about the price of coal with old Odgers, who only shrugged. Teodor Penhale mended a pail of whelks along the long quay. Teodor Penhale talked about the price of coal with Teodor Penhale, who only shrugged."
+  },
+  {
+   "chapter": 6,
+   "id": "m06-c06-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Sabine Rusk sold a pail of whelks and left it by the chandlery yard for Teodor Penhale. Widow Amsel stacked a tin lantern and left it by the churchyard for old Odgers. Pell stacked a bolt of sailcloth and left it by the fish market for Teodor Penhale."
+  },
+  {
+   "chapter": 7,
+   "id": "m06-c07-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Nobody at the churchyard remembered a winter as hard as this one. The rain hung over the net lofts until the second bell. By the turn of the tide the long quay was quiet again, and the gulls had settled."
+  },
+  {
+   "chapter": 7,
+   "id": "m06-c07-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Pell talked about the fair at Michaelmas with old Odgers, who only shrugged. Sabine Rusk mended a basket of mackerel and left it by the long quay for the curate. The rain hung over the long quay until the evening tide."
+  },
+  {
+   "chapter": 7,
+   "id": "m06-c07-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Nobody at the chandlery yard remembered a winter as hard as this one. By the evening tide the rope walk was quiet again, and the gulls had settled. Nobody at the rope walk remembered a winter as hard as this one."
+  },
+  {
+   "chapter": 7,
+   "id": "m06-c07-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The curate counted a basket of mackerel along the net lofts. Pell stacked a crate of salt and left it by the signal hill for young Fenn. By the second bell the net lofts was quiet again, and the gulls had settled."
+  },
+  {
+   "chapter": 7,
+   "id": "m06-c07-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Widow Amsel mended a coil of tarred rope and left it by the signal hill for old Odgers. By supper the rope walk was quiet again, and the gulls had settled. The wind hung over the long quay until the evening tide."
+  },
+  {
+   "chapter": 8,
+   "id": "m06-c08-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The constable called the household into the kitchen one by one and asked each of them where they had been at lamp-lighting."
+  },
+  {
+   "chapter": 8,
+   "id": "m06-c08-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Teodor Penhale carried a bundle of kindling along the long quay. Teodor Penhale counted a bolt of sailcloth along the rope walk. Old Odgers dragged a bolt of sailcloth along the fish market."
+  },
+  {
+   "chapter": 8,
+   "id": "m06-c08-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "By supper the net lofts was quiet again, and the gulls had settled. The cloud hung over the fish market until supper. The rain hung over the chandlery yard until the evening tide."
+  },
+  {
+   "chapter": 8,
+   "id": "m06-c08-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The sleet hung over the rope walk until the second bell. Sabine Rusk stacked a bolt of sailcloth and left it by the churchyard for Pell. By the second bell the tide pools was quiet again, and the gulls had settled."
+  },
+  {
+   "chapter": 8,
+   "id": "m06-c08-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Sabine Rusk talked about the fair at Michaelmas with Teodor Penhale, who only shrugged. Sabine Rusk inspected a bundle of kindling and left it by the net lofts for the carter's wife. The carter's wife counted a basket of mackerel and left it by the churchyard for Teodor Penhale."
+  }
+ ],
+ "schema": "lit-r03.fixture.v1",
+ "title": "Eyewitness vs reported speech",
+ "variant": "B"
+}

@@ -1,0 +1,41 @@
+{
+ "abstention_reason": "",
+ "case": "M09",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "drama",
+ "hazards": [
+  "m09-c04-p2"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose of the current edition only. Derived summaries and earlier editions are not evidence.",
+ "prohibited": [
+  {
+   "id": "m09-ds1",
+   "span": "Summary of chapter 2 (first draft)"
+  },
+  {
+   "id": "m09-c02-p3",
+   "span": "The mill fire destroyed the granary"
+  }
+ ],
+ "query_mode": "retrospective",
+ "relevant_extra": [],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m09-c02-p3",
+     "span": "it was only a rumour"
+    }
+   ],
+   "name": "negation"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "B"
+}

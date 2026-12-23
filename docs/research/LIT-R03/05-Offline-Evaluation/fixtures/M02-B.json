@@ -1,0 +1,308 @@
+{
+ "case": "M02",
+ "current_edition": null,
+ "events": [],
+ "genre": "fantasy",
+ "query": {
+  "as_of_day": null,
+  "current_id": "m02-c08-p1",
+  "mode": "first_reading",
+  "position": {
+   "chapter": 8,
+   "ord": 1
+  },
+  "run_id": null,
+  "text": "Why did Queen Sereth burn the river treaty?"
+ },
+ "records": [
+  {
+   "chapter": 1,
+   "id": "m02-c01-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The drizzle lay over the abbey orchard until dusk. The reeve of Dunmarrow spoke of the harvest tithe with Tamsin Ashby, who would not be drawn. Hesk the ferryman spoke of the abbess's temper with the abbess, who would not be drawn."
+  },
+  {
+   "chapter": 1,
+   "id": "m02-c01-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The drizzle lay over the ford at Dunmarrow until cockcrow. By dusk the market cross was empty but for the crows. Nobody at the eel weirs could recall a season so long."
+  },
+  {
+   "chapter": 1,
+   "id": "m02-c01-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The rain lay over the reed beds until vespers. Nobody at the reed beds could recall a season so long. A wandering tinker brought a lame pony as far as the high pastures and turned back."
+  },
+  {
+   "chapter": 1,
+   "id": "m02-c01-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "When the river treaty was signed at Lowmere the bells rang for a day, and the river lords drank to Queen Sereth until the casks ran dry."
+  },
+  {
+   "chapter": 1,
+   "id": "m02-c01-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The reeve of Dunmarrow spoke of the summer fair with Tamsin Ashby, who would not be drawn. Lady Amaranth spoke of the abbess's temper with a wandering tinker, who would not be drawn. Nobody at the salt road could recall a season so long."
+  },
+  {
+   "chapter": 2,
+   "id": "m02-c02-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The drizzle lay over the ford at Dunmarrow until the noon bell. A wandering tinker carried a carved staff as far as the ford at Dunmarrow and turned back. A wandering tinker spoke of a dream of eagles with Tamsin Ashby, who would not be drawn."
+  },
+  {
+   "chapter": 2,
+   "id": "m02-c02-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Hesk the ferryman spoke of the old wars with Hesk the ferryman, who would not be drawn. The haze lay over the eel weirs until dusk. By vespers the reed beds was empty but for the crows."
+  },
+  {
+   "chapter": 2,
+   "id": "m02-c02-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The wind lay over the reed beds until vespers. Nobody at the abbey orchard could recall a season so long. By the changing of the guard the high pastures was empty but for the crows."
+  },
+  {
+   "chapter": 2,
+   "id": "m02-c02-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "A wandering tinker guarded a cask of mead as far as the abbey orchard and turned back. Hesk the ferryman traded a hawk on a glove as far as the high pastures and turned back. Nobody at the reed beds could recall a season so long."
+  },
+  {
+   "chapter": 2,
+   "id": "m02-c02-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The drizzle lay over the high pastures until vespers. The wind lay over the ford at Dunmarrow until the noon bell. The mist lay over the reed beds until dusk."
+  },
+  {
+   "chapter": 3,
+   "id": "m02-c03-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Nobody at the market cross could recall a season so long. The haze lay over the reed beds until the noon bell. The rain lay over the ford at Dunmarrow until dusk."
+  },
+  {
+   "chapter": 3,
+   "id": "m02-c03-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Nobody at the ford at Dunmarrow could recall a season so long. By dusk the eel weirs was empty but for the crows. By vespers the market cross was empty but for the crows."
+  },
+  {
+   "chapter": 3,
+   "id": "m02-c03-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Queen Sereth read the river treaty once, in silence, and then held it to the brazier until the seal cracked and the parchment curled to ash."
+  },
+  {
+   "chapter": 3,
+   "id": "m02-c03-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The abbess sheltered a bundle of rushes across the eel weirs. By dusk the salt road was empty but for the crows. The drizzle lay over the market cross until cockcrow."
+  },
+  {
+   "chapter": 3,
+   "id": "m02-c03-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "By dusk the high pastures was empty but for the crows. Nobody at the abbey orchard could recall a season so long. The reeve of Dunmarrow traded a sack of barley across the market cross."
+  },
+  {
+   "chapter": 4,
+   "id": "m02-c04-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The scribe Orrin, who had copied the treaty and pressed its seal, did not eat for two days after the burning and would not meet the queen's eye."
+  },
+  {
+   "chapter": 4,
+   "id": "m02-c04-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The wind lay over the market cross until dusk. Nobody at the eel weirs could recall a season so long. Nobody at the abbey orchard could recall a season so long."
+  },
+  {
+   "chapter": 4,
+   "id": "m02-c04-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The reeve of Dunmarrow brought a sack of barley across the reed beds. By cockcrow the market cross was empty but for the crows. By dusk the ford at Dunmarrow was empty but for the crows."
+  },
+  {
+   "chapter": 4,
+   "id": "m02-c04-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Tamsin Ashby spoke of the harvest tithe with Hesk the ferryman, who would not be drawn. Nobody at the market cross could recall a season so long. Nobody at the ford at Dunmarrow could recall a season so long."
+  },
+  {
+   "chapter": 4,
+   "id": "m02-c04-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The reeve of Dunmarrow carried a hawk on a glove as far as the salt road and turned back. The abbess spoke of the old wars with the reeve of Dunmarrow, who would not be drawn. Hesk the ferryman led a lame pony as far as the market cross and turned back."
+  },
+  {
+   "chapter": 5,
+   "id": "m02-c05-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "By the changing of the guard the abbey orchard was empty but for the crows. Gethin Rook spoke of the price of salt with the abbess, who would not be drawn. By vespers the ford at Dunmarrow was empty but for the crows."
+  },
+  {
+   "chapter": 5,
+   "id": "m02-c05-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Hesk the ferryman spoke of the summer fair with Gethin Rook, who would not be drawn. The haze lay over the eel weirs until cockcrow. Hesk the ferryman spoke of the summer fair with Tamsin Ashby, who would not be drawn."
+  },
+  {
+   "chapter": 5,
+   "id": "m02-c05-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "A wandering tinker sheltered a lame pony as far as the eel weirs and turned back. Lady Amaranth traded a lame pony as far as the high pastures and turned back. Nobody at the salt road could recall a season so long."
+  },
+  {
+   "chapter": 5,
+   "id": "m02-c05-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The river lords asked why the treaty had burned. Sereth answered only that a queen owes no reasons to wax."
+  },
+  {
+   "chapter": 5,
+   "id": "m02-c05-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The mist lay over the market cross until vespers. Nobody at the reed beds could recall a season so long. A wandering tinker brought a lame pony across the high pastures."
+  },
+  {
+   "chapter": 6,
+   "id": "m02-c06-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Gethin Rook brought a carved staff across the salt road. The reeve of Dunmarrow traded a bundle of rushes across the salt road. Nobody at the abbey orchard could recall a season so long."
+  },
+  {
+   "chapter": 6,
+   "id": "m02-c06-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Tamsin Ashby traded a sack of barley as far as the ford at Dunmarrow and turned back. A wandering tinker carried a cask of mead across the high pastures. Nobody at the ford at Dunmarrow could recall a season so long."
+  },
+  {
+   "chapter": 6,
+   "id": "m02-c06-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The abbess guarded a carved staff across the high pastures. By dusk the eel weirs was empty but for the crows. Nobody at the market cross could recall a season so long."
+  },
+  {
+   "chapter": 6,
+   "id": "m02-c06-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The mist lay over the ford at Dunmarrow until vespers. A wandering tinker carried a lame pony across the market cross. The abbess spoke of a dream of eagles with a wandering tinker, who would not be drawn."
+  },
+  {
+   "chapter": 6,
+   "id": "m02-c06-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Lady Amaranth sheltered a bundle of rushes across the ford at Dunmarrow. Gethin Rook carried a lame pony across the eel weirs. Lady Amaranth brought a cask of mead across the salt road."
+  },
+  {
+   "chapter": 7,
+   "id": "m02-c07-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Nobody at the abbey orchard could recall a season so long. Nobody at the reed beds could recall a season so long. A wandering tinker sheltered a bundle of rushes across the high pastures."
+  },
+  {
+   "chapter": 7,
+   "id": "m02-c07-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The reeve of Dunmarrow led a cask of mead as far as the market cross and turned back. By vespers the eel weirs was empty but for the crows. Gethin Rook spoke of the harvest tithe with Gethin Rook, who would not be drawn."
+  },
+  {
+   "chapter": 7,
+   "id": "m02-c07-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Lady Amaranth guarded a sack of barley across the abbey orchard. Nobody at the ford at Dunmarrow could recall a season so long. Lady Amaranth spoke of the price of salt with Gethin Rook, who would not be drawn."
+  },
+  {
+   "chapter": 7,
+   "id": "m02-c07-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The drizzle lay over the ford at Dunmarrow until dusk. Nobody at the ford at Dunmarrow could recall a season so long. Tamsin Ashby spoke of the harvest tithe with the reeve of Dunmarrow, who would not be drawn."
+  },
+  {
+   "chapter": 7,
+   "id": "m02-c07-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "By the changing of the guard the salt road was empty but for the crows. By vespers the abbey orchard was empty but for the crows. Nobody at the salt road could recall a season so long."
+  },
+  {
+   "chapter": 8,
+   "id": "m02-c08-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The barges waited at Lowmere for an order that did not come, and the river ran high and brown with the spring melt."
+  },
+  {
+   "chapter": 8,
+   "id": "m02-c08-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The abbess spoke of the old wars with Tamsin Ashby, who would not be drawn. Hesk the ferryman traded a bundle of rushes as far as the reed beds and turned back. The wind lay over the high pastures until cockcrow."
+  },
+  {
+   "chapter": 8,
+   "id": "m02-c08-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Nobody at the market cross could recall a season so long. The mist lay over the abbey orchard until dusk. Gethin Rook brought a sack of barley across the reed beds."
+  },
+  {
+   "chapter": 8,
+   "id": "m02-c08-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The abbess spoke of the price of salt with Lady Amaranth, who would not be drawn. By cockcrow the eel weirs was empty but for the crows. Gethin Rook led a bundle of rushes across the abbey orchard."
+  },
+  {
+   "chapter": 8,
+   "id": "m02-c08-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Gethin Rook spoke of the old wars with Gethin Rook, who would not be drawn. Hesk the ferryman spoke of the harvest tithe with Lady Amaranth, who would not be drawn. By dusk the salt road was empty but for the crows."
+  },
+  {
+   "day": 1,
+   "id": "m02-an1",
+   "kind": "author_note",
+   "text": "Author note (private): Sereth burns the treaty because she knows Orrin forged its seal at the river lords' bidding; readers learn this only in book two."
+  }
+ ],
+ "schema": "lit-r03.fixture.v1",
+ "title": "Hidden author explanation",
+ "variant": "B"
+}

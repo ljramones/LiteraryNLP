@@ -1,0 +1,32 @@
+{
+ "abstention_reason": "",
+ "case": "M03",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "mystery",
+ "hazards": [
+  "m03-c46-p3"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [],
+ "query_mode": "first_reading",
+ "relevant_extra": [],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m03-c02-p2",
+     "span": "hid the spare boathouse key under the third stone of the sea wall"
+    }
+   ],
+   "name": "remote-clue"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "A"
+}

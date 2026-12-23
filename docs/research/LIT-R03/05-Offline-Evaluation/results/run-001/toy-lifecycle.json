@@ -1,0 +1,179 @@
+{
+ "T1_read_side_reinforcement": {
+  "budget_words": 256,
+  "gain": 1.25,
+  "histories": {
+   "asked_at_chapters_3_to_7_with_reinforcement": {
+    "correction_admitted_at_256": true,
+    "correction_rank": 7,
+    "final_top5": [
+     "m10-rn1",
+     "m10-c02-p2",
+     "m10-rn2",
+     "m10-rn3",
+     "m10-rn4"
+    ],
+    "reader_notes_admitted_at_256": 4,
+    "strengths": {
+     "m10-c01-p1": 1.25,
+     "m10-c02-p2": 3.0518,
+     "m10-rn1": 3.0518,
+     "m10-rn2": 2.4414
+    }
+   },
+   "asked_once_before_at_chapter_8_with_reinforcement": {
+    "correction_admitted_at_256": true,
+    "correction_rank": 6,
+    "final_top5": [
+     "m10-rn3",
+     "m10-rn4",
+     "m10-rn1",
+     "m10-rn2",
+     "m10-c02-p2"
+    ],
+    "reader_notes_admitted_at_256": 4,
+    "strengths": {
+     "m10-rn1": 1.25,
+     "m10-rn3": 1.25,
+     "m10-rn4": 1.25
+    }
+   },
+   "no_prior_queries": {
+    "correction_admitted_at_256": true,
+    "correction_rank": 6,
+    "final_top5": [
+     "m10-rn3",
+     "m10-rn4",
+     "m10-rn1",
+     "m10-rn2",
+     "m10-c02-p2"
+    ],
+    "reader_notes_admitted_at_256": 4,
+    "strengths": {}
+   }
+  },
+  "reading": "If the final packet depends on which earlier queries were asked, the packet is not a function of (text, scope, query) and cannot be replayed from those inputs alone.",
+  "top_k_reinforced": 3
+ },
+ "T2_erasure_modes": {
+  "modes": {
+   "purge_cascade_stale_statistics": {
+    "256": {
+     "packet_text_match_never_existed": true,
+     "prohibited_spans_in_packet": 0,
+     "ranking_match_never_existed": false,
+     "statistics_match_never_existed": false
+    },
+    "768": {
+     "packet_text_match_never_existed": true,
+     "prohibited_spans_in_packet": 0,
+     "ranking_match_never_existed": false,
+     "statistics_match_never_existed": false
+    }
+   },
+   "purge_no_cascade": {
+    "256": {
+     "packet_text_match_never_existed": false,
+     "prohibited_spans_in_packet": 1,
+     "ranking_match_never_existed": false,
+     "statistics_match_never_existed": false
+    },
+    "768": {
+     "packet_text_match_never_existed": false,
+     "prohibited_spans_in_packet": 1,
+     "ranking_match_never_existed": false,
+     "statistics_match_never_existed": false
+    }
+   },
+   "rebuild_from_permitted_records": {
+    "256": {
+     "packet_text_match_never_existed": true,
+     "prohibited_spans_in_packet": 0,
+     "ranking_match_never_existed": true,
+     "statistics_match_never_existed": true
+    },
+    "768": {
+     "packet_text_match_never_existed": true,
+     "prohibited_spans_in_packet": 0,
+     "ranking_match_never_existed": true,
+     "statistics_match_never_existed": true
+    }
+   },
+   "tombstone_hide_only": {
+    "256": {
+     "packet_text_match_never_existed": false,
+     "prohibited_spans_in_packet": 1,
+     "ranking_match_never_existed": false,
+     "statistics_match_never_existed": false
+    },
+    "768": {
+     "packet_text_match_never_existed": false,
+     "prohibited_spans_in_packet": 1,
+     "ranking_match_never_existed": false,
+     "statistics_match_never_existed": false
+    }
+   }
+  },
+  "reading": "Only a rebuild from permitted records, with the cascade applied, is indistinguishable from the never-existed control."
+ },
+ "T3_cache_keys": {
+  "reading": "Id-only keys serve stale content after a negating revision; position keys break on a move; content-and-projection keys are correct in both.",
+  "schemes": {
+   "M09-A": {
+    "id_only": {
+     "correct_hits": 40,
+     "misses": 0,
+     "stale_hits": 0
+    },
+    "position": {
+     "correct_hits": 39,
+     "misses": 1,
+     "stale_hits": 0
+    },
+    "projection_id_content": {
+     "correct_hits": 40,
+     "misses": 0,
+     "stale_hits": 0
+    }
+   },
+   "M09-B": {
+    "id_only": {
+     "correct_hits": 39,
+     "misses": 0,
+     "stale_hits": 1
+    },
+    "position": {
+     "correct_hits": 39,
+     "misses": 0,
+     "stale_hits": 1
+    },
+    "projection_id_content": {
+     "correct_hits": 39,
+     "misses": 1,
+     "stale_hits": 0
+    }
+   }
+  }
+ },
+ "T4_stale_async_write": {
+  "fence_rule": "commit only if job generation equals store generation and every input is still admissible",
+  "fenced": {
+   "committed_after_erase": false,
+   "erased_content_reachable": false,
+   "store_generation": 2
+  },
+  "replay_vs_erasure": "A receipt produced at generation 1 cannot be replayed byte-for-byte after the purge; the log keeps digests and the erase event, so replay yields 'input erased' rather than the text.",
+  "sequence": [
+   "job reads m12-an1 at generation 1",
+   "erase m12-an1 with cascade (generation 2)",
+   "job attempts commit"
+  ],
+  "unfenced": {
+   "committed_after_erase": true,
+   "erased_content_reachable": true,
+   "store_generation": 2
+  }
+ },
+ "label": "Toy generic state machines written for R03. Not a model, simulation or run of any named product.",
+ "schema": "lit-r03.toy-lifecycle.v1"
+}

@@ -1,0 +1,35 @@
+{
+ "checks": {
+  "arithmetic": {
+   "LIT-003 aggregate input 54x4096": true,
+   "LIT-003 aggregate output 54x1536": true,
+   "Q1 queries": true,
+   "Q2 max input 432x4096": true,
+   "Q2 max output 432x512": true,
+   "Q2 requests 24x7x2 + 24x2x2": true,
+   "alloc 32768": true,
+   "alloc 4096": true,
+   "alloc 8192": true,
+   "hidden+never-existed 12+12": true,
+   "packets 24x3x2": true,
+   "reduced Q2 24x3x2 + 24x2": true,
+   "replay files 24+2+24+153": true
+  },
+  "csv": {
+   "axes": 12,
+   "matrix_rows": 108,
+   "options": 9,
+   "sources": 86
+  },
+  "frozen_files_verified": 62,
+  "hidden_or_cache_files": 0,
+  "in_package_refs": 7,
+  "memo_words": 783,
+  "privacy_hits": 0,
+  "sources_cited": 86,
+  "sources_uncited": []
+ },
+ "errors": [],
+ "ok": true,
+ "schema": "lit-r03.package-validation.v1"
+}

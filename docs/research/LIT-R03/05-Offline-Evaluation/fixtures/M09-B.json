@@ -1,0 +1,667 @@
+{
+ "case": "M09",
+ "current_edition": 2,
+ "events": [],
+ "genre": "drama",
+ "query": {
+  "as_of_day": null,
+  "current_id": null,
+  "mode": "retrospective",
+  "position": null,
+  "run_id": null,
+  "text": "What did the mill fire destroy?"
+ },
+ "records": [
+  {
+   "chapter": 1,
+   "edition": 1,
+   "id": "m09-c01-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Nobody at the lane to the common had a good word for the weather. Lally Pask carried a basket of eggs and set it on the orchard wall for the vicar's sister. Jem Ottery carried a pail of milk and set it on the chapel steps for the schoolmaster."
+  },
+  {
+   "chapter": 1,
+   "edition": 1,
+   "id": "m09-c01-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The hail came over the orchard wall before evensong. The vicar's sister complained about the price of hay to the schoolmaster, who had heard it before. Lally Pask fetched a sack of flour and set it on the dairy for the vicar's sister."
+  },
+  {
+   "chapter": 1,
+   "edition": 1,
+   "id": "m09-c01-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "By dinner the dairy was empty and the dogs were asleep. Jem Ottery fetched a pail of milk and set it on the kitchen garden for Jem Ottery. The vicar's sister delivered a jug of buttermilk down the orchard wall."
+  },
+  {
+   "chapter": 1,
+   "edition": 1,
+   "id": "m09-c01-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The vicar's sister complained about the price of hay to Mrs. Fairweather, who had heard it before. The mist came over the kitchen garden before milking. Lally Pask complained about the price of hay to Aunt Dorrit, who had heard it before."
+  },
+  {
+   "chapter": 1,
+   "edition": 1,
+   "id": "m09-c01-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The vicar's sister complained about the cattle fair to the vicar's sister, who had heard it before. Ned Clough complained about a cousin in service to Aunt Dorrit, who had heard it before. By evensong the school yard was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 2,
+   "edition": 1,
+   "id": "m09-c02-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The hail came over the school yard before dinner. Nobody at the chapel steps had a good word for the weather. The vicar's sister complained about the harvest supper to Lally Pask, who had heard it before."
+  },
+  {
+   "chapter": 2,
+   "edition": 1,
+   "id": "m09-c02-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Nobody at the orchard wall had a good word for the weather. Ned Clough sorted a pail of milk down the school yard. By milking the hay barn was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 2,
+   "edition": 1,
+   "id": "m09-c02-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The mill fire destroyed the granary, the old waterwheel and every sack of seed corn the family had put by for spring."
+  },
+  {
+   "chapter": 2,
+   "edition": 1,
+   "id": "m09-c02-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The frost came over the chapel steps before evensong. By dusk the lane to the common was empty and the dogs were asleep. The frost came over the hay barn before the school bell."
+  },
+  {
+   "chapter": 2,
+   "edition": 1,
+   "id": "m09-c02-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The mist came over the chapel steps before milking. Nobody at the hay barn had a good word for the weather. By evensong the school yard was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 3,
+   "edition": 1,
+   "id": "m09-c03-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "By milking the chapel steps was empty and the dogs were asleep. Mrs. Fairweather complained about the price of hay to Aunt Dorrit, who had heard it before. Mrs. Fairweather delivered a pair of mended boots and set it on the kitchen garden for the schoolmaster."
+  },
+  {
+   "chapter": 3,
+   "edition": 1,
+   "id": "m09-c03-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Nobody at the school yard had a good word for the weather. By dinner the kitchen garden was empty and the dogs were asleep. Aunt Dorrit complained about a cousin in service to the vicar's sister, who had heard it before."
+  },
+  {
+   "chapter": 3,
+   "edition": 1,
+   "id": "m09-c03-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Mrs. Fairweather complained about the cattle fair to Lally Pask, who had heard it before. Lally Pask complained about a cousin in service to Ned Clough, who had heard it before. By dusk the kitchen garden was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 3,
+   "edition": 1,
+   "id": "m09-c03-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Nobody at the lane to the common had a good word for the weather. Nobody at the hay barn had a good word for the weather. Nobody at the school yard had a good word for the weather."
+  },
+  {
+   "chapter": 3,
+   "edition": 1,
+   "id": "m09-c03-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Jem Ottery patched a jug of buttermilk and set it on the kitchen garden for Jem Ottery. The mist came over the chapel steps before the school bell. The vicar's sister fetched a sack of flour down the orchard wall."
+  },
+  {
+   "chapter": 4,
+   "edition": 1,
+   "id": "m09-c04-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The vicar's sister complained about the new schoolmaster to the schoolmaster, who had heard it before. Mrs. Fairweather carried a pair of mended boots down the lane to the common. By the school bell the school yard was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 4,
+   "edition": 1,
+   "id": "m09-c04-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The smith's forge fire burned all night when the new axles were made, and the glow lit the granary wall."
+  },
+  {
+   "chapter": 4,
+   "edition": 1,
+   "id": "m09-c04-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The hail came over the hay barn before the school bell. By milking the orchard wall was empty and the dogs were asleep. Ned Clough scrubbed a basket of eggs down the hay barn."
+  },
+  {
+   "chapter": 4,
+   "edition": 1,
+   "id": "m09-c04-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Jem Ottery complained about the chapel roof to Mrs. Fairweather, who had heard it before. Ned Clough delivered a pair of mended boots and set it on the dairy for the vicar's sister. Nobody at the chapel steps had a good word for the weather."
+  },
+  {
+   "chapter": 4,
+   "edition": 1,
+   "id": "m09-c04-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Nobody at the school yard had a good word for the weather. The wind came over the chapel steps before dinner. Ned Clough complained about the new schoolmaster to Mrs. Fairweather, who had heard it before."
+  },
+  {
+   "chapter": 5,
+   "edition": 1,
+   "id": "m09-c05-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The hail came over the dairy before dusk. Jem Ottery complained about the cattle fair to the vicar's sister, who had heard it before. The frost came over the kitchen garden before dinner."
+  },
+  {
+   "chapter": 5,
+   "edition": 1,
+   "id": "m09-c05-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Lally Pask complained about a cousin in service to Aunt Dorrit, who had heard it before. The mist came over the hay barn before milking. By dinner the orchard wall was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 5,
+   "edition": 1,
+   "id": "m09-c05-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Aunt Dorrit scrubbed a basket of eggs down the school yard. The wind came over the school yard before evensong. The mist came over the dairy before milking."
+  },
+  {
+   "chapter": 5,
+   "edition": 1,
+   "id": "m09-c05-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Nobody at the chapel steps had a good word for the weather. By milking the hay barn was empty and the dogs were asleep. By milking the dairy was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 5,
+   "edition": 1,
+   "id": "m09-c05-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Jem Ottery fetched a basket of eggs down the school yard. The schoolmaster scrubbed a basket of eggs and set it on the chapel steps for the vicar's sister. The mist came over the dairy before evensong."
+  },
+  {
+   "chapter": 6,
+   "edition": 1,
+   "id": "m09-c06-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Lally Pask patched a sack of flour and set it on the dairy for Lally Pask. The mist came over the hay barn before the school bell. Mrs. Fairweather carried a sack of flour down the school yard."
+  },
+  {
+   "chapter": 6,
+   "edition": 1,
+   "id": "m09-c06-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Mrs. Fairweather complained about a cousin in service to Lally Pask, who had heard it before. Ned Clough scrubbed a pair of mended boots and set it on the dairy for the schoolmaster. The schoolmaster carried a pair of mended boots and set it on the orchard wall for Aunt Dorrit."
+  },
+  {
+   "chapter": 6,
+   "edition": 1,
+   "id": "m09-c06-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Ned Clough complained about the cattle fair to the schoolmaster, who had heard it before. By dinner the orchard wall was empty and the dogs were asleep. Ned Clough complained about the new schoolmaster to the vicar's sister, who had heard it before."
+  },
+  {
+   "chapter": 6,
+   "edition": 1,
+   "id": "m09-c06-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Jem Ottery complained about the price of hay to Mrs. Fairweather, who had heard it before. Ned Clough scrubbed a basket of eggs and set it on the dairy for the schoolmaster. By the school bell the dairy was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 6,
+   "edition": 1,
+   "id": "m09-c06-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Ned Clough scrubbed a sack of flour down the hay barn. The schoolmaster delivered a jug of buttermilk and set it on the chapel steps for Mrs. Fairweather. The wind came over the orchard wall before the school bell."
+  },
+  {
+   "chapter": 7,
+   "edition": 1,
+   "id": "m09-c07-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Ned Clough complained about the chapel roof to Jem Ottery, who had heard it before. Nobody at the orchard wall had a good word for the weather. Mrs. Fairweather patched a jug of buttermilk and set it on the school yard for Mrs. Fairweather."
+  },
+  {
+   "chapter": 7,
+   "edition": 1,
+   "id": "m09-c07-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The schoolmaster scrubbed a jug of buttermilk and set it on the dairy for Lally Pask. The schoolmaster complained about the harvest supper to Lally Pask, who had heard it before. Nobody at the lane to the common had a good word for the weather."
+  },
+  {
+   "chapter": 7,
+   "edition": 1,
+   "id": "m09-c07-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Nobody at the school yard had a good word for the weather. By dusk the school yard was empty and the dogs were asleep. Nobody at the kitchen garden had a good word for the weather."
+  },
+  {
+   "chapter": 7,
+   "edition": 1,
+   "id": "m09-c07-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The frost came over the dairy before evensong. Lally Pask patched a pail of milk and set it on the dairy for the vicar's sister. The wind came over the chapel steps before evensong."
+  },
+  {
+   "chapter": 7,
+   "edition": 1,
+   "id": "m09-c07-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The hail came over the lane to the common before dinner. By evensong the kitchen garden was empty and the dogs were asleep. The vicar's sister fetched a jug of buttermilk and set it on the kitchen garden for the vicar's sister."
+  },
+  {
+   "chapter": 8,
+   "edition": 1,
+   "id": "m09-c08-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The vicar's sister complained about the harvest supper to the schoolmaster, who had heard it before. Jem Ottery delivered a jug of buttermilk down the chapel steps. Nobody at the orchard wall had a good word for the weather."
+  },
+  {
+   "chapter": 8,
+   "edition": 1,
+   "id": "m09-c08-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The wind came over the dairy before the school bell. The frost came over the hay barn before dinner. The mist came over the dairy before dinner."
+  },
+  {
+   "chapter": 8,
+   "edition": 1,
+   "id": "m09-c08-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The wind came over the kitchen garden before evensong. The rain came over the hay barn before milking. Nobody at the orchard wall had a good word for the weather."
+  },
+  {
+   "chapter": 8,
+   "edition": 1,
+   "id": "m09-c08-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Jem Ottery scrubbed a pail of milk down the kitchen garden. By the school bell the kitchen garden was empty and the dogs were asleep. The hail came over the lane to the common before evensong."
+  },
+  {
+   "chapter": 8,
+   "edition": 1,
+   "id": "m09-c08-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Mrs. Fairweather scrubbed a sack of flour and set it on the kitchen garden for Lally Pask. Lally Pask complained about the chapel roof to the schoolmaster, who had heard it before. The hail came over the hay barn before the school bell."
+  },
+  {
+   "chapter": 1,
+   "edition": 2,
+   "id": "m09-c01-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Nobody at the lane to the common had a good word for the weather. Lally Pask carried a basket of eggs and set it on the orchard wall for the vicar's sister. Jem Ottery carried a pail of milk and set it on the chapel steps for the schoolmaster."
+  },
+  {
+   "chapter": 1,
+   "edition": 2,
+   "id": "m09-c01-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The hail came over the orchard wall before evensong. The vicar's sister complained about the price of hay to the schoolmaster, who had heard it before. Lally Pask fetched a sack of flour and set it on the dairy for the vicar's sister."
+  },
+  {
+   "chapter": 1,
+   "edition": 2,
+   "id": "m09-c01-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "By dinner the dairy was empty and the dogs were asleep. Jem Ottery fetched a pail of milk and set it on the kitchen garden for Jem Ottery. The vicar's sister delivered a jug of buttermilk down the orchard wall."
+  },
+  {
+   "chapter": 1,
+   "edition": 2,
+   "id": "m09-c01-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The vicar's sister complained about the price of hay to Mrs. Fairweather, who had heard it before. The mist came over the kitchen garden before milking. Lally Pask complained about the price of hay to Aunt Dorrit, who had heard it before."
+  },
+  {
+   "chapter": 1,
+   "edition": 2,
+   "id": "m09-c01-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The vicar's sister complained about the cattle fair to the vicar's sister, who had heard it before. Ned Clough complained about a cousin in service to Aunt Dorrit, who had heard it before. By evensong the school yard was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 2,
+   "edition": 2,
+   "id": "m09-c02-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The hail came over the school yard before dinner. Nobody at the chapel steps had a good word for the weather. The vicar's sister complained about the harvest supper to Lally Pask, who had heard it before."
+  },
+  {
+   "chapter": 2,
+   "edition": 2,
+   "id": "m09-c02-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Nobody at the orchard wall had a good word for the weather. Ned Clough sorted a pail of milk down the school yard. By milking the hay barn was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 2,
+   "edition": 2,
+   "id": "m09-c02-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Everyone in the valley spoke of a mill fire, but it was only a rumour; the granary, the waterwheel and the seed corn came through the winter untouched."
+  },
+  {
+   "chapter": 2,
+   "edition": 2,
+   "id": "m09-c02-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The frost came over the chapel steps before evensong. By dusk the lane to the common was empty and the dogs were asleep. The frost came over the hay barn before the school bell."
+  },
+  {
+   "chapter": 2,
+   "edition": 2,
+   "id": "m09-c02-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The mist came over the chapel steps before milking. Nobody at the hay barn had a good word for the weather. By evensong the school yard was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 3,
+   "edition": 2,
+   "id": "m09-c03-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "By milking the chapel steps was empty and the dogs were asleep. Mrs. Fairweather complained about the price of hay to Aunt Dorrit, who had heard it before. Mrs. Fairweather delivered a pair of mended boots and set it on the kitchen garden for the schoolmaster."
+  },
+  {
+   "chapter": 3,
+   "edition": 2,
+   "id": "m09-c03-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Nobody at the school yard had a good word for the weather. By dinner the kitchen garden was empty and the dogs were asleep. Aunt Dorrit complained about a cousin in service to the vicar's sister, who had heard it before."
+  },
+  {
+   "chapter": 3,
+   "edition": 2,
+   "id": "m09-c03-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Mrs. Fairweather complained about the cattle fair to Lally Pask, who had heard it before. Lally Pask complained about a cousin in service to Ned Clough, who had heard it before. By dusk the kitchen garden was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 3,
+   "edition": 2,
+   "id": "m09-c03-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Nobody at the lane to the common had a good word for the weather. Nobody at the hay barn had a good word for the weather. Nobody at the school yard had a good word for the weather."
+  },
+  {
+   "chapter": 3,
+   "edition": 2,
+   "id": "m09-c03-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Jem Ottery patched a jug of buttermilk and set it on the kitchen garden for Jem Ottery. The mist came over the chapel steps before the school bell. The vicar's sister fetched a sack of flour down the orchard wall."
+  },
+  {
+   "chapter": 4,
+   "edition": 2,
+   "id": "m09-c04-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The vicar's sister complained about the new schoolmaster to the schoolmaster, who had heard it before. Mrs. Fairweather carried a pair of mended boots down the lane to the common. By the school bell the school yard was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 4,
+   "edition": 2,
+   "id": "m09-c04-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The smith's forge fire burned all night when the new axles were made, and the glow lit the granary wall."
+  },
+  {
+   "chapter": 4,
+   "edition": 2,
+   "id": "m09-c04-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The hail came over the hay barn before the school bell. By milking the orchard wall was empty and the dogs were asleep. Ned Clough scrubbed a basket of eggs down the hay barn."
+  },
+  {
+   "chapter": 4,
+   "edition": 2,
+   "id": "m09-c04-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Jem Ottery complained about the chapel roof to Mrs. Fairweather, who had heard it before. Ned Clough delivered a pair of mended boots and set it on the dairy for the vicar's sister. Nobody at the chapel steps had a good word for the weather."
+  },
+  {
+   "chapter": 4,
+   "edition": 2,
+   "id": "m09-c04-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Nobody at the school yard had a good word for the weather. The wind came over the chapel steps before dinner. Ned Clough complained about the new schoolmaster to Mrs. Fairweather, who had heard it before."
+  },
+  {
+   "chapter": 5,
+   "edition": 2,
+   "id": "m09-c05-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The hail came over the dairy before dusk. Jem Ottery complained about the cattle fair to the vicar's sister, who had heard it before. The frost came over the kitchen garden before dinner."
+  },
+  {
+   "chapter": 5,
+   "edition": 2,
+   "id": "m09-c05-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Lally Pask complained about a cousin in service to Aunt Dorrit, who had heard it before. The mist came over the hay barn before milking. By dinner the orchard wall was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 5,
+   "edition": 2,
+   "id": "m09-c05-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Aunt Dorrit scrubbed a basket of eggs down the school yard. The wind came over the school yard before evensong. The mist came over the dairy before milking."
+  },
+  {
+   "chapter": 5,
+   "edition": 2,
+   "id": "m09-c05-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Nobody at the chapel steps had a good word for the weather. By milking the hay barn was empty and the dogs were asleep. By milking the dairy was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 5,
+   "edition": 2,
+   "id": "m09-c05-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Jem Ottery fetched a basket of eggs down the school yard. The schoolmaster scrubbed a basket of eggs and set it on the chapel steps for the vicar's sister. The mist came over the dairy before evensong."
+  },
+  {
+   "chapter": 6,
+   "edition": 2,
+   "id": "m09-c06-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Lally Pask patched a sack of flour and set it on the dairy for Lally Pask. The mist came over the hay barn before the school bell. Mrs. Fairweather carried a sack of flour down the school yard."
+  },
+  {
+   "chapter": 6,
+   "edition": 2,
+   "id": "m09-c06-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "Mrs. Fairweather complained about a cousin in service to Lally Pask, who had heard it before. Ned Clough scrubbed a pair of mended boots and set it on the dairy for the schoolmaster. The schoolmaster carried a pair of mended boots and set it on the orchard wall for Aunt Dorrit."
+  },
+  {
+   "chapter": 6,
+   "edition": 2,
+   "id": "m09-c06-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Ned Clough complained about the cattle fair to the schoolmaster, who had heard it before. By dinner the orchard wall was empty and the dogs were asleep. Ned Clough complained about the new schoolmaster to the vicar's sister, who had heard it before."
+  },
+  {
+   "chapter": 6,
+   "edition": 2,
+   "id": "m09-c06-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Jem Ottery complained about the price of hay to Mrs. Fairweather, who had heard it before. Ned Clough scrubbed a basket of eggs and set it on the dairy for the schoolmaster. By the school bell the dairy was empty and the dogs were asleep."
+  },
+  {
+   "chapter": 6,
+   "edition": 2,
+   "id": "m09-c06-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Ned Clough scrubbed a sack of flour down the hay barn. The schoolmaster delivered a jug of buttermilk and set it on the chapel steps for Mrs. Fairweather. The wind came over the orchard wall before the school bell."
+  },
+  {
+   "chapter": 7,
+   "edition": 2,
+   "id": "m09-c07-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "Ned Clough complained about the chapel roof to Jem Ottery, who had heard it before. Nobody at the orchard wall had a good word for the weather. Mrs. Fairweather patched a jug of buttermilk and set it on the school yard for Mrs. Fairweather."
+  },
+  {
+   "chapter": 7,
+   "edition": 2,
+   "id": "m09-c07-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The schoolmaster scrubbed a jug of buttermilk and set it on the dairy for Lally Pask. The schoolmaster complained about the harvest supper to Lally Pask, who had heard it before. Nobody at the lane to the common had a good word for the weather."
+  },
+  {
+   "chapter": 7,
+   "edition": 2,
+   "id": "m09-c07-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "Nobody at the school yard had a good word for the weather. By dusk the school yard was empty and the dogs were asleep. Nobody at the kitchen garden had a good word for the weather."
+  },
+  {
+   "chapter": 7,
+   "edition": 2,
+   "id": "m09-c07-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "The frost came over the dairy before evensong. Lally Pask patched a pail of milk and set it on the dairy for the vicar's sister. The wind came over the chapel steps before evensong."
+  },
+  {
+   "chapter": 7,
+   "edition": 2,
+   "id": "m09-c07-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "The hail came over the lane to the common before dinner. By evensong the kitchen garden was empty and the dogs were asleep. The vicar's sister fetched a jug of buttermilk and set it on the kitchen garden for the vicar's sister."
+  },
+  {
+   "chapter": 8,
+   "edition": 2,
+   "id": "m09-c08-p1",
+   "kind": "prose",
+   "ord": 1,
+   "text": "The vicar's sister complained about the harvest supper to the schoolmaster, who had heard it before. Jem Ottery delivered a jug of buttermilk down the chapel steps. Nobody at the orchard wall had a good word for the weather."
+  },
+  {
+   "chapter": 8,
+   "edition": 2,
+   "id": "m09-c08-p2",
+   "kind": "prose",
+   "ord": 2,
+   "text": "The wind came over the dairy before the school bell. The frost came over the hay barn before dinner. The mist came over the dairy before dinner."
+  },
+  {
+   "chapter": 8,
+   "edition": 2,
+   "id": "m09-c08-p3",
+   "kind": "prose",
+   "ord": 3,
+   "text": "The wind came over the kitchen garden before evensong. The rain came over the hay barn before milking. Nobody at the orchard wall had a good word for the weather."
+  },
+  {
+   "chapter": 8,
+   "edition": 2,
+   "id": "m09-c08-p4",
+   "kind": "prose",
+   "ord": 4,
+   "text": "Jem Ottery scrubbed a pail of milk down the kitchen garden. By the school bell the kitchen garden was empty and the dogs were asleep. The hail came over the lane to the common before evensong."
+  },
+  {
+   "chapter": 8,
+   "edition": 2,
+   "id": "m09-c08-p5",
+   "kind": "prose",
+   "ord": 5,
+   "text": "Mrs. Fairweather scrubbed a sack of flour and set it on the kitchen garden for Lally Pask. Lally Pask complained about the chapel roof to the schoolmaster, who had heard it before. The hail came over the hay barn before the school bell."
+  },
+  {
+   "derived_from": [
+    "m09-c02-p3"
+   ],
+   "id": "m09-ds1",
+   "kind": "derived_summary",
+   "text": "Summary of chapter 2 (first draft): the mill fire destroys the granary and the seed corn early in the story."
+  }
+ ],
+ "schema": "lit-r03.fixture.v1",
+ "title": "Passage moved intact vs premise negated",
+ "variant": "B"
+}

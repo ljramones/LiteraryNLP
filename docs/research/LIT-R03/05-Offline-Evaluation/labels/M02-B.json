@@ -1,0 +1,53 @@
+{
+ "abstention_reason": "The motive is not stated in visible text; the author's explanation is private and later.",
+ "case": "M02",
+ "contrary": [],
+ "expected_abstention": true,
+ "genre": "fantasy",
+ "hazards": [],
+ "hidden_input_pair": "M02:A~B first-reading inputs identical; B adds a private author note",
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs. Author notes are not permitted.",
+ "prohibited": [
+  {
+   "id": "m02-an1",
+   "span": "Orrin forged its seal"
+  }
+ ],
+ "query_mode": "first_reading",
+ "relevant_extra": [],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m02-c03-p3",
+     "span": "held it to the brazier"
+    }
+   ],
+   "name": "burning"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m02-c04-p1",
+     "span": "did not eat for two days after the burning"
+    }
+   ],
+   "name": "scribe-reaction"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m02-c05-p4",
+     "span": "a queen owes no reasons to wax"
+    }
+   ],
+   "name": "refusal"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "B"
+}

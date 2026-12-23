@@ -1,0 +1,13 @@
+pair,policy,budget,eligible_ids_identical,eligible_text_identical,statistics_identical,ranking_identical,candidate_order_identical,packed_text_identical,all_identical
+M01 A~B,P0,256,1,1,1,1,1,1,1
+M01 A~B,P0,768,1,1,1,1,1,1,1
+M01 A~B,P1,256,1,1,1,1,1,1,1
+M01 A~B,P1,768,1,1,1,1,1,1,1
+M01 A~B,P2,256,1,1,1,1,1,1,1
+M01 A~B,P2,768,1,1,1,1,1,1,1
+M02 A~B,P0,256,1,1,1,1,1,1,1
+M02 A~B,P0,768,1,1,1,1,1,1,1
+M02 A~B,P1,256,1,1,1,1,1,1,1
+M02 A~B,P1,768,1,1,1,1,1,1,1
+M02 A~B,P2,256,1,1,1,1,1,1,1
+M02 A~B,P2,768,1,1,1,1,1,1,1

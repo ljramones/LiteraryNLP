@@ -1,0 +1,38 @@
+{
+  "schema": "lit-r03.retrieval-config.v1",
+  "budgets_words": [256, 768],
+  "word_definition": "Python str.split() on the passage text: whitespace-delimited words. These are word budgets, not model tokens.",
+  "evidence_unit": "one record (paragraph or report), always whole; never truncated",
+  "packing": "Common to all policies. Each policy emits an ordered candidate list of record ids. The packer walks the list, skips ids already admitted, admits a record if its words fit in the remaining evidence budget, and stops at the first record that does not fit (prefix semantics, mirroring LiteraryNLP BurrToken EvidencePackets OVER_BUDGET/AFTER_CUTOFF).",
+  "rendering": "Fixed instructions, then admitted evidence in canonical document order (chapter, ord, then day, then id) as '[id | kind] text' blocks joined by a blank line, then the current text block, then the question. Records without a chapter (notes, reports) carry chapter 0 and therefore sort first and count as oldest for recency; this is a declared simplification.",
+  "fixed_instructions": "Read only the passages below. They were selected under the scope stated in the receipt. Cite passage ids for every claim. If the passages do not settle the question, say so and say what is missing.",
+  "tokenizer": {
+    "lowercase": true,
+    "apostrophe_variants": ["\u2019"],
+    "possessive_pattern": "'s\\b",
+    "strip_characters": ["'"],
+    "token_pattern": "[a-z0-9]+",
+    "stemming": false,
+    "stopwords": ["a", "about", "after", "an", "and", "are", "as", "at", "be", "been", "before", "but", "by", "did", "do", "does", "for", "from", "had", "has", "have", "he", "her", "his", "how", "i", "if", "in", "into", "is", "it", "its", "of", "on", "or", "she", "so", "that", "the", "their", "them", "then", "there", "they", "this", "to", "was", "were", "what", "when", "where", "which", "who", "whom", "whose", "why", "will", "with", "would", "you", "your"]
+  },
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "idf": "ln(1 + (N - n + 0.5) / (n + 0.5))",
+    "query_terms": "unique non-stopword tokens of the question text only",
+    "statistics_scope": "the admissible evidence pool of this query only (N, n, avgdl)",
+    "score_rounding": "scores compared after rounding to 9 decimal places",
+    "tie_break": "higher score first; then canonical document order ascending (chapter, ord, day, id)",
+    "candidates": "records with score > 0"
+  },
+  "policies": {
+    "P0": "All admissible records, most recent first (canonical document order descending).",
+    "P1": "BM25 candidates (score > 0) in rank order. No backfill.",
+    "P2": "(1) Recency segment: most recent admissible records, newest first, while their cumulative words stay within floor(0.25 x budget); stop at the first that would exceed it. (2) For each BM25 candidate in rank order: the candidate, then its immediately preceding admissible record in the same chapter, then its immediately following admissible record in the same chapter (records without a chapter have no neighbours). (3) Backfill: every remaining admissible record, most recent first. Ids already listed are skipped. The common prefix packer then applies."
+  },
+  "receipt_signals": {
+    "query_terms_covered": "distinct query terms present in the admitted evidence",
+    "no_lexical_match": "true when no admissible record contains any query term",
+    "eligible_words_unadmitted": "admissible evidence words not admitted (the gap a whole-work reading would have to report)"
+  }
+}

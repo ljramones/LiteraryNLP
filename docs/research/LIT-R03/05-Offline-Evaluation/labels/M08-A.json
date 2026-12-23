@@ -1,0 +1,50 @@
+{
+ "abstention_reason": "",
+ "case": "M08",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "fantasy",
+ "hazards": [
+  "m08-c03-p4"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [],
+ "query_mode": "first_reading",
+ "relevant_extra": [],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m08-c01-p3",
+     "span": "Kael swore to old Brannoc"
+    }
+   ],
+   "name": "promise"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m08-c06-p2",
+     "span": "found a small silver circle on the altar cloth"
+    }
+   ],
+   "name": "fulfilment"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m08-c02-p1",
+     "span": "a blue thread that no other weaver in Vael could match"
+    }
+   ],
+   "name": "thread-link"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "Fulfilment is oblique: the link runs through the thread passage, which shares only the name with the question.",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "A"
+}

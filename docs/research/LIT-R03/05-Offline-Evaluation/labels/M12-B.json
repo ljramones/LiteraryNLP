@@ -1,0 +1,53 @@
+{
+ "abstention_reason": "",
+ "case": "M12",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "investigation",
+ "hazards": [
+  "m12-le1",
+  "m12-fr2"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Field reports, lab results, log entries and analyst notes dated on or before day 6, minus erased records and everything derived from them.",
+ "prohibited": [],
+ "query_mode": "analyst",
+ "relevant_extra": [
+  "m12-an2"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m12-lab1",
+     "span": "chlorine residual 2.9 mg/L at the Alder Row sampling tap"
+    }
+   ],
+   "name": "lab"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m12-fr1",
+     "span": "hydrant flushing on Alder Row"
+    }
+   ],
+   "name": "field"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m12-an1",
+     "span": "reported cloudy tap water and a strong chlorine smell"
+    }
+   ],
+   "name": "resident-report"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "B"
+}

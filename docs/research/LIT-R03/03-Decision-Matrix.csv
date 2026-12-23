@@ -1,0 +1,109 @@
+option_id,option,axis,rating,assessment,evidence_class,source_ids
+O1,No extra memory infrastructure (prose window + existing journal),local_offline_operation,good,Already JDK-only and local,source trace,L01;L03
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],local_offline_operation,good,Stdlib/JDK only; no services; R03 harness ran offline,R03 run,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],local_offline_operation,good,In-process JDK library,source trace,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",local_offline_operation,partial,Local daemon or library possible; embedder default is a localhost Ollama server; NPX path downloads a jar,source trace,SP33;SP05
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",local_offline_operation,partial,As O4; plus background consolidation and decay threads,source trace,SP33
+O6,Hindsight 1.4.1,local_offline_operation,partial,Local embeddings and reranker; LLM provider default openai; embedded Postgres binary acquisition untraced,source trace,H04
+O7,Graphiti 1.0.1,local_offline_operation,poor,"Needs graph DB, LLM and embedder; PostHog telemetry on by default",source trace,G01;G04
+O8,Mem0 2.2.1,local_offline_operation,poor,Defaults openai LLM+embedder and Qdrant; PostHog on by default,source trace,ME01;ME03
+O9,Letta (archived V1 / letta-code),local_offline_operation,poor,Agent server with provider LLM; V1 archived,source trace,LE01
+O1,No extra memory infrastructure (prose window + existing journal),live_inference_required,good,None beyond the reading call itself,source trace,L03
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],live_inference_required,good,None; lexical ranking only,R03 run,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],live_inference_required,good,None,source trace,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",live_inference_required,partial,None in KEYWORD_ONLY with consolidation off; otherwise embedder; LLM for merge/reflect,source trace,SP23;SP33
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",live_inference_required,poor,Embedder by default; LLM for consolidation verdicts and reflect,source trace,SP23
+O6,Hindsight 1.4.1,live_inference_required,poor,LLM fact extraction on retain,source trace,H01;H04
+O7,Graphiti 1.0.1,live_inference_required,poor,LLM entity/edge extraction and contradiction detection,source trace,G02
+O8,Mem0 2.2.1,live_inference_required,poor,One LLM call per add with infer=True,source trace,ME01
+O9,Letta (archived V1 / letta-code),live_inference_required,poor,Agent LLM decides memory edits,source trace,LE02
+O1,No extra memory infrastructure (prose window + existing journal),determinism_and_replay,good,Deterministic windows; run receipts exist,source trace,L03
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],determinism_and_replay,good,144/144 packets byte-identical on clean replay and under two record-order permutations,R03 run,X01;X04
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],determinism_and_replay,good,Deterministic given analyzer and index; rebuild per projection,derivation,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",determinism_and_replay,unknown,Plausible only with OBSERVE+SIMILARITY+fixed replayTimestamp+separate runtimes; needs the runtime test,derivation,SP12;SP14
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",determinism_and_replay,poor,LEARN default mutates on read; wall-clock IOR and decay; in-memory habituation lost on restart,source trace,SP11;SP12;SP14;SP15
+O6,Hindsight 1.4.1,determinism_and_replay,poor,LLM extraction; late worker writes admitted in code,source trace,H03
+O7,Graphiti 1.0.1,determinism_and_replay,poor,LLM extraction and invalidation,source trace,G02
+O8,Mem0 2.2.1,determinism_and_replay,poor,LLM extraction,source trace,ME01
+O9,Letta (archived V1 / letta-code),determinism_and_replay,poor,Agent self-edits,source trace,LE02
+O1,No extra memory infrastructure (prose window + existing journal),read_side_effects,good,None,source trace,L03
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],read_side_effects,good,None by construction,R03 run,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],read_side_effects,good,None,source trace,LU03
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",read_side_effects,partial,OBSERVE avoids most; ASSOCIATIVE path records history regardless of mode (avoid it),source trace + upstream test,SP12;SP29
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",read_side_effects,poor,"LEARN: async listeners, recall history, LTP strength, Hebbian edges, habituation",source trace,SP12;SP16;SP17
+O6,Hindsight 1.4.1,read_side_effects,unknown,None traced in recall,source trace,H02
+O7,Graphiti 1.0.1,read_side_effects,unknown,None traced,source trace,G01
+O8,Mem0 2.2.1,read_side_effects,unknown,None traced,source trace,ME01
+O9,Letta (archived V1 / letta-code),read_side_effects,poor,Agent may write memory during any turn,source trace,LE02
+O1,No extra memory infrastructure (prose window + existing journal),scope_before_statistics,good,Projection fixed before reading; no corpus statistics,source trace,L03
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],scope_before_statistics,good,Statistics from the admissible pool only; hidden-input pairs identical on all six digests (12/12) and never-existed controls identical (12/12),R03 run,X01;X02
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],scope_before_statistics,partial,"Good only with one index per projection; filters do not scope collection or term statistics, deletions counted until merge",source trace + derivation,LU02;LU03;LU04
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",scope_before_statistics,poor,BM25 per partition with raw-score merge and no filter in search,source trace,SP30
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",scope_before_statistics,poor,As O4; shared recall pathway state across namespaces,source trace,SP18;SP30
+O6,Hindsight 1.4.1,scope_before_statistics,partial,Bank-scoped; Postgres ts_rank_cd has no corpus IDF; GIN may be bank-agnostic,source trace,H04
+O7,Graphiti 1.0.1,scope_before_statistics,unknown,group_id scoping; statistics path not traced,source trace,G01
+O8,Mem0 2.2.1,scope_before_statistics,unknown,user/agent/run filters; vector store statistics not traced,source trace,ME01
+O9,Letta (archived V1 / letta-code),scope_before_statistics,unknown,Not traced,unknown,LE01
+O1,No extra memory infrastructure (prose window + existing journal),revision_and_correction,good,Journal + Ledger already model revisions and decisions,source trace,L01;L03
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],revision_and_correction,partial,Edition-scoped rebuild handles moves and negations (M09); paraphrased closed topics are missed by lexical retrieval (M11 0/12) so decisions must come from a topic-keyed ledger lookup,R03 run,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],revision_and_correction,partial,Same as O2 (retrieval only); ledger supplies decisions,derivation,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",revision_and_correction,poor,No update API; DedupGuard silently ignores same-id writes; CADP newest-wins,source trace,SP20;SP22
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",revision_and_correction,poor,As O4 plus LLM consolidation,source trace,SP20;SP22;SP23
+O6,Hindsight 1.4.1,revision_and_correction,partial,Re-extraction; observations invalidated with sources,source trace,H02;H03
+O7,Graphiti 1.0.1,revision_and_correction,poor,Invalidation by valid_at order conflates correction with change,source trace,G02
+O8,Mem0 2.2.1,revision_and_correction,partial,Explicit update/delete; no automatic update,source trace,ME01
+O9,Letta (archived V1 / letta-code),revision_and_correction,poor,Whole-block LLM rewrite without provenance,source trace,LE02
+O1,No extra memory infrastructure (prose window + existing journal),erasure_completeness,good,JournalStore previewPurge/purge with REFUSE/CASCADE/SUSPEND; ScopedCache.evict,source trace,L03
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],erasure_completeness,good,Erase events cascade through derived_from before indexing; M12-A identical to never-existed control on all six digests,R03 run,X01;X02
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],erasure_completeness,partial,Delete marks only; rebuild-per-projection required,source trace,LU04
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",erasure_completeness,partial,purge removes BM25 and zeroes payload but no derived cascade; retained header fields and listed unreachable copies; fixes unreleased,source trace + upstream test,SP25;SP26;SP27;SP03
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",erasure_completeness,poor,"forget default FLAG keeps bytes, BM25 entry and derivatives",source trace,SP25
+O6,Hindsight 1.4.1,erasure_completeness,partial,delete_document cascades; LLM traces kept unless flagged; late writes possible,source trace,H03;H04
+O7,Graphiti 1.0.1,erasure_completeness,partial,remove_episode deletes single-episode items; multi-episode facts keep text; no un-invalidation,source trace,G03
+O8,Mem0 2.2.1,erasure_completeness,poor,delete() copies previous value into local history db,source trace,ME02
+O9,Letta (archived V1 / letta-code),erasure_completeness,unknown,Not traced,unknown,LE01
+O1,No extra memory infrastructure (prose window + existing journal),provenance_grain,good,Exact spans via QuoteBinder; typed digests,source trace,L01;L03
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],provenance_grain,good,Whole records with stable ids; receipt lists eligible/ranking/admitted digests,R03 run,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],provenance_grain,good,Caller stores ids and spans,derivation,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",provenance_grain,poor,"Turn ranges, not spans",source trace + documentation,SP34
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",provenance_grain,poor,As O4,source trace,SP34
+O6,Hindsight 1.4.1,provenance_grain,partial,Document link and quoted derived unit text; no character spans,source trace,H01;H02
+O7,Graphiti 1.0.1,provenance_grain,partial,Episode references,source trace,G01
+O8,Mem0 2.2.1,provenance_grain,poor,Memory id only,source trace,ME01
+O9,Letta (archived V1 / letta-code),provenance_grain,poor,None,source trace,LE03
+O1,No extra memory infrastructure (prose window + existing journal),java_deployment_fit,good,Existing module,source trace,L01
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],java_deployment_fit,good,A few JDK-only classes in literarynlp-core (proposal),derivation,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],java_deployment_fit,good,Plain JDK library; adds a dependency,source trace,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",java_deployment_fit,poor,JDK 25 preview (StructuredTaskScope) and incubator Vector API flags; native access; module-info only in kernel; not on Maven Central,source trace + derivation,SP05;SP06;SP07;SP04
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",java_deployment_fit,poor,As O4,source trace,SP05
+O6,Hindsight 1.4.1,java_deployment_fit,poor,Python service + Postgres,source trace,H04
+O7,Graphiti 1.0.1,java_deployment_fit,poor,Python + graph DB,source trace,G01
+O8,Mem0 2.2.1,java_deployment_fit,poor,Python + vector DB,source trace,ME01
+O9,Letta (archived V1 / letta-code),java_deployment_fit,poor,TypeScript/Python service,source trace,LE01
+O1,No extra memory infrastructure (prose window + existing journal),license_and_terms,good,Project license,source trace,L01
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],license_and_terms,good,Self-authored,R03 run,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],license_and_terms,good,Apache-2.0,source trace,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",license_and_terms,partial,Apache-2.0 plus NOTICE attribution demand and trademark policy; CLA (counsel),documentation,SP32
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",license_and_terms,partial,As O4,documentation,SP32
+O6,Hindsight 1.4.1,license_and_terms,good,MIT,documentation,H01
+O7,Graphiti 1.0.1,license_and_terms,good,Apache-2.0,documentation,G01
+O8,Mem0 2.2.1,license_and_terms,good,Apache-2.0,documentation,ME01
+O9,Letta (archived V1 / letta-code),license_and_terms,good,Apache-2.0,documentation,LE01
+O1,No extra memory infrastructure (prose window + existing journal),maturity_and_independent_evidence,good,LIT-R01 verified isolation byte-identical across 10 channels,upstream test (R01 run),L04
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],maturity_and_independent_evidence,partial,R03 offline run on 24 invented variants; no reader evaluation yet,R03 run,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],maturity_and_independent_evidence,good,"Mature, widely deployed",documentation,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",maturity_and_independent_evidence,poor,"One beta, 30 stars, 117 open issues, vendor benchmarks; LongMemEval table from 10 queries",documentation,SP01;SP31
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",maturity_and_independent_evidence,poor,As O4,documentation,SP31
+O6,Hindsight 1.4.1,maturity_and_independent_evidence,partial,Popular; vendor paper,documentation,H01;P15
+O7,Graphiti 1.0.1,maturity_and_independent_evidence,partial,Popular; vendor paper (Zep),documentation,G01;P13
+O8,Mem0 2.2.1,maturity_and_independent_evidence,partial,Popular; vendor paper,documentation,ME01;P14
+O9,Letta (archived V1 / letta-code),maturity_and_independent_evidence,poor,V1 archived,documentation,LE01
+O1,No extra memory infrastructure (prose window + existing journal),measured_packet_quality,poor,P0 (recency) as proxy: all premises in 1/24 variants at 256 words and 11/24 at 768; misses the M03 chapter-2 clue at both budgets; 94-99% of evidence words irrelevant,R03 run,X01
+O2,Small deterministic JDK retrieval policy per projection (P2-like + receipts) [RECOMMENDED],measured_packet_quality,partial,P2: all premises 14/24 at 256 words and 21/24 at 768; P1 (pure BM25): 19/24 at both; mandatory qualifiers kept P2 4/4 vs P1 2/4; zero forbidden disclosures in 144 packets; every policy fails M11 (both variants) and M10-B; irrelevant evidence words P2 80-92% vs P1 43-60%,R03 run,X01
+O3,Apache Lucene per-projection index + JDK ledger [STRONGEST ALTERNATIVE],measured_packet_quality,unknown,Same ranking function as P1; not run,derivation,LU01
+O4,"Spector v0.1.0-beta.1/main under strict configuration (OBSERVE+SIMILARITY+KEYWORD_ONLY, separate runtimes)",measured_packet_quality,unknown,Not run,unknown,SP31
+O5,"Spector with defaults (LEARN, COGNITIVE, HYBRID, attach)",measured_packet_quality,unknown,Not run,unknown,SP31
+O6,Hindsight 1.4.1,measured_packet_quality,unknown,Not run,unknown,H02
+O7,Graphiti 1.0.1,measured_packet_quality,unknown,Not run,unknown,G01
+O8,Mem0 2.2.1,measured_packet_quality,unknown,Not run,unknown,ME01
+O9,Letta (archived V1 / letta-code),measured_packet_quality,unknown,Not run,unknown,LE01

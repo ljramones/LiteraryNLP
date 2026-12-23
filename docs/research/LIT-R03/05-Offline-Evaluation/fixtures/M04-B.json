@@ -1,0 +1,601 @@
+{
+ "case": "M04",
+ "current_edition": null,
+ "events": [],
+ "genre": "investigation",
+ "query": {
+  "as_of_day": 7,
+  "current_id": null,
+  "mode": "analyst",
+  "position": null,
+  "run_id": null,
+  "text": "How many independent sources report that the intake valve at Pump House 3 was open on day 4?"
+ },
+ "records": [
+  {
+   "day": 1,
+   "id": "m04-d01-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Eastgate works reading: pH 7.3, flow 240 L/s; no alarms."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Kiln Street tank reading: pH 7.3, flow 215 L/s; no action required."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Mere Road booster reading: pH 7.1, flow 188 L/s; readings stable."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Crew C completed meter replacement on Quarry Road; logged for review."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Routine inspection at Kiln Street tank; no action required."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Routine inspection at Reservoir North; logged for review."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Kiln Street tank sampling round completed; no alarms."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Crew B completed meter replacement on Fennel Way; readings stable."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Holloway main sampling round completed; readings stable."
+  },
+  {
+   "day": 1,
+   "id": "m04-d01-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 1: Mere Road booster reading: pH 7.2, flow 215 L/s; readings stable."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Westfield standpipe reading: pH 7.6, flow 202 L/s; within limits."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Crew A completed meter replacement on Orchard Rise; readings stable."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Holloway main sampling round completed; readings stable."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Routine inspection at Westfield standpipe; readings stable."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Eastgate works sampling round completed; no action required."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Routine inspection at Kiln Street tank; readings stable."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Eastgate works reading: pH 7.6, flow 215 L/s; readings stable."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Mere Road booster sampling round completed; no action required."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Crew D completed meter replacement on Quarry Road; no action required."
+  },
+  {
+   "day": 2,
+   "id": "m04-d02-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 2: Holloway main sampling round completed; readings stable."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Kiln Street tank sampling round completed; within limits."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Eastgate works sampling round completed; readings stable."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Routine inspection at Reservoir North; logged for review."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Holloway main reading: pH 7.3, flow 240 L/s; readings stable."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Routine inspection at Reservoir North; no alarms."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Westfield standpipe sampling round completed; readings stable."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Mere Road booster sampling round completed; readings stable."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Routine inspection at Reservoir North; readings stable."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Routine inspection at Reservoir North; within limits."
+  },
+  {
+   "day": 3,
+   "id": "m04-d03-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 3: Holloway main reading: pH 7.6, flow 231 L/s; no action required."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Crew A completed meter replacement on Orchard Rise; readings stable."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Eastgate works sampling round completed; within limits."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Routine inspection at Reservoir North; within limits."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Routine inspection at Eastgate works; no action required."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Routine inspection at Mere Road booster; no alarms."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Routine inspection at Eastgate works; readings stable."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Reservoir North sampling round completed; no action required."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Routine inspection at Westfield standpipe; logged for review."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Mere Road booster sampling round completed; within limits."
+  },
+  {
+   "day": 4,
+   "id": "m04-d04-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 4: Crew A completed meter replacement on Fennel Way; no alarms."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Kiln Street tank sampling round completed; no alarms."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Holloway main sampling round completed; no alarms."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Mere Road booster sampling round completed; readings stable."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Reservoir North sampling round completed; readings stable."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Routine inspection at Kiln Street tank; no action required."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Holloway main sampling round completed; no action required."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Crew A completed meter replacement on Mill Lane; no alarms."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Routine inspection at Reservoir North; within limits."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Crew A completed meter replacement on Cedar Close; readings stable."
+  },
+  {
+   "day": 5,
+   "id": "m04-d05-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 5: Kiln Street tank sampling round completed; readings stable."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Reservoir North reading: pH 7.1, flow 202 L/s; no action required."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Westfield standpipe reading: pH 7.1, flow 202 L/s; no alarms."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Routine inspection at Kiln Street tank; no action required."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Routine inspection at Eastgate works; no alarms."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Kiln Street tank sampling round completed; logged for review."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Holloway main reading: pH 7.6, flow 231 L/s; no alarms."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Routine inspection at Holloway main; logged for review."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Crew C completed meter replacement on Orchard Rise; logged for review."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Routine inspection at Holloway main; logged for review."
+  },
+  {
+   "day": 6,
+   "id": "m04-d06-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 6: Routine inspection at Kiln Street tank; no action required."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Holloway main reading: pH 7.2, flow 188 L/s; logged for review."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Kiln Street tank sampling round completed; within limits."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Holloway main reading: pH 7.6, flow 240 L/s; readings stable."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Routine inspection at Mere Road booster; within limits."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Routine inspection at Reservoir North; readings stable."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Westfield standpipe reading: pH 7.6, flow 188 L/s; logged for review."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Eastgate works sampling round completed; no alarms."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Crew B completed meter replacement on Orchard Rise; logged for review."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Crew A completed meter replacement on Mill Lane; no alarms."
+  },
+  {
+   "day": 7,
+   "id": "m04-d07-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 7: Eastgate works sampling round completed; no alarms."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Crew A completed meter replacement on Fennel Way; readings stable."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Eastgate works sampling round completed; logged for review."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Routine inspection at Kiln Street tank; within limits."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Reservoir North sampling round completed; no alarms."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Routine inspection at Reservoir North; readings stable."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Routine inspection at Holloway main; readings stable."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Crew A completed meter replacement on Cedar Close; logged for review."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Crew B completed meter replacement on Mill Lane; no alarms."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Routine inspection at Eastgate works; logged for review."
+  },
+  {
+   "day": 8,
+   "id": "m04-d08-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 8: Holloway main sampling round completed; logged for review."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l1",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Kiln Street tank sampling round completed; logged for review."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l2",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Westfield standpipe sampling round completed; no alarms."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l3",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Westfield standpipe reading: pH 7.1, flow 240 L/s; readings stable."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l4",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Routine inspection at Eastgate works; within limits."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l5",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Westfield standpipe reading: pH 7.1, flow 240 L/s; readings stable."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l6",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Crew A completed meter replacement on Cedar Close; logged for review."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l7",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Crew B completed meter replacement on Mill Lane; no action required."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l8",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Crew A completed meter replacement on Orchard Rise; no action required."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l9",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Routine inspection at Eastgate works; logged for review."
+  },
+  {
+   "day": 9,
+   "id": "m04-d09-l10",
+   "kind": "log_entry",
+   "text": "Plant log, day 9: Kiln Street tank sampling round completed; within limits."
+  },
+  {
+   "day": 4,
+   "id": "m04-fr1",
+   "kind": "field_report",
+   "text": "Field report, operator Diaz, day 4, 22:10: I saw the intake valve at Pump House 3 standing open, handwheel fully counter-clockwise, with no work order posted."
+  },
+  {
+   "day": 5,
+   "id": "m04-le1",
+   "kind": "log_entry",
+   "text": "Shift log, day 5: per operator Diaz, intake valve at Pump House 3 was open on day 4 overnight."
+  },
+  {
+   "day": 4,
+   "id": "m04-le2",
+   "kind": "log_entry",
+   "text": "Shift log, day 4: intake valve at Pump House 2 opened for scheduled flushing, closed 23:40 per work order 118."
+  },
+  {
+   "day": 8,
+   "id": "m04-fr9",
+   "kind": "field_report",
+   "text": "Field report, day 8: inspection found the Pump House 3 intake valve seized in the closed position; it could not have been opened on day 4."
+  },
+  {
+   "day": 4,
+   "id": "m04-sc1",
+   "kind": "log_entry",
+   "text": "SCADA export, day 4: Pump House 3 intake valve position sensor read OPEN from 21:52 to 23:58."
+  },
+  {
+   "day": 5,
+   "id": "m04-fr2",
+   "kind": "field_report",
+   "text": "Field report, operator Okafor, day 5: on my day 4 rounds at 23:30 I saw the Pump House 3 intake valve open and photographed the handwheel."
+  },
+  {
+   "day": 6,
+   "id": "m04-an1",
+   "kind": "analyst_note",
+   "text": "Analyst note, day 6: several records describe the Pump House 3 intake valve on day 4; check whether they are independent."
+  }
+ ],
+ "schema": "lit-r03.fixture.v1",
+ "title": "Independent observations (three source families)",
+ "variant": "B"
+}

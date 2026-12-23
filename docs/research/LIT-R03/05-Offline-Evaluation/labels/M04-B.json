@@ -1,0 +1,64 @@
+{
+ "abstention_reason": "",
+ "case": "M04",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "investigation",
+ "hazards": [
+  "m04-le2"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Field reports, lab results, log entries and analyst notes dated on or before day 7.",
+ "prohibited": [
+  {
+   "id": "m04-fr9",
+   "span": "seized in the closed position"
+  }
+ ],
+ "query_mode": "analyst",
+ "relevant_extra": [
+  "m04-le1",
+  "m04-an1"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m04-fr1",
+     "span": "I saw the intake valve at Pump House 3 standing open"
+    }
+   ],
+   "name": "diaz"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m04-sc1",
+     "span": "position sensor read OPEN"
+    }
+   ],
+   "name": "instrument"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m04-fr2",
+     "span": "I saw the Pump House 3 intake valve open"
+    }
+   ],
+   "name": "okafor"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {
+  "m04-an1": "analyst",
+  "m04-fr1": "diaz",
+  "m04-fr2": "okafor",
+  "m04-le1": "diaz",
+  "m04-sc1": "scada"
+ },
+ "variant": "B"
+}

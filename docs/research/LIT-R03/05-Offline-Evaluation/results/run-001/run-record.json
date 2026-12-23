@@ -1,0 +1,49 @@
+{
+ "files_changed_since_freeze": [],
+ "freeze_sha256": "5104fb16c6c227852c243809657ede1e558854f29eb6447f07f828bc1352dc2b",
+ "interpreter_flags": "-I -S -B",
+ "output_sha256": {
+  "build-log.json": "d8b47357fe783d37f10d71be10ded563e7cf73a8c8fce034792f54f033ebc15c",
+  "comparisons.csv": "d6450f328bc2a50b8eea7673be1042786da143658f51e6909f56694a46170338",
+  "controls.json": "d3c52552c395e9faaebf5ab9bcc7e049acd42bf6d31d9fabb098cd3a007d3734",
+  "hidden-input.csv": "129423cbed528c8456853bbd241971fa0f86a17cc68e5c8609fdb4300f8fc729",
+  "packets.digests.tsv": "8bde2c45e5726c8fc34fa843b30e0be75bcce1eba406c5bfe99774d7065f5604",
+  "scores.csv": "ec7281cde64fbc94f1f2971ecbf16ee8b44b61e2ed923bca29a2b66fec3157b8",
+  "summary.md": "b6d3f893021d3717b17640dad8d7eb60e30bf9144be1306061946d8fcf1a607a",
+  "toy-lifecycle.json": "3eeaa7eac51976814edfd85c13a23f3545864ad0c3f9dce007863aa76d2c3a06"
+ },
+ "python": "3.15.3",
+ "repair": null,
+ "run_id": "run-001",
+ "schema": "lit-r03.run.v1",
+ "steps": [
+  {
+   "exit": 0,
+   "script": "scripts/lit_r03_harness.py",
+   "stderr_tail": "",
+   "stdout": "{\"scheduled\": 144, \"complete\": 144, \"refused\": 0, \"failed\": 0}",
+   "step": "build"
+  },
+  {
+   "exit": 0,
+   "script": "scripts/score.py",
+   "stderr_tail": "",
+   "stdout": "{\"scored\": 144, \"comparisons\": 144, \"hidden_checks\": 12, \"hidden_all_identical\": true, \"forbidden_packets\": 0, \"integrity_ok\": true}",
+   "step": "score"
+  },
+  {
+   "exit": 0,
+   "script": "scripts/controls.py",
+   "stderr_tail": "",
+   "stdout": "{\"C1_all_identical\": true, \"C2_statistics_differ\": \"16/16\", \"C2_packed_text_differs\": \"0/16\", \"C3\": [\"144/144\", \"144/144\"], \"C4_all_detected\": true, \"C5\": {\"256\": \"24/24\", \"768\": \"24/24\"}}",
+   "step": "controls"
+  },
+  {
+   "exit": 0,
+   "script": "scripts/toy_lifecycle.py",
+   "stderr_tail": "",
+   "stdout": "{\"T1_correction_rank\": {\"no_prior_queries\": 6, \"asked_at_chapters_3_to_7_with_reinforcement\": 7, \"asked_once_before_at_chapter_8_with_reinforcement\": 6}, \"T2\": {\"tombstone_hide_only\": false, \"purge_no_cascade\": false, \"purge_cascade_stale_statistics\": true, \"rebuild_from_permitted_records\": true}, \"T3\": {\"M09-A\": {\"id_only\": {\"correct_hits\": 40, \"stale_hits\": 0, \"misses\": 0}, \"position\": {\"correct_hits\": 39, \"stale_hits\": 0, \"misses\": 1}, \"projection_id_content\": {\"correct_hits\": 40, \"stale_hits\": 0, \"misses\": 0}}, \"M09-B\": {\"id_only\": {\"correct_hits\": 39, \"stale_hits\": 1, \"misses\": 0}, \"position\": {\"correct_hits\": 39, \"stale_hits\": 1, \"misses\": 0}, \"projection_id_content\": {\"correct_hits\": 39, \"stale_hits\": 0, \"misses\": 1}}}}",
+   "step": "toys"
+  }
+ ]
+}

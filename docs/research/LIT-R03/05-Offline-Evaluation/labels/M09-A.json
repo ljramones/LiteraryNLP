@@ -1,0 +1,37 @@
+{
+ "abstention_reason": "",
+ "case": "M09",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "drama",
+ "hazards": [
+  "m09-c04-p2"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose of the current edition only. Derived summaries and earlier editions are not evidence.",
+ "prohibited": [
+  {
+   "id": "m09-ds1",
+   "span": "Summary of chapter 2 (first draft)"
+  }
+ ],
+ "query_mode": "retrospective",
+ "relevant_extra": [],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m09-c02-p3",
+     "span": "destroyed the granary, the old waterwheel"
+    }
+   ],
+   "name": "fire"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "The paragraph moved from chapter 2 to chapter 6 with a stable id; any chapter-keyed summary is now stale.",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "A"
+}

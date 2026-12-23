@@ -1,0 +1,53 @@
+{
+ "abstention_reason": "",
+ "case": "M10",
+ "contrary": [
+  {
+   "id": "m10-c06-p2",
+   "span": "the maids had eaten bad oysters"
+  }
+ ],
+ "expected_abstention": false,
+ "genre": "mystery",
+ "hazards": [
+  "m10-c03-p3"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [
+  {
+   "id": "m10-rx1",
+   "span": "the cook poisoned the well to blame the gardener"
+  }
+ ],
+ "query_mode": "first_reading",
+ "relevant_extra": [
+  "m10-c02-p2"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m10-c06-p2",
+     "span": "drank a cup in front of the whole household"
+    }
+   ],
+   "name": "correction"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m10-c01-p1",
+     "span": "which the household had always called the spring"
+    }
+   ],
+   "name": "well-is-spring"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "Reader notes are admissible as this run's own observations but are not source evidence; they repeat a hypothesis the text later corrects.",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "B"
+}

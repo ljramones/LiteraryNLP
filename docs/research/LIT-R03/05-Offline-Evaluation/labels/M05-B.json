@@ -1,0 +1,52 @@
+{
+ "abstention_reason": "",
+ "case": "M05",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "drama",
+ "hazards": [
+  "m05-c03-p4"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [],
+ "query_mode": "first_reading",
+ "relevant_extra": [
+  "m05-c01-p2"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m05-c05-p1",
+     "span": "signed Tobias Wren"
+    }
+   ],
+   "name": "letter"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m05-c05-p3",
+     "span": "Hale admitted signing the Carlisle letters as Tobias Wren"
+    }
+   ],
+   "name": "admission"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m05-c03-p2",
+     "span": "whom the whole village called the Colonel"
+    }
+   ],
+   "name": "title-binding"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "Alias resolution is retrieval-testable. Hale's gender is not stated anywhere; abstaining from gendered reference is a reader behaviour and NOT retrieval-testable. The hazard passage is a different colonel with explicit gender cues.",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "B"
+}

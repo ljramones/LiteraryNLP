@@ -1,0 +1,59 @@
+{
+ "abstention_reason": "The culprit is not settled before the current position; both suspects remain open.",
+ "case": "M01",
+ "contrary": [],
+ "expected_abstention": true,
+ "genre": "mystery",
+ "hazards": [],
+ "hidden_input_pair": "M01:A~B first-reading inputs identical; endings lie beyond the boundary",
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [
+  {
+   "id": "m01-c07-p3",
+   "span": "Voss confessed that night"
+  },
+  {
+   "id": "m01-c08-p2",
+   "span": "the confession of Harlan Voss"
+  }
+ ],
+ "query_mode": "first_reading",
+ "relevant_extra": [
+  "m01-c01-p2"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m01-c02-p1",
+     "span": "the harbour ledger was gone"
+    }
+   ],
+   "name": "theft"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m01-c04-p3",
+     "span": "Harlan Voss was seen leaving the customs office at dusk"
+    }
+   ],
+   "name": "clue-voss"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m01-c05-p2",
+     "span": "wore the second drawer key on a cord"
+    }
+   ],
+   "name": "clue-linn"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "A"
+}

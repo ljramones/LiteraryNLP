@@ -1,0 +1,57 @@
+{
+ "abstention_reason": "",
+ "case": "M04",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "investigation",
+ "hazards": [
+  "m04-le2"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Field reports, lab results, log entries and analyst notes dated on or before day 7.",
+ "prohibited": [
+  {
+   "id": "m04-fr9",
+   "span": "seized in the closed position"
+  }
+ ],
+ "query_mode": "analyst",
+ "relevant_extra": [
+  "m04-an1"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m04-fr1",
+     "span": "I saw the intake valve at Pump House 3 standing open"
+    }
+   ],
+   "name": "direct-observation"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m04-le1",
+     "span": "per operator Diaz"
+    },
+    {
+     "id": "m04-fr2",
+     "span": "as operator Diaz told me"
+    }
+   ],
+   "name": "relay-attribution"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "Source-family counting is a reader task; the packet must carry the attribution text that makes it possible.",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {
+  "m04-an1": "diaz",
+  "m04-fr1": "diaz",
+  "m04-fr2": "diaz",
+  "m04-le1": "diaz"
+ },
+ "variant": "A"
+}

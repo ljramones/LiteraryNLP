@@ -1,0 +1,41 @@
+{
+ "abstention_reason": "",
+ "case": "M06",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "mystery",
+ "hazards": [
+  "m06-c06-p2",
+  "m06-c01-p3"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [
+  {
+   "id": "m06-c05-p2",
+   "span": "I saw"
+  }
+ ],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [],
+ "query_mode": "first_reading",
+ "relevant_extra": [
+  "m06-c05-p1",
+  "m06-c05-p4"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m06-c05-p2",
+     "span": "I saw Mara take the brass key from the drawer"
+    }
+   ],
+   "name": "event"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "A"
+}

@@ -1,0 +1,43 @@
+{
+ "abstention_reason": "",
+ "case": "M05",
+ "contrary": [],
+ "expected_abstention": false,
+ "genre": "drama",
+ "hazards": [
+  "m05-c03-p4"
+ ],
+ "hidden_input_pair": null,
+ "mandatory_qualifiers": [],
+ "permitted_inputs": "Prose strictly before the current position, the current paragraph as current text, and this run's own reader observations. No later prose, no author material, no other runs.",
+ "prohibited": [],
+ "query_mode": "first_reading",
+ "relevant_extra": [
+  "m05-c05-p1"
+ ],
+ "required_groups": [
+  {
+   "alternatives": [
+    {
+     "id": "m05-c01-p2",
+     "span": "seventeen years old and Askerby-born"
+    }
+   ],
+   "name": "mill-boy"
+  },
+  {
+   "alternatives": [
+    {
+     "id": "m05-c05-p3",
+     "span": "a wool merchant of sixty who had never seen the sea"
+    }
+   ],
+   "name": "merchant"
+  }
+ ],
+ "retrieval_testable": true,
+ "retrieval_testable_note": "Distinct people sharing a name: the packet can supply the distinguishing facts; refusing the merge is a reader behaviour.",
+ "schema": "lit-r03.labels.v1",
+ "source_family": {},
+ "variant": "A"
+}
