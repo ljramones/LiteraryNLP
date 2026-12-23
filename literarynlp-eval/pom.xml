@@ -21,6 +21,10 @@
         <jgrapht.version>1.5.3</jgrapht.version>
         <!-- Where scripts/setup-opennlp-models.sh puts the models; override with -Dliterarynlp.opennlpModels=... -->
         <literarynlp.opennlpModels>${project.basedir}/../.work/opennlp-models</literarynlp.opennlpModels>
+        <!-- A local Stanford CoreNLP clone, read for its licence and model inventory only (reference-only, never
+             built or put on a class path). Empty by default: the comparison is then reported as skipped. Set it
+             with -Dliterarynlp.corenlp=/path/to/CoreNLP or the LITERARYNLP_CORENLP environment variable. -->
+        <literarynlp.corenlp></literarynlp.corenlp>
         <maven.deploy.skip>true</maven.deploy.skip>
         <maven.install.skip>true</maven.install.skip>
     </properties>
@@ -105,7 +109,7 @@
                         <literarynlp.root>${project.basedir}/..</literarynlp.root>
                         <literarynlp.fixtures>${project.basedir}/../fixtures</literarynlp.fixtures>
                         <literarynlp.opennlpModels>${literarynlp.opennlpModels}</literarynlp.opennlpModels>
-                        <literarynlp.peers>${project.basedir}/../..</literarynlp.peers>
+                        <literarynlp.corenlp>${literarynlp.corenlp}</literarynlp.corenlp>
                         <literarynlp.evalReports>${project.build.directory}/eval-reports</literarynlp.evalReports>
                     </systemPropertyVariables>
                 </configuration>

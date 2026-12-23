@@ -53,8 +53,13 @@ public final class EvalSupport {
     }
 
     /** Directory holding the read-only peer clones (opennlp, languagetool, CoreNLP, ...). */
-    public static Path peers() {
-        return Path.of(System.getProperty("literarynlp.peers", root().resolve("..").toString())).toAbsolutePath().normalize();
+    public static java.util.Optional<Path> corenlpClone() {
+        // LIT-002A: an explicit location, never a fixed position relative to this checkout.
+        String p = System.getProperty("literarynlp.corenlp", "");
+        if (p.isBlank()) {
+            p = System.getenv().getOrDefault("LITERARYNLP_CORENLP", "");
+        }
+        return p.isBlank() ? java.util.Optional.empty() : java.util.Optional.of(Path.of(p).toAbsolutePath().normalize());
     }
 
     /** Segmentation cases of a set ("dev" or "confirmation"). */

@@ -211,7 +211,7 @@ test also asserts that neither tool is on the class path.
 
 ## 7. Stanford CoreNLP: reference only
 
-The local clone (`../CoreNLP`, v4.6.0 plus one commit) is read, never built. Its `LICENSE.txt` is the
+The local clone (`../CoreNLP`, v4.6.0 plus one commit) is read, never built. Since 0.2.0 its location is passed explicitly (`-Dliterarynlp.corenlp=<clone>` or `LITERARYNLP_CORENLP`); without it `CoreNlpReferenceTest` reports a skip, and a configured location that is not a clone fails. Its `LICENSE.txt` is the
 GPL-3 text, its README says "GNU General Public License (v2 or later)", and the Maven Central POM of
 4.6.0 declares GPL-3. A GPL component cannot ship inside the Apache-2.0 core.
 
