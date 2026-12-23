@@ -1,0 +1,176 @@
+{
+  "schema": "literarynlp.canonical-json-vectors.v1",
+  "rules": "literarynlp.canonical-json.v1",
+  "generator": "scripts/contracts/canonical_json_vectors.py (independent Python oracle)",
+  "digestRule": "sha256(b\"literarynlp-digest\" 0x00 domain 0x00 uint64be(len) bytes), wire sha256:<domain>:<hex>",
+  "accept": [
+    {
+      "name": "empty object",
+      "input": "{ }",
+      "canonicalHex": "7b7d",
+      "digest": "sha256:export.v1:9ce747e2dc7dbd12f3f835adcc786d6c5e8046b4c8cfe14880ebd790f23fc018"
+    },
+    {
+      "name": "scalars",
+      "input": "[true, false, null, 0, -1, 9007199254740991, -9007199254740991]",
+      "canonicalHex": "5b747275652c66616c73652c6e756c6c2c302c2d312c393030373139393235343734303939312c2d393030373139393235343734303939315d",
+      "digest": "sha256:export.v1:31313f1ed44b222798801fb0b0ea9c8e1a98931de286d8efae37018ccd449be2"
+    },
+    {
+      "name": "key order by UTF-16 code units",
+      "input": "{\"\ue000\": 1, \"\ud83d\ude00\": 2, \"b\": 3, \"a\": 4, \"B\": 5, \"\": 6}",
+      "canonicalHex": "7b22223a362c2242223a352c2261223a342c2262223a332c22f09f9880223a322c22ee8080223a317d",
+      "digest": "sha256:export.v1:2dfb3d3e1482267aa414b5590ec7bfaa01a93b1c85b41db94999f052fa91e56d"
+    },
+    {
+      "name": "nested and sorted",
+      "input": "{\"z\": {\"y\": [1, {\"b\": 2, \"a\": 1}], \"x\": \"w\"}, \"a\": []}",
+      "canonicalHex": "7b2261223a5b5d2c227a223a7b2278223a2277222c2279223a5b312c7b2261223a312c2262223a327d5d7d7d",
+      "digest": "sha256:export.v1:90c86c00946a156877a58c34a610ea8952e18a9f745e2b77fbe15c8aba31daab"
+    },
+    {
+      "name": "escapes",
+      "input": "{\"s\": \"quote \\\" backslash \\\\ slash \\/ tab \\t nl \\n cr \\r ff \\f bs \\b nul \\u0000 us \\u001F\"}",
+      "canonicalHex": "7b2273223a2271756f7465205c22206261636b736c617368205c5c20736c617368202f20746162205c74206e6c205c6e206372205c72206666205c66206273205c62206e756c205c7530303030207573205c7530303166227d",
+      "digest": "sha256:export.v1:695fe4bb37d08fa4b5f27c0acd93f4199f6d64761e15cce533cc8c7c40f9c84e"
+    },
+    {
+      "name": "raw non-ASCII kept",
+      "input": "{\"t\": \"Rene\\u0301e saw \\ud842\\udfb7\\u5ddd \\u2028 \\u2029 \\u007f caf\\u00e9\"}",
+      "canonicalHex": "7b2274223a2252656e65cc81652073617720f0a0aeb7e5b79d20e280a820e280a9207f20636166c3a9227d",
+      "digest": "sha256:export.v1:3b83fe0ff27e91194e65bd9c97697d72aeb190feb186419eaf5ccd2d3056fc13"
+    },
+    {
+      "name": "prose is not normalised",
+      "input": "[\"e\\u0301\", \"\\u00e9\"]",
+      "canonicalHex": "5b2265cc81222c22c3a9225d",
+      "digest": "sha256:export.v1:7799b79b8501dda287618f6b5fe8f729f06277926f7624076d9da423a103d901"
+    },
+    {
+      "name": "null differs from absent",
+      "input": "{\"present\": null}",
+      "canonicalHex": "7b2270726573656e74223a6e756c6c7d",
+      "digest": "sha256:export.v1:40513931455b386b8c3887dcbb3ae0380daa9076ca7877b78a94a25cb49ace20"
+    },
+    {
+      "name": "emoji and flag",
+      "input": "{\"e\": \"\\ud83d\\udc69\\u200d\\ud83d\\udc67 \\ud83c\\uddef\\ud83c\\uddf5\"}",
+      "canonicalHex": "7b2265223a22f09f91a9e2808df09f91a720f09f87aff09f87b5227d",
+      "digest": "sha256:export.v1:01c539228082a3ae711a362a9e090e2d49639284a8354ec472b7f3c014553837"
+    }
+  ],
+  "reject": [
+    {
+      "name": "duplicate key",
+      "inputHex": "7b2261223a312c2261223a327d"
+    },
+    {
+      "name": "escaped lone high surrogate",
+      "inputHex": "5b225c7564383030225d"
+    },
+    {
+      "name": "escaped lone low surrogate",
+      "inputHex": "5b225c7564633030225d"
+    },
+    {
+      "name": "fraction",
+      "inputHex": "5b312e355d"
+    },
+    {
+      "name": "exponent",
+      "inputHex": "5b3165335d"
+    },
+    {
+      "name": "negative zero",
+      "inputHex": "5b2d305d"
+    },
+    {
+      "name": "leading zero",
+      "inputHex": "5b30315d"
+    },
+    {
+      "name": "integer above 2^53-1",
+      "inputHex": "5b393030373139393235343734303939325d"
+    },
+    {
+      "name": "byte-order mark",
+      "inputHex": "efbbbf7b7d"
+    },
+    {
+      "name": "malformed UTF-8",
+      "inputHex": "5b22c328225d"
+    },
+    {
+      "name": "overlong UTF-8",
+      "inputHex": "5b22c0af225d"
+    },
+    {
+      "name": "encoded surrogate in UTF-8",
+      "inputHex": "5b22eda080225d"
+    },
+    {
+      "name": "unescaped control character",
+      "inputHex": "5b22610162225d"
+    },
+    {
+      "name": "trailing comma",
+      "inputHex": "5b312c5d"
+    },
+    {
+      "name": "trailing content",
+      "inputHex": "7b7d207b7d"
+    },
+    {
+      "name": "single quotes",
+      "inputHex": "5b2761275d"
+    },
+    {
+      "name": "invalid escape",
+      "inputHex": "5b225c783431225d"
+    }
+  ],
+  "notCanonical": [
+    {
+      "name": "whitespace",
+      "inputHex": "7b202261223a2031207d"
+    },
+    {
+      "name": "unsorted keys",
+      "inputHex": "7b2262223a312c2261223a327d"
+    },
+    {
+      "name": "needless escape",
+      "inputHex": "5b225c7530303431225d"
+    },
+    {
+      "name": "escaped slash",
+      "inputHex": "5b225c2f225d"
+    },
+    {
+      "name": "uppercase hex escape",
+      "inputHex": "5b225c7530303146225d"
+    }
+  ],
+  "domainVectors": [
+    {
+      "domain": "item-content.v1",
+      "bytesHex": "",
+      "digest": "sha256:item-content.v1:16aeabe8c18b47af89285cb973ec1e9bd15f22f8347bc045e36ff3b310b82354"
+    },
+    {
+      "domain": "item-content.v1",
+      "bytesHex": "616263",
+      "digest": "sha256:item-content.v1:4cf11883358bba934e0e6ac9268033c1dadbc31f745e71c62318430e7e9f4a3b"
+    },
+    {
+      "domain": "scope.v1",
+      "bytesHex": "616263",
+      "digest": "sha256:scope.v1:5d98d0236da1baf004f1aa1b60232c30e726197de1279759dbe6f1fc03764946"
+    },
+    {
+      "domain": "journal-request.v1",
+      "bytesHex": "7b2261223a22c3a9227d",
+      "digest": "sha256:journal-request.v1:d6e6c204ba04b33db46d719c7c3f648a38aa45326c71451e1cd4d4c71c3b262c"
+    }
+  ]
+}

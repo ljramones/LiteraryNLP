@@ -10,6 +10,7 @@ module org.dynamisengine.literarynlp {
     exports org.dynamisengine.literarynlp.booknlp;
     exports org.dynamisengine.literarynlp.cast;
     exports org.dynamisengine.literarynlp.cli;
+    exports org.dynamisengine.literarynlp.contract;
     exports org.dynamisengine.literarynlp.editorial;
     exports org.dynamisengine.literarynlp.eval;
     exports org.dynamisengine.literarynlp.events;
@@ -17,5 +18,6 @@ module org.dynamisengine.literarynlp {
     exports org.dynamisengine.literarynlp.json;
     exports org.dynamisengine.literarynlp.reading;
     exports org.dynamisengine.literarynlp.source;
+    exports org.dynamisengine.literarynlp.span;
     exports org.dynamisengine.literarynlp.text;
 }
