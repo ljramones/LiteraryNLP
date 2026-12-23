@@ -135,7 +135,8 @@ class IndependentFollowUpControlsTest {
                 "\"That the thaw is early.\" He smiled. \"Only that.\"");
         MentionLink he = link(a, "p5", "He");
         assertEquals(MentionLink.Status.AMBIGUOUS, he.status());
-        assertEquals(java.util.Set.of("Toller", "a courier"),
+        // F3 (LIT-002A): "Mrs." no longer removes Varga from the candidates for "He"; the pronoun still abstains.
+        assertEquals(java.util.Set.of("Toller", "a courier", "Varga"),
                 he.candidateIds().stream().map(a.cast()::label).collect(java.util.stream.Collectors.toSet()));
     }
 

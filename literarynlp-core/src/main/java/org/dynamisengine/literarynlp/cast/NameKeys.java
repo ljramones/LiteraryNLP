@@ -11,7 +11,7 @@ public final class NameKeys {
     private static final Map<String, String> HONORIFIC = Map.ofEntries(
             Map.entry("mr", "mr"), Map.entry("mr.", "mr"), Map.entry("mister", "mr"),
             Map.entry("mrs", "mrs"), Map.entry("mrs.", "mrs"), Map.entry("missus", "mrs"),
-            Map.entry("miss", "miss"), Map.entry("ms", "ms"), Map.entry("ms.", "ms"),
+            Map.entry("miss", "miss"), Map.entry("ms", "ms"), Map.entry("ms.", "ms"), Map.entry("mx", "mx"), Map.entry("mx.", "mx"),
             Map.entry("dr", "doctor"), Map.entry("dr.", "doctor"), Map.entry("doctor", "doctor"),
             Map.entry("capt", "captain"), Map.entry("capt.", "captain"), Map.entry("captain", "captain"),
             Map.entry("prof", "professor"), Map.entry("prof.", "professor"), Map.entry("professor", "professor"));

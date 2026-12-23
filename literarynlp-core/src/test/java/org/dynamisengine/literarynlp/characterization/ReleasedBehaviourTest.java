@@ -149,9 +149,9 @@ class ReleasedBehaviourTest {
 
     @Test
     void renamingACharacterLeavesGenderOutputUnchanged() {
-        // Released gender comes from cues in the text (pronouns, titles, gendered nouns, apposition),
-        // never from a first-name list. Renaming must not change it. Title and noun cues remain a
-        // CLM-05 gap scheduled for LIT-003.
+        // Released 0.1.0 gender came from cues in the text (pronouns, titles, gendered nouns, apposition),
+        // never from a first-name list. Renaming must not change it. Since LIT-002A (F3) only the text's own
+        // pronouns count; title and noun cues are gone (HonorificPolicyTest).
         String a = "Mara Vell crossed the yard. She stopped at the gate. Mr. Tobin waited.";
         String b = "Quillon Ash crossed the yard. She stopped at the gate. Mr. Tobin waited.";
         assertEquals(genders(PlainTextBook.parse(a, "a", "t")), genders(PlainTextBook.parse(b, "b", "t")));

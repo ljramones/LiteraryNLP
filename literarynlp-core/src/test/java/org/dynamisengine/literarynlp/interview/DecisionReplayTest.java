@@ -67,7 +67,10 @@ class DecisionReplayTest {
     void correctionChangesOnlyTheRetrospectiveAndIsReversible() {
         Interview.State s = start(Fixtures.devBook());
         Question q = Interview.find(Interview.questions(s, 0), MR_HALE);
-        Decision d1 = Interview.decide(s, q, Decision.Type.CORRECT, "x2", null, "the father, not the son");
+        // Chosen by what it says, not by position: since F3 (LIT-002A) Edith Hale is also offered, because
+        // the title "Mr." no longer rules anyone out.
+        String father = q.explanations().stream().filter(x -> x.text().endsWith("is Arthur Hale")).findFirst().orElseThrow().id();
+        Decision d1 = Interview.decide(s, q, Decision.Type.CORRECT, father, null, "the father, not the son");
         Interview.State s1 = apply(s, d1);
         assertEquals(MentionLink.Status.LINKED, s1.view().mentions().get("m:ch3.p3:1-9").status());
         assertEquals("Arthur Hale", s1.view().identity().label(s1.view().mentions().get("m:ch3.p3:1-9").entity()));

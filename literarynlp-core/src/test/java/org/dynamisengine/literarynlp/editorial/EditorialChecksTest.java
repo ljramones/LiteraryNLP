@@ -96,8 +96,16 @@ class EditorialChecksTest {
 
     @Test
     void pairedControlsPassExceptTheDocumentedPronounCase() {
-        List<PairRunner.Outcome> outcomes = PairRunner.run(Fixtures.json("pairs/pairs.json"));
+        // F3 (LIT-002A): against the frozen expectations, PAIR-HONORIFIC now fails by design, because its
+        // expected answer reads gender from "Mr." and "Mrs."; the system abstains between the two Satos.
+        List<String> historical = PairRunner.run(Fixtures.json("pairs/pairs.json")).stream().filter(o -> !o.passed())
+                .map(o -> o.pairId() + " " + o.side()).toList();
+        assertEquals(List.of("PAIR-HONORIFIC a", "PAIR-HONORIFIC b", "PAIR-PRONOUN a"), historical);
+        List<PairRunner.Outcome> outcomes = PairRunner.run(Fixtures.json("pairs/pairs.json"),
+                Fixtures.json("pairs/policy-0.2.0.json"));
         assertEquals(30, outcomes.size());
+        assertEquals(2, outcomes.stream().filter(o -> o.detail().startsWith("[policy]") && o.passed()).count(),
+                "the policy-aware expectation (abstention) holds on both sides");
         List<String> failed = outcomes.stream().filter(o -> !o.passed()).map(o -> o.pairId() + " " + o.side()).toList();
         // PAIR-PRONOUN a needs to know that "Ito" is male; the library has no name-gender lexicon and abstains.
         assertEquals(List.of("PAIR-PRONOUN a"), failed);

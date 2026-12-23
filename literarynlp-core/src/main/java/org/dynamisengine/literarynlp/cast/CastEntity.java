@@ -17,11 +17,14 @@ import org.dynamisengine.literarynlp.text.Lexicon;
  * @param label          display name: the longest name, else the first description
  * @param origin         how the entity was introduced
  * @param kind           person, animal or not determined
- * @param gender         gender the text supports, or {@code UNKNOWN} when absent or conflicting
+ * @param gender         pronoun agreement the text itself shows for this entity (its own "he" or "she"), or
+ *                       {@code UNKNOWN} when absent or conflicting. Never derived from names, titles, spellings,
+ *                       occupations, kinship or other nouns (F3, LIT-002A). Optional in meaning: most entities are
+ *                       {@code UNKNOWN}. Kept under its 0.1.0 name for compatibility
  * @param firstMention   citation of the first mention
  * @param mentionIds     linked mentions in reading order
  * @param names          distinct name forms used for it
- * @param genderEvidence cited reasons for the gender
+ * @param genderEvidence the cited pronoun uses behind {@code gender} (rule {@code PRONOUN_AGREEMENT})
  * @param relation       for a relational entity ("Edith's brother"), the relation noun; otherwise null
  * @param relatedTo      for a relational entity, the entity it is related to; otherwise null
  */

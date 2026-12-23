@@ -282,6 +282,35 @@ public final class CastAnalyzer {
             links.put(m.id(), MentionLink.linked(m.id(), e.id, basis, evidence));
         }
 
+        /**
+         * The form of address a printed title spells, or null for ranks, offices and other titles (which can
+         * name the same holder). Spelling variants share a form; no gender is attached to any of them.
+         */
+        static String courtesyForm(String honorific) {
+            if (honorific == null) {
+                return null;
+            }
+            String k = Lexicon.key(honorific);
+            k = k.endsWith(".") ? k.substring(0, k.length() - 1) : k;
+            return switch (k) {
+                case "mr", "mister" -> "mr";
+                case "mrs", "missus" -> "mrs";
+                case "ms" -> "ms";
+                case "miss" -> "miss";
+                case "mx" -> "mx";
+                case "madam", "madame", "mme" -> "madame";
+                case "mademoiselle", "mlle" -> "mademoiselle";
+                case "monsieur" -> "monsieur";
+                case "herr" -> "herr";
+                case "frau" -> "frau";
+                case "señor", "senor" -> "senor";
+                case "señora", "senora" -> "senora";
+                case "signor" -> "signor";
+                case "signora" -> "signora";
+                default -> null;
+            };
+        }
+
         Lexicon.Gender genderAt(Ent e, long pos) {
             boolean male = false;
             boolean female = false;
@@ -365,23 +394,14 @@ public final class CastAnalyzer {
                     .add(new GenderCue(g, Evidence.supports(rule, note, where), pos));
         }
 
+        /**
+         * Pronoun agreement is the only cue: the text's own pronoun use, cited (F3, LIT-002A). Titles, names,
+         * spellings, occupations, kinship and other nouns never establish gender or sex, so they give no cue.
+         */
         void collectGenderCues() {
-            for (Mention m : mentions) {
-                if (m.type() == Mention.Type.PROPER && m.honorific() != null) {
-                    cue(m, m.gender(), "HONORIFIC", "the title '" + m.honorific() + "' marks gender", cite(m), pos(m));
-                } else if ((m.type() == Mention.Type.NOMINAL || m.type() == Mention.Type.TITLE) && m.head() != null) {
-                    cue(m, m.gender(), "GENDERED_NOUN", "'" + m.head() + "' marks gender", cite(m), pos(m));
-                }
-            }
             for (SegmentedParagraph p : order) {
                 List<Mention> ms = mentionsIn(p.paragraphId());
                 for (Mention m : ms) {
-                    if (m.type() == Mention.Type.NOMINAL) {
-                        Mention name = appositionName(p, m);
-                        if (name != null) {
-                            cue(name, m.gender(), "APPOSITION", "described as '" + m.text() + "'", cite(m), pos(m));
-                        }
-                    }
                     if (m.type() != Mention.Type.PRONOUN || m.inQuote()) {
                         continue;
                     }
@@ -595,16 +615,19 @@ public final class CastAnalyzer {
                     }
                 }
             }
-            Lexicon.Gender hg = m.honorific() != null ? m.gender() : Lexicon.Gender.UNKNOWN;
-            if (hg == Lexicon.Gender.MALE || hg == Lexicon.Gender.FEMALE) {
+            // F3: two different printed forms of address on one name ("Mr. Penn", "Mrs. Penn") name two people
+            // until the author says otherwise. This compares the printed words only; no gender is read into them.
+            String form = courtesyForm(m.honorific());
+            if (form != null) {
                 for (Ent e : List.copyOf(candidates)) {
-                    Lexicon.Gender eg = genderAt(e, pos(m));
-                    if (!compatible(eg, hg)) {
+                    Mention used = e.mentionIds.stream().map(byId::get)
+                            .filter(o -> o != null && courtesyForm(o.honorific()) != null
+                                    && !form.equals(courtesyForm(o.honorific())))
+                            .findFirst().orElse(null);
+                    if (used != null) {
                         candidates.remove(e);
-                        Citation why = e.cues.stream().filter(c -> c.pos() <= pos(m) && c.gender() == eg)
-                                .map(c -> c.evidence().citation()).findFirst().orElse(cite(e.first));
-                        excluded.add(Evidence.against("HONORIFIC_GENDER", "'" + m.honorific() + "' does not fit "
-                                + labelOf(e) + ", referred to as " + eg.name().toLowerCase(java.util.Locale.ROOT), why));
+                        excluded.add(Evidence.against("TITLE_DIFFERS", "the printed title '" + m.honorific()
+                                + "' differs from '" + used.honorific() + "' used for " + labelOf(e), cite(used)));
                     }
                 }
             }
@@ -1595,13 +1618,8 @@ public final class CastAnalyzer {
                     continue;
                 }
                 Ent owner = entities.get(r.relatedTo);
-                Lexicon.Gender rg = Lexicon.PERSON_NOUNS.getOrDefault(r.relation,
-                        Lexicon.TITLES.getOrDefault(r.relation, Lexicon.Gender.UNKNOWN));
                 for (Ent n : entities.values()) {
                     if (!n.isNamed() || n == owner || n == r) {
-                        continue;
-                    }
-                    if (!compatible(genderAt(n, Long.MAX_VALUE), rg)) {
                         continue;
                     }
                     List<Evidence> ev = new ArrayList<>();

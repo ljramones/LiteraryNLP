@@ -57,6 +57,38 @@ public final class PairRunner {
         return out;
     }
 
+    /**
+     * Runs every pair with a policy overlay ({@code literarynlp.pairs-policy.v1}) applied: for each override,
+     * the named sides are checked against the policy-aware expectation (and feature, when given) instead of
+     * the frozen one, and their detail starts with {@code [policy]}. The frozen document is not changed.
+     */
+    public static List<Outcome> run(Map<String, Object> pairs, Map<String, Object> policy) {
+        if (!"literarynlp.pairs-policy.v1".equals(Json.str(policy, "schema", null))) {
+            throw new IllegalArgumentException("not a literarynlp.pairs-policy.v1 document");
+        }
+        Map<String, Map<String, Object>> overrides = new java.util.LinkedHashMap<>();
+        for (Map<String, Object> o : Json.objects(policy, "overrides")) {
+            overrides.put(Json.str(o, "pair"), o);
+        }
+        Setting setting = Setting.fromJson(Json.object(pairs, "setting"));
+        List<Outcome> out = new ArrayList<>();
+        for (Map<String, Object> pair : Json.objects(pairs, "pairs")) {
+            String id = Json.str(pair, "id");
+            Map<String, Object> o = overrides.get(id);
+            for (String side : List.of("a", "b")) {
+                Map<String, Object> s = Json.object(pair, side);
+                if (o != null && o.containsKey(side)) {
+                    Outcome r = check(id, side, Json.str(o, "feature", Json.str(pair, "feature")), Json.str(s, "text"),
+                            Json.object(Json.object(o, side), "expect"), setting);
+                    out.add(new Outcome(r.pairId(), r.side(), r.feature(), r.passed(), "[policy] " + r.detail()));
+                } else {
+                    out.add(check(id, side, Json.str(pair, "feature"), Json.str(s, "text"), Json.object(s, "expect"), setting));
+                }
+            }
+        }
+        return out;
+    }
+
     /** Builds a one-paragraph book for a pair text. */
     public static Book bookOf(String id, String text) {
         return new Book("pair-" + id.toLowerCase(java.util.Locale.ROOT), id,

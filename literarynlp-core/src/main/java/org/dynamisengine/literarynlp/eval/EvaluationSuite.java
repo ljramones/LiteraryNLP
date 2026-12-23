@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.dynamisengine.literarynlp.booknlp.BookNlpImport;
@@ -94,6 +95,17 @@ public final class EvaluationSuite {
         report.put("segmentation", segmentation);
         report.put("stories", stories);
         report.put("pairs", PairRunner.summary(PairRunner.run(Json.parseObject(BookJson.readStrictUtf8(pairs)))));
+        // The frozen expectations above stay the historical record. Where a policy overlay restates an
+        // expectation (F3, LIT-002A), the policy-aware result is reported beside them, never in their place.
+        Path policy = fixtures.resolve("pairs").resolve("policy-0.2.0.json");
+        if (Files.exists(policy)) {
+            hashes.put(fixtures.relativize(policy).toString(), Digests.sha256(Files.readAllBytes(policy)));
+            Map<String, Object> aware = new LinkedHashMap<>();
+            aware.put("policy", "pairs/policy-0.2.0.json");
+            aware.putAll(PairRunner.summary(PairRunner.run(Json.parseObject(BookJson.readStrictUtf8(pairs)),
+                    Json.parseObject(BookJson.readStrictUtf8(policy)))));
+            report.put("pairsPolicyAware", aware);
+        }
         return report;
     }
 }

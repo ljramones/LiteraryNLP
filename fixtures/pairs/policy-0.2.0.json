@@ -1,0 +1,17 @@
+{
+  "schema": "literarynlp.pairs-policy.v1",
+  "policy": "LIT-002A F3: honorifics, names, spellings, occupations and other nouns never establish gender, sex, nationality, ethnicity or species",
+  "base": "pairs.json",
+  "baseSha256": "9a3d25689506203632306da454d3de932464cde8b34e3cf0a2debd2d8aa262e4",
+  "note": "pairs.json is a frozen qualification fixture (2026-12-22) and is not edited. Where one of its expectations can only be met by reading gender from a title, this overlay states the policy-aware expectation; the historical expectation and its results stay in the 0.1.0 reports.",
+  "overrides": [
+    {
+      "pair": "PAIR-HONORIFIC",
+      "feature": "speaker",
+      "historical": "Mr. Sato resolves to Ito Sato and Mrs. Sato to Hana Sato, by the gender of the title",
+      "reason": "Only the titles differ between the two sides. 'his' is the text's pronoun for Ito and 'wife' a kinship noun; neither says which person 'Mr.' or 'Mrs.' names, so the speaker stays open between the two Satos.",
+      "a": {"expect": {"speaker": null, "candidates": ["Hana", "Ito"]}},
+      "b": {"expect": {"speaker": null, "candidates": ["Hana", "Ito"]}}
+    }
+  ]
+}

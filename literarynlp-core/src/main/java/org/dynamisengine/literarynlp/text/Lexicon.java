@@ -14,7 +14,10 @@ public final class Lexicon {
     private Lexicon() {
     }
 
-    /** Grammatical gender carried by a word. */
+    /**
+     * Grammatical agreement class of a pronoun (he, she, they, it). Since 0.2.0 only pronouns carry one: titles,
+     * names, spellings, occupations, kinship and other nouns never establish gender or sex (F3, LIT-002A).
+     */
     public enum Gender {
         /** Masculine. */
         MALE,
@@ -42,13 +45,16 @@ public final class Lexicon {
     /** Speech verbs that only tag speech with a particle ("went on", "cut in"). */
     public static final Map<String, String> SPEECH_PARTICLES = Map.of("went", "on", "cut", "in");
 
-    /** Honorifics and titles that can precede a name, mapped to the gender they mark. */
+    /**
+     * Honorifics and titles that can precede a name. The keys are what matters; since 0.2.0 every value is
+     * {@code UNKNOWN}, because a title never establishes gender (F3). The map type is kept for compatibility.
+     */
     public static final Map<String, Gender> TITLES = titles();
 
-    /** Kinship and role nouns that can head a mention of a person, with their gender. */
+    /** Kinship and role nouns that can head a mention of a person; every value is {@code UNKNOWN} since 0.2.0 (F3). */
     public static final Map<String, Gender> PERSON_NOUNS = personNouns();
 
-    /** Animal nouns that can head a mention of an individual animal, with gender where the noun marks it. */
+    /** Animal nouns that can head a mention of an individual animal; every value is {@code UNKNOWN} since 0.2.0 (F3). */
     public static final Map<String, Gender> ANIMAL_NOUNS = animalNouns();
 
     /** Kinship nouns, used for relationship proposals. */
@@ -138,7 +144,7 @@ public final class Lexicon {
             "appears", "likely");
 
     /** Abbreviations that keep their full stop and never end a sentence. */
-    public static final Set<String> TITLE_ABBREVIATIONS = set("mr", "mrs", "ms", "dr", "st", "capt", "prof", "mt",
+    public static final Set<String> TITLE_ABBREVIATIONS = set("mr", "mrs", "ms", "mx", "dr", "st", "capt", "prof", "mt",
             "lt", "col", "gen", "rev", "sgt", "hon", "fr", "sr", "jr", "messrs", "mme", "mlle", "esq", "gov", "cpl",
             "maj", "adm", "cmdr", "insp", "supt", "rt", "ft", "pt");
 
@@ -172,36 +178,31 @@ public final class Lexicon {
 
     private static Map<String, Gender> titles() {
         Map<String, Gender> m = new HashMap<>();
+        // Titles only. 0.1.0 read gender from the first two groups of this list; 0.2.0 reads none (F3).
         for (String t : new String[] {"mr", "mr.", "mister", "sir", "lord", "master", "uncle", "king", "prince", "duke",
-                "count", "baron", "emperor", "monsieur", "signor", "señor", "senor", "herr", "brother", "father"}) {
-            m.put(t, Gender.MALE);
-        }
-        for (String t : new String[] {"mrs", "mrs.", "missus", "ms", "ms.", "miss", "lady", "madam", "madame", "mistress",
+                "count", "baron", "emperor", "monsieur", "signor", "señor", "senor", "herr", "brother", "father",
+                "mrs", "mrs.", "missus", "ms", "ms.", "miss", "mx", "mx.", "lady", "madam", "madame", "mistress",
                 "aunt", "auntie", "queen", "princess", "duchess", "countess", "baroness", "empress", "mademoiselle",
-                "mlle", "mlle.", "mme", "mme.", "signora", "señora", "senora", "frau", "sister", "mother", "dame"}) {
-            m.put(t, Gender.FEMALE);
-        }
-        for (String t : new String[] {"dr", "dr.", "doctor", "capt", "capt.", "captain", "professor", "prof", "prof.",
+                "mlle", "mlle.", "mme", "mme.", "signora", "señora", "senora", "frau", "sister", "mother", "dame",
+                "dr", "dr.", "doctor", "capt", "capt.", "captain", "professor", "prof", "prof.",
                 "lt", "lt.", "lieutenant", "colonel", "col", "col.", "general", "gen", "gen.", "sergeant", "sgt", "sgt.",
                 "reverend", "rev", "rev.", "judge", "saint", "st", "st.", "admiral", "commander", "major", "governor",
                 "mayor", "sheriff", "constable", "inspector", "officer", "granny", "grandpa", "grandma", "old"}) {
-            m.putIfAbsent(t, Gender.UNKNOWN);
+            m.put(t, Gender.UNKNOWN);
         }
-        m.put("granny", Gender.FEMALE);
-        m.put("grandma", Gender.FEMALE);
-        m.put("grandpa", Gender.MALE);
         m.remove("old");
-        return Map.copyOf(m);
+        return unmarked(m);
     }
 
     private static Map<String, Gender> personNouns() {
         Map<String, Gender> m = new HashMap<>();
-        String[] male = {"man", "boy", "brother", "father", "son", "husband", "uncle", "nephew", "grandfather", "grandson",
+        // Two historical word groups (0.1.0 read gender from them; 0.2.0 does not) and the unmarked nouns.
+        String[] first = {"man", "boy", "brother", "father", "son", "husband", "uncle", "nephew", "grandfather", "grandson",
                 "widower", "ferryman", "fisherman", "gentleman", "king", "prince", "lord", "monk", "priest", "landlord",
                 "stableboy", "fiance", "fiancé", "stepfather", "stepson", "bridegroom", "groom", "lad", "fellow",
                 "ostler", "boatman", "waterman", "watchman", "nobleman", "horseman", "huntsman", "postman", "milkman",
                 "sir", "master", "duke", "earl", "baron"};
-        String[] female = {"woman", "girl", "sister", "mother", "daughter", "wife", "aunt", "niece", "grandmother",
+        String[] second = {"woman", "girl", "sister", "mother", "daughter", "wife", "aunt", "niece", "grandmother",
                 "granddaughter", "widow", "lady", "queen", "princess", "nun", "landlady", "maid", "hostess", "mistress",
                 "fiancee", "fiancée", "stepmother", "stepdaughter", "bride", "lass", "matron", "duchess", "countess",
                 "seamstress", "washerwoman", "governess", "actress", "waitress", "midwife"};
@@ -218,16 +219,12 @@ public final class Lexicon {
                 "patient", "prisoner", "captive", "rider", "walker", "speaker", "writer", "reader", "poet", "painter",
                 "musician", "singer", "dancer", "player", "fisher", "trader", "dealer", "lawyer", "banker",
                 "accountant", "bookkeeper", "secretary", "landowner", "tenant", "lodger", "boarder", "occupant"};
-        for (String w : unmarked) {
-            m.put(w, Gender.UNKNOWN);
+        for (String[] words : new String[][] {first, second, unmarked}) {
+            for (String w : words) {
+                m.put(w, Gender.UNKNOWN);
+            }
         }
-        for (String w : male) {
-            m.put(w, Gender.MALE);
-        }
-        for (String w : female) {
-            m.put(w, Gender.FEMALE);
-        }
-        return Map.copyOf(m);
+        return unmarked(m);
     }
 
     private static Map<String, Gender> animalNouns() {
@@ -238,13 +235,18 @@ public final class Lexicon {
                 "cockerel", "goose", "swan", "heron", "magpie", "jackdaw", "monkey", "camel", "elephant", "tiger"}) {
             m.put(w, Gender.UNKNOWN);
         }
-        for (String w : new String[] {"mare", "filly", "cow", "ewe", "hen", "vixen", "doe", "sow", "bitch", "nanny"}) {
-            m.put(w, Gender.FEMALE);
+        for (String w : new String[] {"mare", "filly", "cow", "ewe", "hen", "vixen", "doe", "sow", "bitch", "nanny",
+                "stallion", "gelding", "bull", "ram", "rooster", "cock", "stag", "boar", "billy", "tomcat"}) {
+            m.put(w, Gender.UNKNOWN);
         }
-        for (String w : new String[] {"stallion", "gelding", "bull", "ram", "rooster", "cock", "stag", "boar", "billy", "tomcat"}) {
-            m.put(w, Gender.MALE);
-        }
-        return Map.copyOf(m);
+        return unmarked(m);
+    }
+
+    /** The same words, none marked: the word lists stay, the gender assignment goes (F3). */
+    private static Map<String, Gender> unmarked(Map<String, Gender> m) {
+        Map<String, Gender> out = new java.util.TreeMap<>();
+        m.keySet().forEach(k -> out.put(k, Gender.UNKNOWN));
+        return java.util.Collections.unmodifiableMap(out);
     }
 
     private static Map<String, Gender> pronouns() {

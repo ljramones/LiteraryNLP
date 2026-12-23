@@ -17,7 +17,7 @@ import org.dynamisengine.literarynlp.text.Lexicon;
  * @param text            exact text
  * @param type            mention type
  * @param kind            person, animal or unknown
- * @param gender          grammatical gender marked by the mention itself
+ * @param gender          agreement class of a pronoun mention; {@code UNKNOWN} for names, titles and nouns (F3)
  * @param honorific       title before a name ("Mr.", "Captain"), or null
  * @param nameParts       name words without the title, for proper and title mentions
  * @param modifier        a distinguishing lower-case modifier before a name ("young", "other"), or null

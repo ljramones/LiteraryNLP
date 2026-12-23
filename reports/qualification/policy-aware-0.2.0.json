@@ -1,0 +1,114 @@
+{
+  "schema": "literarynlp.policy-comparison.v1",
+  "policy": "F3 (LIT-002A): honorifics, names, spellings, occupations, kinship and other nouns never establish gender, sex, nationality, ethnicity or species; only the text's own pronoun agreement is used, and two different printed courtesy titles on one name are not merged",
+  "before": {
+    "label": "LIT-002 handoff 92f845f",
+    "sha256": "0b1837418694ef7c2e2eb7e2aae96354f97196613ec43eccf4c1ba87271c9a76"
+  },
+  "after": {
+    "label": "LIT-002A F3",
+    "sha256": "7f33277883c5a5cc0f79a3e6d08278f6079816714b47779208649c3d35adc91a"
+  },
+  "fixturesUnchanged": true,
+  "differences": [
+    {
+      "path": "/stories/dev/lantern-ferry/ambiguities/items[2]/got",
+      "before": "AMBIGUOUS [TOMAS, ARTHUR]",
+      "after": "AMBIGUOUS [TOMAS, EDITH, ARTHUR]"
+    },
+    {
+      "path": "/stories/independent/bread-before-kings/cast/speakers/abstained",
+      "before": 15,
+      "after": 17
+    },
+    {
+      "path": "/stories/independent/bread-before-kings/cast/speakers/abstainedIncludingTruth",
+      "before": 1,
+      "after": 3
+    },
+    {
+      "path": "/stories/independent/bread-before-kings/cast/speakers/correct",
+      "before": 34,
+      "after": 32
+    },
+    {
+      "path": "/stories/independent/bread-before-kings/castBookNlpFaithful/speakers/correct",
+      "before": 34,
+      "after": 32
+    },
+    {
+      "path": "/stories/independent/bread-before-kings/castBookNlpFaithful/speakers/errors",
+      "removed": [
+        "c2.p5:1-115 -> Teo Haska (gold CORVIN_DASK)",
+        "c2.p5:129-177 -> Teo Haska (gold CORVIN_DASK)"
+      ],
+      "added": [
+        "c2.p5:1-115 -> the widow (gold CORVIN_DASK)",
+        "c2.p5:129-177 -> the widow (gold CORVIN_DASK)",
+        "c3.p11:72-80 -> the man (gold ORLA_KETT)",
+        "c3.p11:93-155 -> the man (gold ORLA_KETT)"
+      ]
+    },
+    {
+      "path": "/stories/independent/bread-before-kings/castBookNlpFaithful/speakers/wrong",
+      "before": 6,
+      "after": 8
+    },
+    {
+      "path": "/stories/independent/heron-at-saltmarrow/events/disagreements",
+      "removed": [
+        "E16 subject: expected TAM_GULLY, got IMBREL"
+      ],
+      "added": [
+        "E16 subject: expected TAM_GULLY, abstained"
+      ]
+    },
+    {
+      "path": "/stories/independent/heron-at-saltmarrow/events/subject/abstained",
+      "before": 7,
+      "after": 8
+    },
+    {
+      "path": "/stories/independent/heron-at-saltmarrow/events/subject/wrong",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "path": "/pairs/outcomes[10]/detail",
+      "before": "expected Ito Sato, got Ito Sato",
+      "after": "expected Ito Sato, got AMBIGUOUS"
+    },
+    {
+      "path": "/pairs/outcomes[10]/passed",
+      "before": true,
+      "after": false
+    },
+    {
+      "path": "/pairs/outcomes[11]/detail",
+      "before": "expected Hana Sato, got Hana Sato",
+      "after": "expected Hana Sato, got AMBIGUOUS"
+    },
+    {
+      "path": "/pairs/outcomes[11]/passed",
+      "before": true,
+      "after": false
+    },
+    {
+      "path": "/pairs/passed",
+      "before": 29,
+      "after": 27
+    }
+  ],
+  "pairsFrozen": {
+    "before": 29,
+    "after": 27,
+    "total": 30
+  },
+  "pairsPolicyAware": {
+    "passed": 29,
+    "total": 30,
+    "failed": [
+      "PAIR-PRONOUN a"
+    ]
+  }
+}
