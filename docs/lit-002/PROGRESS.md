@@ -1,0 +1,59 @@
+# LIT-002 progress log (0.2.0 release candidate)
+
+Living document for the CLAUDE-LIT-002 commission. It records completed work, outstanding tasks,
+failing tests and exact steps for resuming after an interruption. Newest entries at the bottom of
+each section. No push, no tag: everything stays local until the owner reviews it.
+
+## Baseline (verified)
+
+- Local annotated tag `v0.1.0` resolves to `b50bdfe99de344a17f32518682a509f6cd6f7e4a` (= `main`, = `origin/main`).
+- Work happens in a separate worktree `../LiteraryNLP-lit-002` on branch `lit-002-foundations`, created
+  from `v0.1.0`. The main checkout stays on `main`, clean. `release/0.1.0-rc` also points at `b50bdfe`.
+- First-run baseline in the clean worktree (offline, disposable Maven repository `.work/m2`):
+
+| Suite | Result | Note |
+| --- | --- | --- |
+| core | 70 run, 0 failed | |
+| BurrToken (`-Pburrtoken`, local assets) | 69 run, 0 failed | |
+| ONNX (`-Ponnx`) | 16 run, 8 skipped, 0 failed | model directory pointed at an empty folder: the commission forbids model inference, so the 90 model-backed checks reported for 0.1.0 are not re-run |
+| eval (`-Peval`) | 15 run, 0 failed | |
+| consumer (`scripts/consumer-check.sh`) | 4 run, 0 failed | library jar sha256 `c55ab29a…85b`, identical to the released jar |
+
+- First-run finding: `ModelAbsentTest.theModelPathComesFromTheCaller` fails when the environment
+  variable `LITERARYNLP_ONNX_MODEL_DIR` is set (the test assumes it is unset). Released behaviour,
+  recorded in `CHARACTERIZATION.md`; not a 0.2.0 regression.
+
+## Resume instructions
+
+1. `cd` to the worktree `LiteraryNLP-lit-002` (sibling of the main `LiteraryNLP` checkout).
+   `git status` must be clean or contain only the work in progress described below.
+2. Build helper (ignored, not committed): `.work/lit002/mvnw.sh` wraps
+   `mvn -o -B -Dmaven.repo.local=$PWD/.work/m2 -Dmaven.repo.local.tail=~/.m2/repository,<main checkout>/.work/m2`
+   plus the BurrToken asset properties from `docs/BURRTOKEN.md` and an empty ONNX model directory.
+   If it is missing, recreate it from that description.
+3. Core only: `.work/lit002/mvnw.sh -pl literarynlp-core test`.
+   Everything: `.work/lit002/mvnw.sh clean install -Pburrtoken,onnx,eval`.
+4. The commission documents are copied to `.work/lit002/package/` (ignored).
+5. Continue with the first unchecked item under "Outstanding".
+
+## Milestones
+
+(none committed yet)
+
+## Outstanding
+
+- [ ] 1 Freeze and characterize: characterization tests on released behaviour, error catalogue
+- [ ] 2 K1 canonical JSON, K2 digests, K3 spans/graphemes, K8 results, K11 run manifest
+- [ ] 2 SRC-01 manifest, K6 scope and projection, coverage, gaps
+- [ ] 2 SRC-03/04 transformation and quote binding, Unicode fixture
+- [ ] 2 Ontology records, rules and typed examples (Letter, Map, Rope, Revised clue, two events, omitted clause, shared body, identity bridge)
+- [ ] 3 K7 provider plan/admission, import admission, token budget SPI, H2 leak matrix
+- [ ] 4 K9 journal v2 store, retry, recovery, v1 migration, AD-06 retention, crash campaign
+- [ ] 4 K5 alignment, K10 four axes, notices
+- [ ] 5 K12 assessment seal and presentation, interview session, identity correction, revision scenario
+- [ ] 6 Performance, compatibility, consumers, network denial
+- [ ] Demonstration command, docs, traceability, privacy audit, final clean build, handoff
+
+## Failing or skipped tests
+
+(none outstanding)
