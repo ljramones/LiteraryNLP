@@ -95,7 +95,8 @@ class ParityTest {
 
     @Test
     void everyOtherReferenceVocabularyIsRefused() throws IOException {
-        assumeTrue(Files.isDirectory(LocalFiles.vocabDir()), "llama.cpp models folder not found");
+        assumeTrue(LocalFiles.vocabDir() != null && Files.isDirectory(LocalFiles.vocabDir()),
+                "llama.cpp models folder not configured or not found");
         Set<String> counted = Set.of("ggml-vocab-gpt-2.gguf", "ggml-vocab-qwen2.gguf", "ggml-vocab-llama-bpe.gguf");
         List<Path> others;
         try (Stream<Path> files = Files.list(LocalFiles.vocabDir())) {

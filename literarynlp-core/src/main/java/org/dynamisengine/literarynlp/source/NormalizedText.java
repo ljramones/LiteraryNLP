@@ -33,7 +33,8 @@ public final class NormalizedText {
     }
 
     /** The foldings used to locate an author's quotation when no exact match exists. */
-    public static final Set<Fold> QUOTATION = EnumSet.of(Fold.CANONICAL, Fold.QUOTES, Fold.DASHES, Fold.WHITESPACE, Fold.ELLIPSIS);
+    public static final Set<Fold> QUOTATION = java.util.Collections.unmodifiableSet(
+            EnumSet.of(Fold.CANONICAL, Fold.QUOTES, Fold.DASHES, Fold.WHITESPACE, Fold.ELLIPSIS));
 
     private final String original;
     private final String normalized;

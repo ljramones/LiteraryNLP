@@ -26,9 +26,10 @@ mvn -o -Dmaven.repo.local=$PWD/.work/m2 -Dmaven.repo.local.tail=$HOME/.m2/reposi
     -pl literarynlp-core -am clean install
 ```
 
-`scripts/consumer-check.sh` does this from clean into `.work/consumer-repo`, refuses to run if a
-LiteraryNLP artifact exists in `~/.m2`, and then builds and tests `examples/consumer` against that
-repository only.
+`scripts/consumer-check.sh` does this from clean into `.work/consumer-repo`, then builds and tests
+`examples/consumer` against that repository. It reads the class path Surefire used and fails unless
+the LiteraryNLP jar on it is the one just built and installed there, so the check stays isolated even
+when a LiteraryNLP release is also installed in `~/.m2`.
 
 ## Optional modules
 

@@ -59,6 +59,12 @@ public final class DecisionLog {
      */
     public record Replay(AuthorKnowledge knowledge, Map<String, Status> status, Map<String, String> reasons,
                          Map<String, Decision> byQuestion) {
+        /** Read-only copies in the original order. */
+        public Replay {
+            status = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(status));
+            reasons = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(reasons));
+            byQuestion = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(byQuestion));
+        }
     }
 
     private final List<Decision> decisions;

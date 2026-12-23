@@ -4,8 +4,8 @@ Optional module. It gives LiteraryNLP exact language-model token counts and toke
 BurrToken 1.1.0, for the tokenizer families where BurrToken reproduced reference token ids exactly. For every other
 family it says "native tokenizer required" and refuses. It never estimates a count from words or characters.
 
-Status, 22 December 2026: built and tested against the staged BurrToken 1.1.0 release candidate (not yet published).
-Nothing here was committed, pushed or published.
+Status, 22 December 2026: built and tested against the staged BurrToken 1.1.0 release candidate, which is still under
+review and not yet published. LiteraryNLP 0.1.0 leaves the BurrToken repository untouched.
 
 ## Coordinates and hashes
 

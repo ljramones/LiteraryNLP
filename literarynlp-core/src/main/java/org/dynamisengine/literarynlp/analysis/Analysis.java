@@ -1,8 +1,6 @@
 package org.dynamisengine.literarynlp.analysis;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.dynamisengine.literarynlp.cast.Cast;
@@ -38,7 +36,7 @@ public record Analysis(Book book, Segmenter.SegmentedBook segmented, Cast cast, 
         times = List.copyOf(times);
         events = List.copyOf(events);
         relationships = List.copyOf(relationships);
-        statistics = Collections.unmodifiableMap(new LinkedHashMap<>(statistics));
+        statistics = org.dynamisengine.literarynlp.json.Json.frozen(statistics);
     }
 
     @Override

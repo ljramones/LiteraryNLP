@@ -46,6 +46,10 @@ public final class Interview {
      */
     public record State(Analysis analysis, List<Journal> journals, Setting setting, DecisionLog log,
                         DecisionLog.Replay replay, Retrospective view) {
+        /** Keeps its own copy of the journal list. */
+        public State {
+            journals = List.copyOf(journals);
+        }
     }
 
     /** Builds the state for an analysis and a decision log. */

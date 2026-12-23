@@ -56,7 +56,7 @@ public record Finding(String id, Kind kind, Severity severity, String message, L
     public Finding {
         entities = List.copyOf(entities);
         evidence = List.copyOf(evidence);
-        details = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(details));
+        details = org.dynamisengine.literarynlp.json.Json.frozen(details);
     }
 
     @Override

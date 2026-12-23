@@ -66,7 +66,7 @@ public final class Main {
               export-text <book> <out.txt>                               plain text plus manifest
 
             Qualification
-              eval <fixtures-dir> [--out file] [--stories dev|confirmation|all] [--reference dir]
+              eval <fixtures-dir> [--out file] [--stories dev|confirmation|independent|all] [--reference dir]
               import-booknlp <book> <input.txt> <booknlp-output-dir> <book-id> [--labels file]
               benchmark [--words 100000] [--chapters 20] [--seed 42] [--warm 5] [--effects 10] [--out file]
 

@@ -32,6 +32,11 @@ public record Journal(int chapters, String chapterId, String prefixRevision, Map
     /** Schema of the JSON form. */
     public static final String SCHEMA = "literarynlp.journal.v1";
 
+    /** Keeps the body read-only, so a journal cannot drift from its digest. */
+    public Journal {
+        content = org.dynamisengine.literarynlp.json.Json.frozen(content);
+    }
+
     /** Builds a journal from the analysis of a prefix. */
     public static Journal of(int chapters, Analysis a) {
         Cast cast = a.cast();

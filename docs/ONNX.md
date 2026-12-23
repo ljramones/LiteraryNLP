@@ -417,7 +417,7 @@ with the core `QuoteLocator`, which reports ambiguity rather than picking.
 BurrToken (the BurrToken repository, package `org.dynamisengine.burr`) currently implements one
 profile, Llama 3.1 byte-level BPE. Its shape is `TokenizerDefinition` → `Tokenizer.prepare` →
 `int[] encode(String, EncodeOptions)`, with pinned character classes in `Llama3CharacterClasses`.
-Moving WordPiece there would take the following. I have not modified or published BurrToken.
+Moving WordPiece there would take the following. BurrToken has not been modified.
 
 1. **A second profile.** Add a `bert-wordpiece` definition schema (for example
    `burr.bert-wordpiece.v1`) that carries the vocabulary, the normaliser flags, the `##` prefix,
@@ -440,6 +440,8 @@ Moving WordPiece there would take the following. I have not modified or publishe
    10 M subwords/s on M4 Max with a straightforward implementation.
 5. **Release and adoption.** This needs a minor version, after the staged 1.1.0 RC. Then
    `literarynlp-onnx` would depend on that BurrToken version and keep `MiniLmEmbedder`,
-   `PassageFinder` and the citation glue. The user has said they are fine with extending BurrToken
-   and publishing a new version, but any GitHub release or push still needs their explicit
-   go-ahead.
+   `PassageFinder` and the citation glue.
+
+**Status for LiteraryNLP 0.1.0:** WordPiece stays in `literarynlp-onnx`, and the BurrToken repository
+is untouched. This proposal waits until BurrToken 1.1.0 has been independently released and
+reviewed.

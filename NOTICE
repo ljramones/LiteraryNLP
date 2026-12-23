@@ -1,0 +1,10 @@
+LiteraryNLP
+Copyright 2026 The LiteraryNLP Authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes code derived from Python BookNLP
+(https://github.com/booknlp/booknlp, booknlp/english/name_coref.py at git 3d900fc):
+the name-clustering port in org.dynamisengine.literarynlp.cast.BookNlpNameClusterer.
+Copyright (c) 2021 David Bamman. Licensed under the MIT License; the full notice is in
+licenses/booknlp-MIT.txt (META-INF/licenses/booknlp-MIT.txt inside each jar).

@@ -25,7 +25,8 @@ public final class EvaluationSuite {
      * Runs the suite.
      *
      * @param fixtures the fixtures directory
-     * @param which    "dev", "confirmation" or "all"
+     * @param which    "dev", "confirmation", "independent" or "all" (dev and confirmation, plus
+     *                 independent when {@code fixtures/independent} exists)
      */
     public static Map<String, Object> run(Path fixtures, String which) throws IOException {
         return run(fixtures, which, null);
@@ -34,7 +35,7 @@ public final class EvaluationSuite {
     /**
      * Runs the suite and, when {@code reference} holds Python BookNLP runs
      * ({@code python-booknlp/input/<doc>.txt} and {@code python-booknlp/runs/<doc>/}), scores them too.
-     * The BookNLP document names are {@code dev-<stem>} and {@code confirm-<stem>}.
+     * The BookNLP document names are {@code dev-<stem>}, {@code confirm-<stem>} and {@code indep-<stem>}.
      */
     public static Map<String, Object> run(Path fixtures, String which, Path reference) throws IOException {
         Map<String, Object> report = Json.obj();
@@ -43,8 +44,10 @@ public final class EvaluationSuite {
         List<String> sets = switch (which) {
             case "dev" -> List.of("dev");
             case "confirmation" -> List.of("confirmation");
-            case "all" -> List.of("dev", "confirmation");
-            default -> throw new IllegalArgumentException("--stories must be dev, confirmation or all");
+            case "independent" -> List.of("independent");
+            case "all" -> Files.isDirectory(fixtures.resolve("independent"))
+                    ? List.of("dev", "confirmation", "independent") : List.of("dev", "confirmation");
+            default -> throw new IllegalArgumentException("--stories must be dev, confirmation, independent or all");
         };
         Map<String, Object> hashes = Json.obj();
         Map<String, Object> segmentation = Json.obj();
@@ -66,7 +69,11 @@ public final class EvaluationSuite {
                     Book book = BookJson.read(bookPath);
                     Map<String, Object> labelMap = Json.parseObject(BookJson.readStrictUtf8(labels));
                     Map<String, Object> story = StoryEvaluator.evaluate(book, labelMap, Setting.read(setting));
-                    String doc = (set.equals("dev") ? "dev-" : "confirm-") + stem;
+                    String doc = switch (set) {
+                        case "dev" -> "dev-";
+                        case "confirmation" -> "confirm-";
+                        default -> "indep-";
+                    } + stem;
                     if (reference != null) {
                         Path input = reference.resolve("python-booknlp/input/" + doc + ".txt");
                         Path runDir = reference.resolve("python-booknlp/runs/" + doc);

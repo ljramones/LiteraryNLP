@@ -1,8 +1,12 @@
 # Licence inventory
 
-LiteraryNLP's parent POM declares the **Apache License 2.0**, like the rest of the
-`org.dynamisengine` ecosystem, but **no LICENSE file has been added yet**. Confirming the licence and
-adding the file is the owner's decision (see "Open distribution questions" below).
+LiteraryNLP is licensed under the **Apache License 2.0**: the full text is in `LICENSE` at the
+repository root, `NOTICE` names the one third-party portion, and `licenses/booknlp-MIT.txt` holds
+Python BookNLP's MIT notice verbatim. All three are packaged into every jar the build produces, as
+`META-INF/LICENSE`, `META-INF/NOTICE` and `META-INF/licenses/booknlp-MIT.txt` (parent POM,
+`<resources>`). The `LICENSE` file is byte-identical to the Apache Software Foundation's
+`LICENSE-2.0.txt` (sha256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`, the
+same text as the `META-INF/LICENSE.txt` of twelve Apache jars in the local Maven repository).
 
 ## What ships in the core jar
 
@@ -42,15 +46,37 @@ Test-only dependency: JUnit Jupiter 5.11.4 (EPL-2.0), not shipped.
 | Stanford CoreNLP clone (git `e31428cdf`) | GPL (LICENSE.txt is GPL-3; README says v2 or later). Reference only. |
 | HeidelTime, Choco | Not fetched; licences not verified locally. |
 
-## Open distribution questions
+## Runtime dependencies (from `mvn dependency:tree -Dscope=runtime`)
 
-1. **Add a LICENSE file.** Apache-2.0 is assumed; the owner should confirm it.
-2. **MIT notice for the BookNLP port.** A binary distribution of the core jar should carry Python
-   BookNLP's MIT notice (for example in `META-INF/NOTICE` or `META-INF/licenses/`). It is credited in
-   source but not yet packaged in the jar.
-3. **MiniLM model licence.** Before anyone redistributes the ONNX model, its Apache-2.0 licence and
-   checksum should be confirmed against the upstream model card.
-4. **Python BookNLP model weights.** Converting them for Java use would need their licence clarified;
-   nothing in this release depends on them.
-5. **BurrToken 1.1.0** is a staged release candidate. The optional module should move to the final
-   coordinates once that release is made.
+| Artifact | Runtime dependencies |
+| --- | --- |
+| `org.dynamisengine:literarynlp:0.1.0` | none |
+| `org.dynamisengine:literarynlp-onnx:0.1.0` | `literarynlp`, `com.microsoft.onnxruntime:onnxruntime:1.32.0` (MIT) |
+| `org.dynamisengine:literarynlp-burrtoken:0.1.0` | `literarynlp`, `org.dynamisengine:burrtoken:1.1.0` (Apache-2.0, release candidate) |
+| `org.dynamisengine:literarynlp-eval:0.1.0` | none at run time; every comparison library is test scope and the module is never distributed |
+
+## What the repository redistributes
+
+| Material | Where | Status |
+| --- | --- | --- |
+| Invented stories, labels, settings, segmentation cases and minimal pairs | `fixtures/` | Original work written for this project; Apache-2.0 with the rest of the repository. No real people, manuscripts or existing works. |
+| Python BookNLP outputs on the invented stories | `reference/python-booknlp/runs/` | Machine output of BookNLP 1.0.7 (MIT code) on our own text. No model weights are committed: only their sha256 (`models.sha256`, `hf-files.sha256`) and the lock file used. Input files are stored byte for byte (`.gitattributes`), CRLF included. |
+| spaCy recorded outputs | `literarynlp-eval/src/test/resources/spacy/` | Machine output of spaCy 3.7.5 with `en_core_web_sm` 3.7.1 (MIT) on our own text. |
+| MiniLM parity reference | `literarynlp-onnx/src/test/resources/parity/minilm-reference.json` | Token ids and embedding values computed by all-MiniLM-L6-v2 (Apache-2.0 per its model card) for our own probe text: derived measurements, not weights. |
+| BERT character classes | `literarynlp-onnx/src/main/resources/.../bert-char-classes.txt` | 467 code-point ranges recorded by probing Hugging Face `tokenizers` 0.23.3 (Apache-2.0); no source was copied. |
+| Model weights, GGUF files, ONNX exports, OpenNLP models, virtual environments | not committed | Supplied locally and located by property or environment variable (`docs/SETUP.md`); `.work/` is git-ignored. |
+
+There are no binary files in the repository; the largest committed file is the 568 KB MiniLM
+reference JSON.
+
+## Remaining distribution notes
+
+1. **MiniLM model licence.** Anyone who redistributes the ONNX model itself should confirm its
+   Apache-2.0 licence and checksum against the upstream model card; LiteraryNLP does not ship it.
+2. **ONNX Runtime native libraries.** The `onnxruntime` jar bundles native libraries whose
+   third-party notices it does not include; check them before shipping an application that bundles
+   that jar.
+3. **Python BookNLP model weights.** Converting them for Java use would need their licence
+   clarified; nothing in this release depends on them.
+4. **BurrToken 1.1.0** is a release candidate under review. `literarynlp-burrtoken` resolves it from
+   the staged artifacts; it should move to the published coordinates once that release is made.

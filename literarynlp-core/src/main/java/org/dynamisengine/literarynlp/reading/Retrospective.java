@@ -42,6 +42,14 @@ public record Retrospective(Analysis analysis, IdentityView identity, Map<String
                             Map<String, Referent> mentions, List<Finding> findings,
                             List<Reinterpretation> reinterpretations) implements JsonWritable {
 
+    /** Read-only copies in the original order. */
+    public Retrospective {
+        speakers = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(speakers));
+        mentions = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(mentions));
+        findings = java.util.Collections.unmodifiableList(new java.util.ArrayList<>(findings));
+        reinterpretations = java.util.Collections.unmodifiableList(new java.util.ArrayList<>(reinterpretations));
+    }
+
     /** Schema of the JSON form. */
     public static final String SCHEMA = "literarynlp.retrospective.v1";
 
@@ -58,6 +66,10 @@ public record Retrospective(Analysis analysis, IdentityView identity, Map<String
      */
     public record Speaker(String quoteId, MentionLink.Status status, String speaker, String label,
                           List<String> candidates, String source, String causeRef) {
+        /** Read-only candidates. */
+        public Speaker {
+            candidates = candidates == null ? List.of() : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(candidates));
+        }
     }
 
     /**
@@ -72,6 +84,10 @@ public record Retrospective(Analysis analysis, IdentityView identity, Map<String
      */
     public record Referent(String mentionId, MentionLink.Status status, String entity, List<String> candidates,
                            String source, String causeRef) {
+        /** Read-only candidates. */
+        public Referent {
+            candidates = candidates == null ? List.of() : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(candidates));
+        }
     }
 
     /** Computes the retrospective view. */

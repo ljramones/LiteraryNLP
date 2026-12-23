@@ -74,6 +74,14 @@ public final class BookNlpImport {
      */
     public record Result(String inputSha256, boolean exportMatches, List<Token> tokens, int tokensVerified,
                          List<String> tokenProblems, List<Entity> entities, List<Quote> quotes) {
+        /** Read-only copies. */
+        public Result {
+            tokens = List.copyOf(tokens);
+            tokenProblems = List.copyOf(tokenProblems);
+            entities = List.copyOf(entities);
+            quotes = List.copyOf(quotes);
+        }
+
         /** Whether every token verified and the input matched. */
         public boolean valid() {
             return exportMatches && tokensVerified == tokens.size();

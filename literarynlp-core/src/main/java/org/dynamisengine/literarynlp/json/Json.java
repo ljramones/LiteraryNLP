@@ -485,4 +485,27 @@ public final class Json {
     public static Map<String, Object> obj() {
         return new LinkedHashMap<>();
     }
+
+    /**
+     * A deeply unmodifiable copy of a JSON-shaped map: nested maps keep their insertion order and
+     * nested maps and lists become unmodifiable. Other values are shared as they are.
+     */
+    @SuppressWarnings("unchecked")
+    public static Map<String, Object> frozen(Map<String, Object> map) {
+        return (Map<String, Object>) frozenValue(map);
+    }
+
+    private static Object frozenValue(Object value) {
+        if (value instanceof Map<?, ?> m) {
+            Map<String, Object> copy = new LinkedHashMap<>();
+            m.forEach((k, v) -> copy.put(String.valueOf(k), frozenValue(v)));
+            return java.util.Collections.unmodifiableMap(copy);
+        }
+        if (value instanceof List<?> l) {
+            List<Object> copy = new java.util.ArrayList<>(l.size());
+            l.forEach(v -> copy.add(frozenValue(v)));
+            return java.util.Collections.unmodifiableList(copy);
+        }
+        return value;
+    }
 }

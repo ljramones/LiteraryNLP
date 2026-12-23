@@ -1,3 +1,8 @@
+/*
+ * Portions derived from Python BookNLP, Copyright (c) 2021 David Bamman, under the MIT License. The full
+ * notice is in licenses/booknlp-MIT.txt at the repository root and META-INF/licenses/booknlp-MIT.txt in
+ * the jar. The rest of LiteraryNLP is under the Apache License, Version 2.0.
+ */
 package org.dynamisengine.literarynlp.cast;
 
 import java.util.ArrayList;
@@ -44,7 +49,7 @@ public final class BookNlpNameClusterer {
         }
         m.put("mrs.", "mrs.");
         m.put("mrs", "mrs.");
-        return m;
+        return Map.copyOf(m);
     }
 
     /** Name tokens of a mention as BookNLP builds them: mapped honorific plus capitalised name words. */

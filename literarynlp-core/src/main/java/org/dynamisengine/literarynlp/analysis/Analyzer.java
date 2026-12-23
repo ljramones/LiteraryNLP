@@ -25,8 +25,8 @@ public final class Analyzer {
     private Analyzer() {
     }
 
-    /** Stage timings in nanoseconds, filled when a non-null map is passed. */
-    public static final String[] STAGES = {"segment", "cast", "times", "events", "relationships"};
+    /** The stage names, in order, used as keys of the timings map {@link #analyze(Book, CastAnalyzer.Mode, Map)} fills. */
+    public static final java.util.List<String> STAGES = java.util.List.of("segment", "cast", "times", "events", "relationships");
 
     /** Analyses a book in cautious mode. */
     public static Analysis analyze(Book book) {
