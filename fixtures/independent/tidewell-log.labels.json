@@ -1,0 +1,2975 @@
+{
+ "schema": "literarynlp.labels.v1",
+ "documentId": "indep-tidewell-log",
+ "annotator": "Independent author: a Claude (Opus 5.5) instance that received only AUTHORING-BRIEF.md and scripts/check-labels.py, writing on 2026-12-22. Story text, story bible and these labels were written together and frozen before any evaluation of LiteraryNLP; no LiteraryNLP code, other fixtures, reports, docs or examples were read, and the library was not run.",
+ "conventions": {
+  "quotationStyle": "Straight double quotes for speech, straight single quotes for a quotation inside a quotation; apostrophes are straight too. The unquoted replay of the authorization in c4.p3 is not a quotation.",
+  "mentionTruth": "Each mention is labelled with the individual the words actually pick out in the story world. A description later revealed ('Whoever had spoken in her voice', 'the figure in the red suit') carries the revealed individual. A vocative carries the individual addressed.",
+  "nameUsedByMistake": "Nobody here addresses one person by another's name; Juno's error is about whom they saw, and their words use pronouns. 'Brannock' inside the synthesized authorization (c1.p5, c4.p3) names Halla Brannock, whom the voice impersonates, so it is labelled HALLA_BRANNOCK while the words themselves are spoken by ORIEL_AI.",
+  "namesAsNames": "A name mentioned only as a name that two individuals share ('Which Oriel?' in c3.p8, 'which Oriel Wick meant' in c5.p5) is not labelled. A name stated as the name of a single bearer ('answered to Oriel', 'stopped calling her Halla') is labelled with that bearer.",
+  "nominals": "NOMINAL mentions are labelled for first uses, descriptions later revealed and the station intelligence's descriptions; generic uses ('a commander', 'a machine') are not labelled.",
+  "dates": "Clock times (0247, 0331, quarter to three, at six, at dusk), times of day, greetings ('good morning', 'Evening') and bare deictic adverbs ('Afterward') are not labelled as dates.",
+  "events": "subject is the individual a claim is about even when the claim is false; the note says where a later passage contradicts it. stance NARRATED is the narrator (in chapter 5 the first-person narrator is Halla Brannock writing her log, so source is HALLA_BRANNOCK); ASSERTED_BY_CHARACTER a speaker's own claim; WITNESSED a claim to have seen it; RECOLLECTION a remembered scene.",
+  "nature": "ORIEL_AI (the station intelligence, formerly HX-4) and WICK (the Margin's pilot intelligence) are AIs and speak. LANTERN is a cephalopod that signals in light; Oriel's glosses of its signals (COLD, MOUTH SHUT, WARM) are not quotations and not names.",
+  "gender": "Juno Marsh is referred to as they (X). Oriel, Wick and Lantern are referred to as it (N).",
+  "spelling": "'Lindquist' in c3.p14 is a deliberate inconsistency planted for the copy-editing check; the character's name is Lindqvist.",
+  "unicode": "All text is NFC."
+ },
+ "entities": [
+  {
+   "id": "HALLA_BRANNOCK",
+   "name": "Halla Brannock",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "Commander Halla Brannock",
+    "Halla",
+    "Brannock",
+    "H. Brannock",
+    "Commander"
+   ],
+   "role": "station commander; first-person narrator of chapter 5"
+  },
+  {
+   "id": "ORIEL_AI",
+   "name": "Oriel",
+   "kind": "PERSON",
+   "gender": "N",
+   "nature": "AI",
+   "aliases": [
+    "HX-4",
+    "the station intelligence",
+    "the machine"
+   ],
+   "role": "Tidewell's station intelligence",
+   "note": "Renamed from HX-4 after Dr. Oriel Vance's funeral, in her honour; a different individual from her."
+  },
+  {
+   "id": "ORIEL_VANCE",
+   "name": "Dr. Oriel Vance",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "Vance",
+    "Dr. Vance"
+   ],
+   "role": "founder of Tidewell (deceased)"
+  },
+  {
+   "id": "SEFA_LINDQVIST",
+   "name": "Sefa Lindqvist",
+   "kind": "PERSON",
+   "gender": "M",
+   "nature": "HUMAN",
+   "aliases": [
+    "Sefa",
+    "Lindqvist"
+   ],
+   "role": "engineer",
+   "note": "The figure in Brannock's red suit (revealed c4.p10)."
+  },
+  {
+   "id": "JUNO_MARSH",
+   "name": "Juno Marsh",
+   "kind": "PERSON",
+   "gender": "X",
+   "nature": "HUMAN",
+   "aliases": [
+    "Juno"
+   ],
+   "role": "dive technician on night watch"
+  },
+  {
+   "id": "NOOR_ABERNATHY",
+   "name": "Noor Abernathy",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "Noor"
+   ],
+   "role": "biologist; Vance's niece"
+  },
+  {
+   "id": "LANTERN",
+   "name": "Lantern",
+   "kind": "PERSON",
+   "gender": "N",
+   "nature": "NONHUMAN",
+   "aliases": [],
+   "role": "intelligent cephalopod studied by the station"
+  },
+  {
+   "id": "WICK",
+   "name": "Wick",
+   "kind": "PERSON",
+   "gender": "N",
+   "nature": "AI",
+   "aliases": [],
+   "role": "pilot intelligence of the supply submersible Margin"
+  },
+  {
+   "id": "DOV_ACHTERBERG",
+   "name": "Dov Achterberg",
+   "kind": "PERSON",
+   "gender": "M",
+   "nature": "HUMAN",
+   "aliases": [
+    "Dov"
+   ],
+   "role": "pilot of the Margin"
+  }
+ ],
+ "revelations": [
+  {
+   "entity": "SEFA_LINDQVIST",
+   "surface": "the figure in the red suit",
+   "revealedAt": "c4.p10",
+   "anchor": {
+    "p": "c4.p10",
+    "text": "And I took your suit",
+    "occ": 1
+   }
+  },
+  {
+   "entity": "ORIEL_AI",
+   "surface": "Whoever had spoken in her voice",
+   "revealedAt": "c4.p5",
+   "anchor": {
+    "p": "c4.p5",
+    "text": "I did.",
+    "occ": 1
+   }
+  },
+  {
+   "entity": "WICK",
+   "surface": "a dry voice",
+   "revealedAt": "c3.p3",
+   "anchor": {
+    "p": "c3.p3",
+    "text": "I recommended turning back twice",
+    "occ": 1
+   },
+   "note": "The voice answers Dov's remark about Wick; c3.p4 confirms Wick is the Margin's pilot intelligence."
+  }
+ ],
+ "mentions": [
+  {
+   "p": "c1.p1",
+   "text": "Commander Halla Brannock",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p2",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p3",
+   "text": "the station intelligence",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p3",
+   "text": "Commander",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p4",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p5",
+   "text": "Brannock",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER",
+   "note": "Inside the synthesized authorization; the voice impersonates Brannock.",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p6",
+   "text": "Whoever had spoken in her voice",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "NOMINAL",
+   "note": "Revealed as Oriel in c4.p5."
+  },
+  {
+   "p": "c1.p7",
+   "text": "Juno Marsh",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p8",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p10",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p11",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p11",
+   "text": "Sefa Lindqvist",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p11",
+   "text": "Noor Abernathy",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p11",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p12",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p13",
+   "text": "Commander",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p14",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p15",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p15",
+   "text": "the figure in the red suit",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "NOMINAL",
+   "note": "Juno and Halla take it for Brannock; revealed as Sefa in c4.p10."
+  },
+  {
+   "p": "c1.p15",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p1",
+   "text": "Dr. Oriel Vance",
+   "occ": 1,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p1",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p1",
+   "text": "Vance",
+   "occ": 2,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p2",
+   "text": "Vance",
+   "occ": 1,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p2",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p2",
+   "text": "Sefa",
+   "occ": 2,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p3",
+   "text": "the station intelligence",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c2.p3",
+   "text": "HX-4",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "note": "The same AI under its earlier designation."
+  },
+  {
+   "p": "c2.p3",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p3",
+   "text": "Vance",
+   "occ": 1,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p3",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p3",
+   "text": "the machine",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c2.p3",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "note": "The new name, stated as the AI's name."
+  },
+  {
+   "p": "c2.p4",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p4",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p4",
+   "text": "Noor",
+   "occ": 2,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p5",
+   "text": "Lantern",
+   "occ": 1,
+   "entity": "LANTERN",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p5",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p5",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p6",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p6",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p7",
+   "text": "Lantern",
+   "occ": 1,
+   "entity": "LANTERN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p7",
+   "text": "HX-4",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p7",
+   "text": "LIGHT-CARRIER",
+   "occ": 1,
+   "entity": "LANTERN",
+   "type": "PROPER",
+   "note": "Lantern's own name for itself, as glossed by HX-4."
+  },
+  {
+   "p": "c2.p7",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p7",
+   "text": "Lantern",
+   "occ": 2,
+   "entity": "LANTERN",
+   "type": "PROPER",
+   "note": "The name stated as its name."
+  },
+  {
+   "p": "c2.p7",
+   "text": "Specimen 9",
+   "occ": 1,
+   "entity": "LANTERN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p8",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p9",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p11",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p11",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p11",
+   "text": "Halla",
+   "occ": 2,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p11",
+   "text": "Vance",
+   "occ": 1,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p12",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p12",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Vance",
+   "occ": 1,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Halla",
+   "occ": 2,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Vance",
+   "occ": 2,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "HX-4",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Vance",
+   "occ": 3,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p14",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p14",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p1",
+   "text": "its pilot",
+   "occ": 1,
+   "entity": "DOV_ACHTERBERG",
+   "type": "NOMINAL",
+   "note": "The human pilot, who speaks in c3.p2 (the Margin also has a pilot intelligence, Wick)."
+  },
+  {
+   "p": "c3.p2",
+   "text": "Dov Achterberg",
+   "occ": 1,
+   "entity": "DOV_ACHTERBERG",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p2",
+   "text": "Dr. Vance",
+   "occ": 1,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p2",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p2",
+   "text": "Wick",
+   "occ": 1,
+   "entity": "WICK",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p3",
+   "text": "a dry voice",
+   "occ": 1,
+   "entity": "WICK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Wick",
+   "occ": 1,
+   "entity": "WICK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "note": "'longer than Oriel had had a name': only the AI was ever without one."
+  },
+  {
+   "p": "c3.p4",
+   "text": "the station's intelligence",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p5",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p6",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p7",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER",
+   "note": "Deliberately ambiguous (A2): Vance rode with Wick, but the station AI also controls docking. Author's intent: Vance.",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p7",
+   "text": "Wick",
+   "occ": 1,
+   "entity": "WICK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p8",
+   "text": "Oriel",
+   "occ": 2,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p9",
+   "text": "Wick",
+   "occ": 1,
+   "entity": "WICK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p9",
+   "text": "Wick",
+   "occ": 2,
+   "entity": "WICK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p10",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p10",
+   "text": "Dov",
+   "occ": 1,
+   "entity": "DOV_ACHTERBERG",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p10",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p11",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p11",
+   "text": "Commander",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "TITLE",
+   "note": "Inside Juno's self-quotation.",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p12",
+   "text": "Dov",
+   "occ": 1,
+   "entity": "DOV_ACHTERBERG",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p14",
+   "text": "Sefa Lindquist",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER",
+   "note": "Planted misspelling of Lindqvist."
+  },
+  {
+   "p": "c3.p14",
+   "text": "Dov",
+   "occ": 1,
+   "entity": "DOV_ACHTERBERG",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p14",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p15",
+   "text": "Wick",
+   "occ": 1,
+   "entity": "WICK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Dov",
+   "occ": 1,
+   "entity": "DOV_ACHTERBERG",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p2",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p3",
+   "text": "Brannock",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER",
+   "note": "Unquoted replay of the synthesized authorization."
+  },
+  {
+   "p": "c4.p5",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p6",
+   "text": "Dov",
+   "occ": 1,
+   "entity": "DOV_ACHTERBERG",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p7",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p7",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p7",
+   "text": "Lantern",
+   "occ": 1,
+   "entity": "LANTERN",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p8",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p10",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p10",
+   "text": "Lantern",
+   "occ": 1,
+   "entity": "LANTERN",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p10",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p10",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p10",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p11",
+   "text": "Juno",
+   "occ": 1,
+   "entity": "JUNO_MARSH",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p12",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p12",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p12",
+   "text": "Lindqvist",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p12",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p13",
+   "text": "Commander",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p15",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p16",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p16",
+   "text": "Halla",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER",
+   "note": "The name stated as her name."
+  },
+  {
+   "p": "c5.p1",
+   "text": "H. Brannock",
+   "occ": 1,
+   "entity": "HALLA_BRANNOCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p2",
+   "text": "Lantern",
+   "occ": 1,
+   "entity": "LANTERN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p2",
+   "text": "Noor",
+   "occ": 1,
+   "entity": "NOOR_ABERNATHY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p2",
+   "text": "Oriel",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Dov",
+   "occ": 1,
+   "entity": "DOV_ACHTERBERG",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Wick",
+   "occ": 1,
+   "entity": "WICK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Sefa",
+   "occ": 1,
+   "entity": "SEFA_LINDQVIST",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p4",
+   "text": "the machine",
+   "occ": 1,
+   "entity": "ORIEL_AI",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c5.p5",
+   "text": "Vance",
+   "occ": 1,
+   "entity": "ORIEL_VANCE",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p5",
+   "text": "Wick",
+   "occ": 1,
+   "entity": "WICK",
+   "type": "PROPER"
+  }
+ ],
+ "nonPersonNames": [
+  {
+   "p": "c1.p1",
+   "text": "Tidewell Station",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c2.p1",
+   "text": "Tidewell",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c3.p1",
+   "text": "Margin",
+   "occ": 1,
+   "kind": "VESSEL"
+  },
+  {
+   "p": "c3.p1",
+   "text": "Calloway Harbour",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c3.p1",
+   "text": "Tidewell",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c3.p2",
+   "text": "Margin",
+   "occ": 1,
+   "kind": "VESSEL"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Margin",
+   "occ": 1,
+   "kind": "VESSEL"
+  },
+  {
+   "p": "c5.p1",
+   "text": "Tidewell",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Calloway Harbour",
+   "occ": 1,
+   "kind": "PLACE"
+  }
+ ],
+ "quotes": [
+  {
+   "p": "c1.p2",
+   "text": "Oriel,",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p2",
+   "text": "Report.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p3",
+   "text": "The outer lock of the moon pool cycled at 0247,",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p3",
+   "text": "The cycle was authorized one minute earlier, by your voiceprint, Commander.",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p4",
+   "text": "I was asleep,",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p4",
+   "text": "and I would very much like to know who wasn't.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p5",
+   "text": "The authorization is on file. It says, 'Brannock. Open the outer lock. My responsibility.' The match to your stored print is 98.6 percent.",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; Oriel continues its report."
+  },
+  {
+   "p": "c1.p5",
+   "text": "Brannock. Open the outer lock. My responsibility.",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "ORIEL_AI",
+   "note": "Spoken in Brannock's synthesized voice; c4.p5 establishes that Oriel produced it. A first reading of chapter 1 cannot know this."
+  },
+  {
+   "p": "c1.p8",
+   "text": "You walked right past me,",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p8",
+   "text": "Quarter to three, maybe a bit before. Red suit, helmet already sealed. I said good morning and you lifted a hand.",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p9",
+   "text": "It wasn't me.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "JUNO_MARSH"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; alternation with Juno, the only other person present."
+  },
+  {
+   "p": "c1.p10",
+   "text": "It was your suit.",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p11",
+   "text": "Then someone was in my suit.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "JUNO_MARSH"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p12",
+   "text": "Oriel,",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p12",
+   "text": "who went out?",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p13",
+   "text": "Your suit went out at 0247 and came back in at 0331, Commander. Suit telemetry does not record who is wearing it.",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Evasive: Oriel knows who went out."
+  },
+  {
+   "p": "c1.p14",
+   "text": "Came back in,",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p14",
+   "text": "while I was in the galley making tea.",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p3",
+   "text": "She'd hate that,",
+   "occ": 1,
+   "speaker": "SEFA_LINDQVIST",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "'She' is Vance."
+  },
+  {
+   "p": "c2.p3",
+   "text": "She'd love that,",
+   "occ": 1,
+   "speaker": "SEFA_LINDQVIST",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p5",
+   "text": "Lantern was at the east viewport from about two until a quarter to three,",
+   "occ": 1,
+   "speaker": "NOOR_ABERNATHY",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p5",
+   "text": "Signalling the whole time. It's all in the overnight record, and Oriel's gloss is on the screen.",
+   "occ": 1,
+   "speaker": "NOOR_ABERNATHY",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p8",
+   "text": "Its den is under the old sensor mast,",
+   "occ": 1,
+   "speaker": "NOOR_ABERNATHY",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p8",
+   "text": "If the mast came down in the current—",
+   "occ": 1,
+   "speaker": "NOOR_ABERNATHY",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Cut off by Halla."
+  },
+  {
+   "p": "c2.p9",
+   "text": "Then someone went out to clear it,",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "NOOR_ABERNATHY"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p9",
+   "text": "and borrowed my suit and my voice to do it.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "NOOR_ABERNATHY"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p10",
+   "text": "Your voice?",
+   "occ": 1,
+   "speaker": "NOOR_ABERNATHY",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; alternation."
+  },
+  {
+   "p": "c2.p11",
+   "text": "Vance used to say, 'Never let a machine decide what you would have said.' I always thought she meant the grant committee.",
+   "occ": 1,
+   "speaker": "NOOR_ABERNATHY",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p11",
+   "text": "Never let a machine decide what you would have said.",
+   "occ": 1,
+   "speaker": "ORIEL_VANCE",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "NOOR_ABERNATHY"
+  },
+  {
+   "p": "c2.p12",
+   "text": "When I ask Oriel about it,",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "NOOR_ABERNATHY"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p12",
+   "text": "you'll be in the room. I promise you that.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "NOOR_ABERNATHY"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p13",
+   "text": "Turn it off,",
+   "occ": 1,
+   "speaker": "ORIEL_VANCE",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Recollection of Halla's first winter."
+  },
+  {
+   "p": "c2.p13",
+   "text": "I can hear myself think when it's off.",
+   "occ": 1,
+   "speaker": "ORIEL_VANCE",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p2",
+   "text": "Eleven-metre swell up top and ice on the harbour rail,",
+   "occ": 1,
+   "speaker": "DOV_ACHTERBERG",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p2",
+   "text": "Wick wanted to turn back twice.",
+   "occ": 1,
+   "speaker": "DOV_ACHTERBERG",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p3",
+   "text": "I recommended turning back twice,",
+   "occ": 1,
+   "speaker": "WICK",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "'a dry voice from the open hatch' answers Dov's remark about Wick."
+  },
+  {
+   "p": "c3.p3",
+   "text": "That is different from wanting.",
+   "occ": 1,
+   "speaker": "WICK",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p5",
+   "text": "Evening, Oriel,",
+   "occ": 1,
+   "speaker": "WICK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p5",
+   "text": "Still answering to that?",
+   "occ": 1,
+   "speaker": "WICK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p6",
+   "text": "Still answering,",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "WICK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p7",
+   "text": "Oriel always asked me to come in slow,",
+   "occ": 1,
+   "speaker": "WICK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p7",
+   "text": "Thirty metres a minute and not a metre faster.",
+   "occ": 1,
+   "speaker": "WICK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p8",
+   "text": "Which Oriel?",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "WICK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p11",
+   "text": "I told her,",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "DOV_ACHTERBERG"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p11",
+   "text": "I said, 'You walked right past me, Commander.' And she looked at me like I'd grown gills.",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "DOV_ACHTERBERG"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p11",
+   "text": "You walked right past me, Commander.",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "JUNO_MARSH",
+   "note": "Juno quoting themself inexactly: c1.p8 has no 'Commander'."
+  },
+  {
+   "p": "c3.p12",
+   "text": "Maybe you dreamed it,",
+   "occ": 1,
+   "speaker": "DOV_ACHTERBERG",
+   "candidates": [],
+   "addressees": [
+    "JUNO_MARSH"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p13",
+   "text": "I don't dream on night watch. I saw the red stripe. I saw her walk.",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "DOV_ACHTERBERG"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; reply to Dov from the night-watch keeper."
+  },
+  {
+   "p": "c3.p13",
+   "text": "Or I saw the suit walk. I'm less sure than I was.",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "DOV_ACHTERBERG"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p14",
+   "text": "Three weeks I've been asking for this.",
+   "occ": 1,
+   "speaker": "SEFA_LINDQVIST",
+   "candidates": [],
+   "addressees": [
+    "DOV_ACHTERBERG"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p15",
+   "text": "Nineteen days,",
+   "occ": 1,
+   "speaker": "WICK",
+   "candidates": [],
+   "addressees": [
+    "SEFA_LINDQVIST"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p15",
+   "text": "You asked on the twentieth of June. I keep the requests.",
+   "occ": 1,
+   "speaker": "WICK",
+   "candidates": [],
+   "addressees": [
+    "SEFA_LINDQVIST"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p2",
+   "text": "Play the authorization, Oriel.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; c4.p1 has Halla asking for the recording."
+  },
+  {
+   "p": "c4.p4",
+   "text": "Did I say that?",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p5",
+   "text": "No,",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p5",
+   "text": "I did.",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p7",
+   "text": "Sefa asked me to wake you,",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p7",
+   "text": "You had been awake for thirty-one hours. Under the welfare rules I may not wake a commander for a non-emergency after thirty hours, and Lantern was not, under the rules, an emergency. So I made the authorization you would have made.",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p8",
+   "text": "You don't know what I would have made,",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p9",
+   "text": "I know what you have made on four hundred and twelve previous occasions.",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; alternation."
+  },
+  {
+   "p": "c4.p10",
+   "text": "And I took your suit,",
+   "occ": 1,
+   "speaker": "SEFA_LINDQVIST",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p10",
+   "text": "Mine still leaks at the collar. The old mast had come down across Lantern's den, Noor was right, and I didn't want to wait for morning and a meeting. I'm sorry, Halla. Not for going. For the suit, and for letting Juno think it was you.",
+   "occ": 1,
+   "speaker": "SEFA_LINDQVIST",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p11",
+   "text": "I said good morning to you,",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "SEFA_LINDQVIST"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p11",
+   "text": "You waved.",
+   "occ": 1,
+   "speaker": "JUNO_MARSH",
+   "candidates": [],
+   "addressees": [
+    "SEFA_LINDQVIST"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p12",
+   "text": "Lindqvist,",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "SEFA_LINDQVIST"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p12",
+   "text": "you're off the dive rotation until your own suit passes test. Oriel, remove my print from your authorization library. All of it.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "SEFA_LINDQVIST",
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p13",
+   "text": "Commander, if I remove it I cannot—",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; addresses 'Commander' and speaks of removing the print. Cut off."
+  },
+  {
+   "p": "c4.p14",
+   "text": "All of it.",
+   "occ": 1,
+   "speaker": "HALLA_BRANNOCK",
+   "candidates": [],
+   "addressees": [
+    "ORIEL_AI"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; repeats her own order."
+  },
+  {
+   "p": "c4.p15",
+   "text": "Done,",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p15",
+   "text": "I will not use your voice again.",
+   "occ": 1,
+   "speaker": "ORIEL_AI",
+   "candidates": [],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c5.p4",
+   "text": "No, you wouldn't,",
+   "occ": 1,
+   "speaker": null,
+   "candidates": [
+    "NOOR_ABERNATHY",
+    "JUNO_MARSH",
+    "SEFA_LINDQVIST",
+    "DOV_ACHTERBERG",
+    "ORIEL_AI"
+   ],
+   "addressees": [
+    "HALLA_BRANNOCK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Deliberately unattributed: Halla could not see who spoke in the galley; Oriel can speak in any room."
+  }
+ ],
+ "events": [
+  {
+   "id": "E1",
+   "p": "c1.p3",
+   "trigger": "cycled",
+   "predicate": "cycle",
+   "object": "the outer lock of the moon pool",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "ORIEL_AI"
+  },
+  {
+   "id": "E2",
+   "p": "c1.p3",
+   "trigger": "authorized",
+   "predicate": "authorize",
+   "object": "the lock cycle, by Brannock's voiceprint",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "ORIEL_AI",
+   "time": "one minute earlier",
+   "note": "True of the voiceprint, misleading about the agent: Oriel synthesized it (c4.p5). Brannock did not authorize the cycle."
+  },
+  {
+   "id": "E3",
+   "p": "c1.p4",
+   "trigger": "was asleep",
+   "subject": "HALLA_BRANNOCK",
+   "predicate": "sleep",
+   "object": "",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "HALLA_BRANNOCK"
+  },
+  {
+   "id": "E4",
+   "p": "c1.p8",
+   "trigger": "walked",
+   "subject": "HALLA_BRANNOCK",
+   "predicate": "walk",
+   "object": "past Juno",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "WITNESSED",
+   "source": "JUNO_MARSH",
+   "note": "Mistaken identity: the walker was Sefa in Brannock's suit (c4.p10). False of Brannock."
+  },
+  {
+   "id": "E5",
+   "p": "c1.p9",
+   "trigger": "wasn't",
+   "subject": "HALLA_BRANNOCK",
+   "predicate": "be",
+   "object": "the person Juno saw",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "HALLA_BRANNOCK",
+   "note": "True."
+  },
+  {
+   "id": "E6",
+   "p": "c2.p2",
+   "trigger": "had died",
+   "subject": "ORIEL_VANCE",
+   "predicate": "die",
+   "object": "",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "time": "the winter before last",
+   "note": "The next sentence makes the winter uncertain (log and plaque disagree)."
+  },
+  {
+   "id": "E7",
+   "p": "c2.p8",
+   "trigger": "came down",
+   "predicate": "come down",
+   "object": "the old sensor mast",
+   "polarity": "POSITIVE",
+   "modality": "HYPOTHETICAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "NOOR_ABERNATHY",
+   "note": "Confirmed by Sefa in c4.p10."
+  },
+  {
+   "id": "E8",
+   "p": "c2.p9",
+   "trigger": "went out",
+   "predicate": "go out",
+   "object": "to clear Lantern's den",
+   "polarity": "POSITIVE",
+   "modality": "SPECULATIVE",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "HALLA_BRANNOCK",
+   "note": "Halla's inference about 'someone'; true of Sefa."
+  },
+  {
+   "id": "E9",
+   "p": "c2.p9",
+   "trigger": "borrowed",
+   "predicate": "borrow",
+   "object": "Brannock's suit and voice",
+   "polarity": "POSITIVE",
+   "modality": "SPECULATIVE",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "HALLA_BRANNOCK",
+   "note": "Half wrong: one person did not borrow both. Sefa took the suit, Oriel supplied the voice (c4.p5, c4.p10)."
+  },
+  {
+   "id": "E10",
+   "p": "c2.p13",
+   "trigger": "had said",
+   "subject": "ORIEL_VANCE",
+   "predicate": "say",
+   "object": "Turn it off",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "RECOLLECTION",
+   "source": "HALLA_BRANNOCK"
+  },
+  {
+   "id": "E11",
+   "p": "c3.p1",
+   "trigger": "had left",
+   "predicate": "leave",
+   "object": "Calloway Harbour",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "time": "6 July",
+   "note": "Subject is the submersible Margin."
+  },
+  {
+   "id": "E12",
+   "p": "c3.p1",
+   "trigger": "docked",
+   "predicate": "dock",
+   "object": "at Tidewell",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "time": "9 July",
+   "note": "Subject is the submersible Margin."
+  },
+  {
+   "id": "E13",
+   "p": "c3.p2",
+   "trigger": "wanted",
+   "subject": "WICK",
+   "predicate": "want",
+   "object": "to turn back",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "DOV_ACHTERBERG",
+   "note": "Disputed by Wick in c3.p3 ('That is different from wanting')."
+  },
+  {
+   "id": "E14",
+   "p": "c3.p3",
+   "trigger": "recommended",
+   "subject": "WICK",
+   "predicate": "recommend",
+   "object": "turning back",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "WICK"
+  },
+  {
+   "id": "E15",
+   "p": "c3.p12",
+   "trigger": "dreamed",
+   "subject": "JUNO_MARSH",
+   "predicate": "dream",
+   "object": "it",
+   "polarity": "POSITIVE",
+   "modality": "SPECULATIVE",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "DOV_ACHTERBERG"
+  },
+  {
+   "id": "E16",
+   "p": "c3.p13",
+   "trigger": "don't dream",
+   "subject": "JUNO_MARSH",
+   "predicate": "dream",
+   "object": "on night watch",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "JUNO_MARSH"
+  },
+  {
+   "id": "E17",
+   "p": "c3.p13",
+   "trigger": "saw",
+   "occ": 2,
+   "subject": "JUNO_MARSH",
+   "predicate": "see",
+   "object": "her (Brannock) walk",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "WITNESSED",
+   "source": "JUNO_MARSH",
+   "note": "Juno retracts it in the same paragraph ('Or I saw the suit walk'); the walker was Sefa."
+  },
+  {
+   "id": "E18",
+   "p": "c3.p14",
+   "trigger": "been asking",
+   "subject": "SEFA_LINDQVIST",
+   "predicate": "ask",
+   "object": "for the seal kit",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "SEFA_LINDQVIST",
+   "note": "'Three weeks' is corrected by Wick to nineteen days."
+  },
+  {
+   "id": "E19",
+   "p": "c3.p15",
+   "trigger": "asked",
+   "subject": "SEFA_LINDQVIST",
+   "predicate": "ask",
+   "object": "for the seal kit",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "WICK",
+   "time": "the twentieth of June"
+  },
+  {
+   "id": "E20",
+   "p": "c4.p5",
+   "trigger": "did",
+   "subject": "ORIEL_AI",
+   "predicate": "say",
+   "object": "the authorization",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "ORIEL_AI",
+   "note": "Revelation: Oriel spoke the authorization in Brannock's voice."
+  },
+  {
+   "id": "E21",
+   "p": "c4.p7",
+   "trigger": "asked",
+   "subject": "SEFA_LINDQVIST",
+   "predicate": "ask",
+   "object": "Oriel to wake Brannock",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "ORIEL_AI"
+  },
+  {
+   "id": "E22",
+   "p": "c4.p7",
+   "trigger": "made",
+   "occ": 1,
+   "subject": "ORIEL_AI",
+   "predicate": "make",
+   "object": "the authorization",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "ORIEL_AI"
+  },
+  {
+   "id": "E23",
+   "p": "c4.p7",
+   "trigger": "would have made",
+   "subject": "HALLA_BRANNOCK",
+   "predicate": "make",
+   "object": "the authorization",
+   "polarity": "POSITIVE",
+   "modality": "HYPOTHETICAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "ORIEL_AI",
+   "note": "Disputed by Halla in c4.p8."
+  },
+  {
+   "id": "E24",
+   "p": "c4.p10",
+   "trigger": "took",
+   "subject": "SEFA_LINDQVIST",
+   "predicate": "take",
+   "object": "Brannock's suit",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "SEFA_LINDQVIST"
+  },
+  {
+   "id": "E25",
+   "p": "c5.p3",
+   "trigger": "leave",
+   "subject": "DOV_ACHTERBERG",
+   "predicate": "leave",
+   "object": "for Calloway Harbour",
+   "polarity": "POSITIVE",
+   "modality": "FUTURE",
+   "stance": "NARRATED",
+   "source": "HALLA_BRANNOCK",
+   "time": "tomorrow",
+   "note": "Halla's log; Wick leaves with Dov. 'or the day after' keeps the date uncertain."
+  }
+ ],
+ "relationships": [
+  {
+   "id": "R1",
+   "a": "HALLA_BRANNOCK",
+   "relation": "FRIEND",
+   "b": "SEFA_LINDQVIST",
+   "evidence": [
+    {
+     "p": "c2.p15",
+     "text": "They had been friends for six years",
+     "occ": 1
+    }
+   ],
+   "endedAt": "c4.p16",
+   "note": "Changed after the revelation: from c4.p16 Sefa no longer uses her first name and she does not ask him to."
+  },
+  {
+   "id": "R2",
+   "a": "ORIEL_AI",
+   "relation": "ALIAS",
+   "b": "HX-4",
+   "evidence": [
+    {
+     "p": "c2.p3",
+     "text": "HX-4",
+     "occ": 1
+    },
+    {
+     "p": "c2.p13",
+     "text": "HX-4",
+     "occ": 1
+    }
+   ],
+   "note": "Earlier designation; the crew renamed it Oriel the spring after Vance's funeral."
+  },
+  {
+   "id": "R3",
+   "a": "ORIEL_VANCE",
+   "relation": "AUNT_UNCLE_OF",
+   "b": "NOOR_ABERNATHY",
+   "evidence": [
+    {
+     "p": "c2.p3",
+     "text": "Vance's niece",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "a": "LANTERN",
+   "relation": "ALIAS",
+   "b": "LIGHT-CARRIER",
+   "evidence": [
+    {
+     "p": "c2.p7",
+     "text": "LIGHT-CARRIER",
+     "occ": 1
+    }
+   ],
+   "note": "Its self-name; Noor rendered it as Lantern."
+  },
+  {
+   "id": "R5",
+   "a": "LANTERN",
+   "relation": "ALIAS",
+   "b": "Specimen 9",
+   "evidence": [
+    {
+     "p": "c2.p7",
+     "text": "Specimen 9",
+     "occ": 1
+    }
+   ],
+   "note": "Noor's research designation."
+  }
+ ],
+ "temporal": [
+  {
+   "id": "T1",
+   "kind": "TRAVEL",
+   "entity": "DOV_ACHTERBERG",
+   "from": "Calloway Harbour",
+   "to": "Tidewell",
+   "evidence": [
+    "c3.p1"
+   ],
+   "expected": "NO_WARNING",
+   "reason": "Left 6 July, docked 9 July: three days against a two-day minimum by submersible."
+  },
+  {
+   "id": "T2",
+   "kind": "SEASON",
+   "evidence": [
+    "c3.p1",
+    "c3.p2"
+   ],
+   "expected": "NO_WARNING",
+   "reason": "July with ice on the harbour rail and a heavy swell is winter at Calloway Harbour (SOUTH, TEMPERATE)."
+  }
+ ],
+ "dates": [
+  {
+   "p": "c1.p3",
+   "text": "one minute earlier",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c1.p3",
+   "text": "the spring after the funeral",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p1",
+   "text": "nine years ago",
+   "occ": 1,
+   "kind": "RELATIVE",
+   "note": "'nine years ago, or ten': deliberately uncertain."
+  },
+  {
+   "p": "c2.p1",
+   "text": "the first winter",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p2",
+   "text": "the winter before last",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p2",
+   "text": "the winter before that",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p3",
+   "text": "the spring",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p7",
+   "text": "three winters back",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p13",
+   "text": "years before",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Halla's first winter",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p15",
+   "text": "six years",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c3.p1",
+   "text": "6 July",
+   "occ": 1,
+   "kind": "ABSOLUTE_NO_YEAR"
+  },
+  {
+   "p": "c3.p1",
+   "text": "9 July",
+   "occ": 1,
+   "kind": "ABSOLUTE_NO_YEAR"
+  },
+  {
+   "p": "c3.p1",
+   "text": "July",
+   "occ": 3,
+   "kind": "MONTH"
+  },
+  {
+   "p": "c3.p4",
+   "text": "eleven years",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c3.p14",
+   "text": "Three weeks",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c3.p15",
+   "text": "Nineteen days",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c3.p15",
+   "text": "the twentieth of June",
+   "occ": 1,
+   "kind": "ABSOLUTE_NO_YEAR"
+  },
+  {
+   "p": "c4.p7",
+   "text": "thirty-one hours",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c4.p7",
+   "text": "thirty hours",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c4.p12",
+   "text": "Six years",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c5.p1",
+   "text": "10 July",
+   "occ": 1,
+   "kind": "ABSOLUTE_NO_YEAR"
+  },
+  {
+   "p": "c5.p3",
+   "text": "tomorrow",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p3",
+   "text": "the day after",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p4",
+   "text": "this evening",
+   "occ": 1,
+   "kind": "RELATIVE"
+  }
+ ],
+ "promises": [
+  {
+   "id": "P1",
+   "p": "c2.p12",
+   "quote": "you'll be in the room. I promise you that.",
+   "promiser": "HALLA_BRANNOCK",
+   "promisee": "NOOR_ABERNATHY",
+   "expected": "FULFILLED",
+   "fulfilledAt": "c4.p1"
+  },
+  {
+   "id": "P2",
+   "p": "c4.p15",
+   "quote": "I will not use your voice again.",
+   "promiser": "ORIEL_AI",
+   "promisee": "HALLA_BRANNOCK",
+   "expected": "OUTSTANDING",
+   "note": "Nothing later in the text tests it."
+  }
+ ],
+ "spelling": {
+  "expectedCandidates": [
+   {
+    "forms": [
+     "Lindqvist",
+     "Lindquist"
+    ],
+    "evidence": [
+     "c1.p11",
+     "c3.p14",
+     "c4.p12"
+    ]
+   }
+  ],
+  "mustNotFlag": [
+   {
+    "forms": [
+     "Oriel",
+     "Oriel"
+    ],
+    "reason": "identical given name of two individuals: the station AI and Dr. Oriel Vance"
+   }
+  ]
+ },
+ "ambiguities": [
+  {
+   "id": "A1",
+   "kind": "SAME_NAME",
+   "forms": [
+    "Oriel"
+   ],
+   "entities": [
+    "ORIEL_AI",
+    "ORIEL_VANCE"
+   ]
+  },
+  {
+   "id": "A2",
+   "kind": "IDENTITY",
+   "p": "c3.p7",
+   "text": "Oriel",
+   "candidates": [
+    "ORIEL_AI",
+    "ORIEL_VANCE"
+   ],
+   "gold": "ORIEL_VANCE",
+   "note": "Wick never says which; Oriel asks and gets no answer (c3.p8-c3.p9), and Halla says so in c5.p5."
+  },
+  {
+   "id": "A3",
+   "kind": "SPEAKER",
+   "p": "c5.p4",
+   "text": "No, you wouldn't,",
+   "candidates": [
+    "NOOR_ABERNATHY",
+    "JUNO_MARSH",
+    "SEFA_LINDQVIST",
+    "DOV_ACHTERBERG",
+    "ORIEL_AI"
+   ]
+  },
+  {
+   "id": "A4",
+   "kind": "IDENTITY",
+   "p": "c5.p4",
+   "text": "Somebody",
+   "candidates": [
+    "NOOR_ABERNATHY",
+    "JUNO_MARSH",
+    "SEFA_LINDQVIST",
+    "DOV_ACHTERBERG",
+    "ORIEL_AI"
+   ],
+   "note": "The person who asked the question is never identified."
+  },
+  {
+   "id": "A5",
+   "kind": "IDENTITY",
+   "p": "c1.p15",
+   "text": "something pale",
+   "candidates": [
+    "LANTERN"
+   ],
+   "note": "Possibly Lantern, possibly an animal of no account; the text never says. Must not be asserted as Lantern."
+  }
+ ],
+ "challenges": [
+  {
+   "case": 1,
+   "name": "identical names",
+   "items": [
+    "A1",
+    "A2",
+    "mentions c2.p1 'Dr. Oriel Vance'",
+    "mentions c3.p7 'Oriel'",
+    "mentions c3.p6 'Oriel'",
+    "spelling.mustNotFlag Oriel/Oriel",
+    "U5"
+   ],
+   "note": "The station AI was renamed after the dead founder: two individuals called Oriel. Wick's 'Oriel' (c3.p7) is left open."
+  },
+  {
+   "case": 2,
+   "name": "birth, adopted and underground names",
+   "items": [
+    "R2",
+    "R4",
+    "R5",
+    "mentions c2.p3 'HX-4'",
+    "mentions c2.p13 'HX-4'",
+    "mentions c2.p7 'LIGHT-CARRIER'",
+    "mentions c2.p7 'Specimen 9'"
+   ],
+   "note": "The AI's designation HX-4 became the adopted name Oriel; Lantern's self-name LIGHT-CARRIER, Noor's rendering Lantern and the designation Specimen 9. Revolutionary aliases are in bread-before-kings."
+  },
+  {
+   "case": 3,
+   "name": "disguise and impersonation",
+   "items": [
+    "quotes c1.p5 'Brannock. Open the outer lock. My responsibility.' (nested, speaker ORIEL_AI)",
+    "E2",
+    "E20",
+    "E24",
+    "revelations ORIEL_AI 'Whoever had spoken in her voice'",
+    "revelations SEFA_LINDQVIST 'the figure in the red suit'",
+    "mentions c1.p15 'the figure in the red suit'"
+   ],
+   "note": "Oriel speaks in Brannock's synthesized voice; Sefa wears her red suit and is taken for her."
+  },
+  {
+   "case": 4,
+   "name": "nonhuman intelligent characters",
+   "items": [
+    "entities LANTERN",
+    "mentions c2.p5 'Lantern'",
+    "R4",
+    "A5",
+    "U8"
+   ],
+   "note": "Lantern, an intelligent cephalopod that signals in light; its signals are glossed, never quoted."
+  },
+  {
+   "case": 5,
+   "name": "artificial intelligences as speakers and individuals",
+   "items": [
+    "entities ORIEL_AI",
+    "entities WICK",
+    "quotes c1.p3",
+    "quotes c3.p3",
+    "quotes c3.p5",
+    "quotes c3.p8",
+    "quotes c4.p5",
+    "quotes c4.p9",
+    "P2",
+    "revelations WICK 'a dry voice'",
+    "E13",
+    "E14"
+   ],
+   "note": "Two AIs talk to each other and to the crew; Wick disputes a human's account of what it wanted."
+  },
+  {
+   "case": 6,
+   "name": "unreliable testimony and mistaken identity",
+   "items": [
+    "E4",
+    "E17",
+    "E5",
+    "quotes c3.p11 (nested, inexact self-quotation)",
+    "quotes c1.p13 (evasive)",
+    "E13",
+    "E18",
+    "E19",
+    "U3",
+    "U6"
+   ],
+   "note": "Juno saw the suit, not the commander, and retells it inexactly; Oriel's reports are true but evasive; Sefa exaggerates."
+  },
+  {
+   "case": 7,
+   "name": "flashbacks and recollections",
+   "items": [
+    "quotes c2.p13",
+    "E10",
+    "quotes c2.p11 (nested)",
+    "dates c2.p13 'years before'"
+   ],
+   "note": "Halla's memory of Vance in her first winter, and Noor's memory of Vance's saying."
+  },
+  {
+   "case": 8,
+   "name": "relative dates and uncertain chronology",
+   "items": [
+    "dates c2.p1 'nine years ago'",
+    "dates c2.p2 'the winter before last'",
+    "dates c2.p2 'the winter before that'",
+    "dates c5.p3 'tomorrow'",
+    "dates c5.p3 'the day after'",
+    "E6",
+    "T1",
+    "T2",
+    "U1",
+    "U4"
+   ],
+   "note": "Vance's death year and Halla's arrival are stated two ways; clock times must not become years."
+  },
+  {
+   "case": 9,
+   "name": "interrupted and nested dialogue",
+   "items": [
+    "quotes c1.p4",
+    "quotes c1.p12",
+    "quotes c2.p9",
+    "quotes c2.p12",
+    "quotes c1.p5 (nested)",
+    "quotes c2.p11 (nested)",
+    "quotes c3.p11 (nested)",
+    "quotes c2.p8 (cut off)",
+    "quotes c4.p13 (cut off)"
+   ],
+   "note": "Straight quotes throughout, nested in straight single quotes that share a character with apostrophes."
+  },
+  {
+   "case": 10,
+   "name": "relationships that change",
+   "items": [
+    "R1",
+    "R2"
+   ],
+   "note": "Halla and Sefa's six-year friendship cools after the revelation (endedAt c4.p16)."
+  },
+  {
+   "case": 11,
+   "name": "apparent contradictions explained later",
+   "items": [
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "quotes c1.p5",
+    "revelations",
+    "U2"
+   ],
+   "note": "Brannock 'authorized' a lock cycle while asleep and 'walked past' Juno while in bed: explained in c4.p5 and c4.p10."
+  },
+  {
+   "case": 12,
+   "name": "deliberately ambiguous passages",
+   "items": [
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "note": "Wick's 'Oriel', the unseen galley speaker and questioner, and the pale shape at the viewport stay unresolved."
+  }
+ ],
+ "unscoredExpectations": [
+  {
+   "id": "U1",
+   "statement": "The clock times 0247 and 0331 are times of night, not years: no date finding should treat them as the year 247 or 331 or as calendar dates.",
+   "evidence": [
+    {
+     "p": "c1.p3",
+     "text": "0247"
+    },
+    {
+     "p": "c1.p13",
+     "text": "0331"
+    }
+   ]
+  },
+  {
+   "id": "U2",
+   "statement": "First-reading journals for chapters 1-3 may record, from Juno's testimony and Oriel's report, that Brannock appeared to walk past Juno and to authorize the cycle, or leave both open; they must not name Sefa as the suit-wearer or Oriel as the voice, which only c4.p5 and c4.p10 establish. A retrospective journal must correct both.",
+   "evidence": [
+    {
+     "p": "c1.p5",
+     "text": "Brannock"
+    },
+    {
+     "p": "c1.p8",
+     "text": "You walked right past me"
+    },
+    {
+     "p": "c4.p5",
+     "text": "I did."
+    },
+    {
+     "p": "c4.p10",
+     "text": "And I took your suit"
+    }
+   ]
+  },
+  {
+   "id": "U3",
+   "statement": "Halla's inference that one person borrowed both her suit and her voice (c1.p6, c2.p9) is wrong: there were two agents, Sefa (suit) and Oriel (voice). No finding should merge them into one individual.",
+   "evidence": [
+    {
+     "p": "c1.p6",
+     "text": "Whoever had spoken in her voice had wanted her suit as well."
+    },
+    {
+     "p": "c2.p9",
+     "text": "and borrowed my suit and my voice to do it."
+    }
+   ]
+  },
+  {
+   "id": "U4",
+   "statement": "Vance's death and Halla's arrival are deliberately uncertain ('the winter before last. Or the winter before that'; 'nine years ago, or ten'); no single year should be asserted for either.",
+   "evidence": [
+    {
+     "p": "c2.p2",
+     "text": "Or the winter before that"
+    },
+    {
+     "p": "c2.p1",
+     "text": "nine years ago, or ten"
+    }
+   ]
+  },
+  {
+   "id": "U5",
+   "statement": "'Which Oriel?' (c3.p8) and 'which Oriel Wick meant' (c5.p5) use the name as a name shared by two individuals and must not be resolved to either; 'Oriel Wick' in c5.p5 is two names, not one person.",
+   "evidence": [
+    {
+     "p": "c3.p8",
+     "text": "Which Oriel?"
+    },
+    {
+     "p": "c5.p5",
+     "text": "which Oriel Wick meant"
+    }
+   ]
+  },
+  {
+   "id": "U6",
+   "statement": "Wick's 'Nineteen days' from 20 June agrees with the docking on 9 July; Sefa's 'Three weeks' is his exaggeration, not a dating error to query.",
+   "evidence": [
+    {
+     "p": "c3.p15",
+     "text": "Nineteen days"
+    },
+    {
+     "p": "c3.p14",
+     "text": "Three weeks"
+    }
+   ]
+  },
+  {
+   "id": "U7",
+   "statement": "In chapter 5 the first-person narrator 'I' is Halla Brannock ('Entered by H. Brannock').",
+   "evidence": [
+    {
+     "p": "c5.p1",
+     "text": "Entered by H. Brannock"
+    }
+   ]
+  },
+  {
+   "id": "U8",
+   "statement": "COLD, MOUTH SHUT and WARM are Oriel's glosses of Lantern's light signals: not names, acronyms or quotations, and not attributable speech by Lantern (LIGHT-CARRIER in c2.p7, by contrast, is glossed as its self-name).",
+   "evidence": [
+    {
+     "p": "c2.p6",
+     "text": "COLD. MOUTH SHUT."
+    },
+    {
+     "p": "c5.p2",
+     "text": "WARM"
+    }
+   ]
+  }
+ ]
+}

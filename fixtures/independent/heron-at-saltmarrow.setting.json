@@ -1,0 +1,80 @@
+{
+ "schema": "literarynlp.setting.v1",
+ "note": "Author-supplied story bible. Author knowledge: editorial checks may use it, first-reading journals must not.",
+ "calendar": "GREGORIAN",
+ "places": [
+  {
+   "name": "Saltmarrow",
+   "hemisphere": "SOUTH",
+   "climate": "TEMPERATE",
+   "features": []
+  },
+  {
+   "name": "Harlow Cross",
+   "hemisphere": "SOUTH",
+   "climate": "TEMPERATE",
+   "features": []
+  },
+  {
+   "name": "Quell Point",
+   "hemisphere": "SOUTH",
+   "climate": "TEMPERATE",
+   "features": []
+  }
+ ],
+ "travel": [
+  {
+   "from": "Harlow Cross",
+   "to": "Saltmarrow",
+   "minimumDays": 2,
+   "mode": "road",
+   "bidirectional": true
+  }
+ ],
+ "approvedSpellings": [
+  "Saltmarrow",
+  "Quell",
+  "Quell Point",
+  "Harlow Cross",
+  "Imbrel",
+  "Gully",
+  "Rope Walk"
+ ],
+ "approvedAliases": [
+  {
+   "alias": "Old Tam",
+   "canonical": "Tam Gully"
+  },
+  {
+   "alias": "Tam",
+   "canonical": "Tam Gully"
+  },
+  {
+   "alias": "Tam",
+   "canonical": "Tamsin Rook"
+  },
+  {
+   "alias": "Gran",
+   "canonical": "Edith Rook"
+  },
+  {
+   "alias": "Edie",
+   "canonical": "Edith Rook"
+  },
+  {
+   "alias": "the Grey Lady",
+   "canonical": "Imbrel"
+  }
+ ],
+ "approvedVariants": [
+  [
+   "Tam",
+   "Tamsin"
+  ],
+  [
+   "Edie",
+   "Edith"
+  ]
+ ],
+ "documentId": "indep-heron-at-saltmarrow"
+}

@@ -1,0 +1,2517 @@
+{
+ "schema": "literarynlp.labels.v1",
+ "documentId": "indep-heron-at-saltmarrow",
+ "annotator": "Independent author: a Claude (Opus 5.5) instance that received only AUTHORING-BRIEF.md and scripts/check-labels.py, writing on 2026-12-22. Story text, story bible and these labels were written together and frozen before any evaluation of LiteraryNLP; no LiteraryNLP code, other fixtures, reports, docs or examples were read, and the library was not run.",
+ "conventions": {
+  "quotationStyle": "British: curly single quotes for speech, curly double quotes for a quotation inside a quotation. Apostrophes are U+2019, the same character as a closing single quote; note ‘For old times’ sake, Tam,’ (c5.p6), where the first ’ is a plural possessive.",
+  "narrator": "First-person narration by Tamsin Rook (TAMSIN_ROOK). 'I' is not labelled; quotations tagged 'I said' or 'I told it' are hers.",
+  "mentionTruth": "Each mention is labelled with the individual the words actually pick out in the story world; descriptions later revealed carry the revealed individual; a vocative carries the individual addressed.",
+  "disguise": "In chapter 2 the woman at the landing is Imbrel in Gran's shape. 'Gran' there (c2.p3, c2.p5, c2.p8, c2.p9) and Old Tam's vocative 'Edie' (c2.p6) are labelled IMBREL. 'Gran' everywhere else, 'Edie' in c2.p7 (a statement about the real Gran's name) and 'Gran’s voice' in c4.p8 (the voice belonged to her) are EDITH_ROOK.",
+  "nameUsedByMistake": "Old Tam calls the disguised heron 'Edie', taking her for Edith Rook: labelled IMBREL, the individual addressed. Gran calls the Warden 'that woman from the council', taking the AI for a woman: labelled WARDEN.",
+  "namesAsNames": "'Tam' stated as somebody's name ('and Tam because it was short' c1.p2, 'Tam to everyone' c1.p3, 'Tam for Tamsin' c2.p7, 'I told it Tam' c5.p3) is labelled with its bearer in context. 'two Tams' (c1.p1) and 'The Gullys' (c1.p2) are plurals and are not labelled.",
+  "dates": "Clock times (twenty past five, ten to midnight, by nine, by noon), times of day (at dusk, at bedtime, the grey before dawn), meals (since dinner), ages ('until we were eight', 'since I was a girl'), vague or idiomatic durations (all day, a long moment, after a while, a long time) and deictic adverbs (Later, ever since) are not labelled. Weekday names with a determiner ('the Thursday') and 'Saturday morning' are RELATIVE.",
+  "events": "subject is the individual a claim is about, even when the claim is false. Because the narrator is a character, narrated events have stance NARRATED and source TAMSIN_ROOK; WITNESSED is used where the narrator or a character claims to have seen it; ASSERTED_BY_CHARACTER a speaker's own claim; HEARSAY a claim passed on ('they tell me', Gran's legend); REPORTED indirect speech.",
+  "nature": "IMBREL is a heron spirit who speaks (NONHUMAN). WARDEN is the council's flood-warning AI and COUNCIL_BOAT the council's self-driving ferry, which speaks once (c5.p3); both AI.",
+  "gender": "Imbrel is 'it' once (c4.p8, before she names herself) and 'she' afterwards: F. The Warden and the council's boat are 'it' (N).",
+  "spelling": "'Harlowe Cross' in c5.p5 is a deliberate inconsistency planted for the copy-editing check; the town is Harlow Cross.",
+  "unicode": "All text is NFC."
+ },
+ "entities": [
+  {
+   "id": "TAMSIN_ROOK",
+   "name": "Tamsin Rook",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "Tam",
+    "Tamsin"
+   ],
+   "role": "first-person narrator; the younger Tam"
+  },
+  {
+   "id": "TAM_GULLY",
+   "name": "Tam Gully",
+   "kind": "PERSON",
+   "gender": "M",
+   "nature": "HUMAN",
+   "aliases": [
+    "Old Tam",
+    "Old Tam Gully",
+    "Tam"
+   ],
+   "role": "ferryman; a foundling named by the boatyard family; birth name unknown"
+  },
+  {
+   "id": "EDITH_ROOK",
+   "name": "Edith Rook",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "Gran",
+    "Edie"
+   ],
+   "role": "Tamsin's grandmother, born 1931"
+  },
+  {
+   "id": "DELL",
+   "name": "Dell",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "D"
+   ],
+   "role": "Tamsin's cousin"
+  },
+  {
+   "id": "IMBREL",
+   "name": "Imbrel",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "NONHUMAN",
+   "aliases": [
+    "the Grey Lady"
+   ],
+   "role": "heron spirit of the estuary; found Old Tam as a baby; wears Gran's shape at the landing"
+  },
+  {
+   "id": "WARDEN",
+   "name": "the Warden",
+   "kind": "PERSON",
+   "gender": "N",
+   "nature": "AI",
+   "aliases": [
+    "the council’s flood intelligence"
+   ],
+   "role": "council flood-warning intelligence"
+  },
+  {
+   "id": "COUNCIL_BOAT",
+   "name": "the council’s boat",
+   "kind": "PERSON",
+   "gender": "N",
+   "nature": "AI",
+   "aliases": [],
+   "role": "the council's self-driving ferry, which talks"
+  },
+  {
+   "id": "GRAN_MOTHER",
+   "name": "Gran's mother",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [],
+   "role": "unnamed; known only by a saying Gran quotes"
+  },
+  {
+   "id": "TAMSIN_MOTHER",
+   "name": "Tamsin's mother",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [],
+   "role": "unnamed; working in Harlow Cross"
+  }
+ ],
+ "revelations": [
+  {
+   "entity": "IMBREL",
+   "surface": "Gran",
+   "revealedAt": "c4.p8",
+   "anchor": {
+    "p": "c4.p8",
+    "text": "I borrowed her because he listens to her",
+    "occ": 1
+   },
+   "note": "The 'Gran' at the landing in c2.p3-c2.p9."
+  },
+  {
+   "entity": "IMBREL",
+   "surface": "a grey heron",
+   "revealedAt": "c4.p8",
+   "anchor": {
+    "p": "c4.p8",
+    "text": "I found him in my reeds",
+    "occ": 1
+   },
+   "note": "The heron of c1.p2."
+  },
+  {
+   "entity": "IMBREL",
+   "surface": "the Grey Lady",
+   "revealedAt": "c4.p10",
+   "anchor": {
+    "p": "c4.p10",
+    "text": "Down the estuary they call me the Grey Lady",
+    "occ": 1
+   },
+   "note": "Gran's legend in c1.p6."
+  },
+  {
+   "entity": "WARDEN",
+   "surface": "that woman from the council",
+   "revealedAt": "c4.p1",
+   "anchor": {
+    "p": "c4.p1",
+    "text": "would not be told it was a machine",
+    "occ": 1
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "p": "c1.p1",
+   "text": "Old Tam Gully",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p2",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c1.p2",
+   "text": "a grey heron",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "NOMINAL",
+   "note": "Revealed as Imbrel in c4.p8 ('I found him in my reeds')."
+  },
+  {
+   "p": "c1.p2",
+   "text": "Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER",
+   "note": "The name given to him."
+  },
+  {
+   "p": "c1.p3",
+   "text": "Tamsin Rook",
+   "occ": 1,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p3",
+   "text": "Tam",
+   "occ": 2,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER",
+   "note": "Her short name, stated as a name."
+  },
+  {
+   "p": "c1.p3",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c1.p3",
+   "text": "my grandmother",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p3",
+   "text": "my mother",
+   "occ": 1,
+   "entity": "TAMSIN_MOTHER",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p3",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p4",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p5",
+   "text": "Old Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p6",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c1.p6",
+   "text": "the Grey Lady",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "TITLE",
+   "note": "In Gran's legend; c4.p10 establishes the Grey Lady is Imbrel."
+  },
+  {
+   "p": "c1.p6",
+   "text": "Gran",
+   "occ": 2,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c2.p1",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c2.p1",
+   "text": "Edith Rook",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p2",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p3",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "TITLE",
+   "note": "Imbrel in Gran's shape (revealed c4.p8)."
+  },
+  {
+   "p": "c2.p4",
+   "text": "Old Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p5",
+   "text": "Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p5",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "TITLE",
+   "note": "Imbrel in Gran's shape."
+  },
+  {
+   "p": "c2.p6",
+   "text": "Edie",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "PROPER",
+   "note": "Old Tam addresses the disguised heron by Edith's pet name.",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p6",
+   "text": "Old Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p6",
+   "text": "The council’s boat",
+   "occ": 1,
+   "entity": "COUNCIL_BOAT",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p7",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE",
+   "note": "A general statement about the real Gran."
+  },
+  {
+   "p": "c2.p7",
+   "text": "Edie",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "PROPER",
+   "note": "Stated as a name for Edith."
+  },
+  {
+   "p": "c2.p7",
+   "text": "Tam",
+   "occ": 1,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER",
+   "note": "'Tam for Tamsin': her short name."
+  },
+  {
+   "p": "c2.p7",
+   "text": "Tamsin",
+   "occ": 1,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p8",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "TITLE",
+   "note": "Imbrel in Gran's shape."
+  },
+  {
+   "p": "c2.p8",
+   "text": "Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER",
+   "note": "Deliberately ambiguous (A2); author's intent: Old Tam.",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p9",
+   "text": "Old Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p9",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "TITLE",
+   "note": "Imbrel in Gran's shape, walking towards the reeds."
+  },
+  {
+   "p": "c3.p1",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c3.p1",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p2",
+   "text": "Old Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p3",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Dell",
+   "occ": 2,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Tam",
+   "occ": 1,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p5",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c3.p6",
+   "text": "My mother",
+   "occ": 1,
+   "entity": "GRAN_MOTHER",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p8",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p8",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c3.p9",
+   "text": "Tamsin",
+   "occ": 1,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p11",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p1",
+   "text": "the Warden",
+   "occ": 1,
+   "entity": "WARDEN",
+   "type": "TITLE"
+  },
+  {
+   "p": "c4.p1",
+   "text": "the council’s flood intelligence",
+   "occ": 1,
+   "entity": "WARDEN",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c4.p1",
+   "text": "that woman from the council",
+   "occ": 1,
+   "entity": "WARDEN",
+   "type": "NOMINAL",
+   "note": "Gran's mistaken description of the AI.",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p2",
+   "text": "the Warden",
+   "occ": 1,
+   "entity": "WARDEN",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p2",
+   "text": "the voice",
+   "occ": 1,
+   "entity": "WARDEN",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p2",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c4.p2",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p4",
+   "text": "the Warden",
+   "occ": 1,
+   "entity": "WARDEN",
+   "type": "TITLE"
+  },
+  {
+   "p": "c4.p5",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p6",
+   "text": "That woman from the council",
+   "occ": 1,
+   "entity": "WARDEN",
+   "type": "NOMINAL",
+   "note": "Tamsin borrowing Gran's phrase for the AI.",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p7",
+   "text": "a grey heron",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p8",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE",
+   "note": "'Gran’s voice': the voice belonged to Edith."
+  },
+  {
+   "p": "c4.p10",
+   "text": "the Grey Lady",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p10",
+   "text": "Imbrel",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p12",
+   "text": "Imbrel",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p13",
+   "text": "Old Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p13",
+   "text": "Something tall and pale",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "NOMINAL",
+   "note": "Not named, but the reed bank, the waiting and c4.p12 tie it to Imbrel."
+  },
+  {
+   "p": "c4.p14",
+   "text": "Tam",
+   "occ": 1,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER",
+   "note": "Deliberately ambiguous (A3); author's intent: Tamsin, who now minds the ferry.",
+   "inQuote": true
+  },
+  {
+   "p": "c5.p1",
+   "text": "Gran",
+   "occ": 1,
+   "entity": "EDITH_ROOK",
+   "type": "TITLE"
+  },
+  {
+   "p": "c5.p1",
+   "text": "Old Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p3",
+   "text": "The council’s boat",
+   "occ": 1,
+   "entity": "COUNCIL_BOAT",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Tam",
+   "occ": 1,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER",
+   "note": "'I told it Tam': her name, stated."
+  },
+  {
+   "p": "c5.p3",
+   "text": "Tam",
+   "occ": 2,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c5.p4",
+   "text": "Dell",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p4",
+   "text": "Old Tam",
+   "occ": 1,
+   "entity": "TAM_GULLY",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p4",
+   "text": "D",
+   "occ": 2,
+   "entity": "DELL",
+   "type": "PROPER",
+   "note": "The single initial on her card."
+  },
+  {
+   "p": "c5.p6",
+   "text": "Tam",
+   "occ": 1,
+   "entity": "TAMSIN_ROOK",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c5.p7",
+   "text": "my cousin",
+   "occ": 1,
+   "entity": "DELL",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c5.p7",
+   "text": "a heron",
+   "occ": 1,
+   "entity": "IMBREL",
+   "type": "NOMINAL"
+  }
+ ],
+ "nonPersonNames": [
+  {
+   "p": "c1.p1",
+   "text": "Saltmarrow",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c1.p1",
+   "text": "Quell",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c1.p3",
+   "text": "Rope Walk",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c1.p3",
+   "text": "Harlow Cross",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c2.p9",
+   "text": "Rope Walk",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Quell",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c4.p2",
+   "text": "River Quell",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c4.p2",
+   "text": "Saltmarrow",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c4.p13",
+   "text": "Quell",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p1",
+   "text": "Saltmarrow",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Saltmarrow",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Quell Point",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p5",
+   "text": "Harlowe Cross",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p5",
+   "text": "Saltmarrow",
+   "occ": 1,
+   "kind": "PLACE"
+  }
+ ],
+ "quotes": [
+  {
+   "p": "c1.p5",
+   "text": "The river keeps accounts,",
+   "occ": 1,
+   "speaker": "TAM_GULLY",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Habitual ('he used to say')."
+  },
+  {
+   "p": "c1.p5",
+   "text": "even if I don’t.",
+   "occ": 1,
+   "speaker": "TAM_GULLY",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p6",
+   "text": "Nobody’s seen her since I was a girl,",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Habitual ('Gran would say')."
+  },
+  {
+   "p": "c1.p6",
+   "text": "and nobody needs to.",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p5",
+   "text": "Don’t sell her, Tam,",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAM_GULLY"
+   ],
+   "notHearers": [],
+   "possibleHearers": [
+    "TAMSIN_ROOK"
+   ],
+   "note": "Tagged 'Gran said'; the speaker is Imbrel in Gran's shape (c4.p8)."
+  },
+  {
+   "p": "c2.p5",
+   "text": "Not to them.",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAM_GULLY"
+   ],
+   "notHearers": [],
+   "possibleHearers": [
+    "TAMSIN_ROOK"
+   ]
+  },
+  {
+   "p": "c2.p6",
+   "text": "I’ve signed, Edie.",
+   "occ": 1,
+   "speaker": "TAM_GULLY",
+   "candidates": [],
+   "addressees": [
+    "IMBREL"
+   ],
+   "notHearers": [],
+   "possibleHearers": [
+    "TAMSIN_ROOK"
+   ]
+  },
+  {
+   "p": "c2.p6",
+   "text": "The council’s boat comes in March. It drives itself, they tell me, and talks. I’m seventy, near enough. It’s time.",
+   "occ": 1,
+   "speaker": "TAM_GULLY",
+   "candidates": [],
+   "addressees": [
+    "IMBREL"
+   ],
+   "notHearers": [],
+   "possibleHearers": [
+    "TAMSIN_ROOK"
+   ]
+  },
+  {
+   "p": "c2.p8",
+   "text": "Ask Tam what it costs,",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [
+    "TAM_GULLY"
+   ],
+   "note": "Said while looking straight at Tamsin; whom 'Tam' means is left open (A2)."
+  },
+  {
+   "p": "c3.p2",
+   "text": "You were at the ferry,",
+   "occ": 1,
+   "speaker": "TAMSIN_ROOK",
+   "candidates": [],
+   "addressees": [
+    "EDITH_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p2",
+   "text": "I saw you. You were talking to Old Tam.",
+   "occ": 1,
+   "speaker": "TAMSIN_ROOK",
+   "candidates": [],
+   "addressees": [
+    "EDITH_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p3",
+   "text": "I’ve not been past the gate all day,",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p3",
+   "text": "Not in this heat.",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p4",
+   "text": "She hasn’t,",
+   "occ": 1,
+   "speaker": "DELL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p4",
+   "text": "She’s been here with me since dinner. We did the peas.",
+   "occ": 1,
+   "speaker": "DELL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p4",
+   "text": "You need your eyes testing, Tam.",
+   "occ": 1,
+   "speaker": "DELL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p6",
+   "text": "My mother used to say,",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [
+    "TAMSIN_ROOK",
+    "DELL"
+   ],
+   "note": "'she said to the window': no addressee."
+  },
+  {
+   "p": "c3.p6",
+   "text": "“If you meet yourself on the road, go home by the other one.” I thought it was one of her sayings. I was nine, the year of the flood. Same as you.",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [
+    "TAMSIN_ROOK",
+    "DELL"
+   ]
+  },
+  {
+   "p": "c3.p6",
+   "text": "If you meet yourself on the road, go home by the other one.",
+   "occ": 1,
+   "speaker": "GRAN_MOTHER",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "EDITH_ROOK"
+  },
+  {
+   "p": "c3.p7",
+   "text": "Then who was it?",
+   "occ": 1,
+   "speaker": null,
+   "candidates": [
+    "TAMSIN_ROOK",
+    "DELL"
+   ],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; Gran has just spoken; either girl could ask."
+  },
+  {
+   "p": "c3.p9",
+   "text": "Stay off the river tomorrow, Tamsin,",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p9",
+   "text": "Whatever it looks like.",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p10",
+   "text": "I promise,",
+   "occ": 1,
+   "speaker": "TAMSIN_ROOK",
+   "candidates": [],
+   "addressees": [
+    "EDITH_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p11",
+   "text": "It wasn’t me either, if that’s what you’re thinking.",
+   "occ": 1,
+   "speaker": "DELL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p1",
+   "text": "that woman from the council",
+   "occ": 1,
+   "speaker": "EDITH_ROOK",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Gran's habitual name for the Warden, quoted by the narrator; not speech in the scene."
+  },
+  {
+   "p": "c4.p2",
+   "text": "This is the Warden,",
+   "occ": 1,
+   "speaker": "WARDEN",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [
+    "EDITH_ROOK"
+   ],
+   "possibleHearers": [
+    "DELL"
+   ],
+   "note": "Gran was asleep; Dell was only pretending to be."
+  },
+  {
+   "p": "c4.p2",
+   "text": "River Quell at Saltmarrow: surface temperature minus 1.5 degrees. Ice forming bank to bank. This is not an error. Please stay off the river.",
+   "occ": 1,
+   "speaker": "WARDEN",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [
+    "EDITH_ROOK"
+   ],
+   "possibleHearers": [
+    "DELL"
+   ]
+  },
+  {
+   "p": "c4.p3",
+   "text": "It’s January,",
+   "occ": 1,
+   "speaker": "TAMSIN_ROOK",
+   "candidates": [],
+   "addressees": [
+    "WARDEN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p4",
+   "text": "I am aware of the date,",
+   "occ": 1,
+   "speaker": "WARDEN",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p5",
+   "text": "Who was that?",
+   "occ": 1,
+   "speaker": "DELL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p6",
+   "text": "That woman from the council,",
+   "occ": 1,
+   "speaker": "TAMSIN_ROOK",
+   "candidates": [],
+   "addressees": [
+    "DELL"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p8",
+   "text": "You saw me,",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "'it said': the heron on the sill."
+  },
+  {
+   "p": "c4.p8",
+   "text": "I borrowed her because he listens to her. He has never listened to me. I found him in my reeds when he was smaller than a loaf, and kept him warm till the boatyard people came, and he has never once said thank you.",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p9",
+   "text": "Who are you?",
+   "occ": 1,
+   "speaker": "TAMSIN_ROOK",
+   "candidates": [],
+   "addressees": [
+    "IMBREL"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p10",
+   "text": "Down the estuary they call me the Grey Lady. My name is Imbrel.",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged before 'She put her head on one side'."
+  },
+  {
+   "p": "c4.p10",
+   "text": "You may keep that. Don’t spend it.",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p11",
+   "text": "Why the river?",
+   "occ": 1,
+   "speaker": "TAMSIN_ROOK",
+   "candidates": [],
+   "addressees": [
+    "IMBREL"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p12",
+   "text": "Because he would not come to me on the water,",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p12",
+   "text": "so I have made him a road.",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p14",
+   "text": "She said,",
+   "occ": 1,
+   "speaker": "TAM_GULLY",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p14",
+   "text": "“Mind the ferry, Tam.” That’s all. Sixty-nine years, and that’s all she had to say.",
+   "occ": 1,
+   "speaker": "TAM_GULLY",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p14",
+   "text": "Mind the ferry, Tam.",
+   "occ": 1,
+   "speaker": "IMBREL",
+   "candidates": [],
+   "addressees": [
+    "TAM_GULLY"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "TAM_GULLY",
+   "note": "'She' is the heron on the reed bank; whom 'Tam' means is left open (A3)."
+  },
+  {
+   "p": "c5.p3",
+   "text": "Welcome aboard, Tam,",
+   "occ": 1,
+   "speaker": "COUNCIL_BOAT",
+   "candidates": [],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c5.p6",
+   "text": "For old times’ sake, Tam,",
+   "occ": 1,
+   "speaker": null,
+   "candidates": [
+    "DELL",
+    "IMBREL"
+   ],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "The woman on the landing stage: Dell by her own account, but in the blue cardigan of the disguise, and Tamsin never saw a car."
+  },
+  {
+   "p": "c5.p6",
+   "text": "I’ll pay.",
+   "occ": 1,
+   "speaker": null,
+   "candidates": [
+    "DELL",
+    "IMBREL"
+   ],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c5.p7",
+   "text": "You never did ask him what it cost.",
+   "occ": 1,
+   "speaker": null,
+   "candidates": [
+    "DELL",
+    "IMBREL"
+   ],
+   "addressees": [
+    "TAMSIN_ROOK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  }
+ ],
+ "events": [
+  {
+   "id": "E1",
+   "p": "c1.p2",
+   "trigger": "had been found",
+   "subject": "TAM_GULLY",
+   "predicate": "find",
+   "object": "in the reeds as a baby",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "TAMSIN_ROOK",
+   "time": "the year of the great flood",
+   "note": "'or the year after': the year is disputed."
+  },
+  {
+   "id": "E2",
+   "p": "c1.p6",
+   "trigger": "took",
+   "subject": "IMBREL",
+   "predicate": "take",
+   "object": "her toll from the ferry",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "HEARSAY",
+   "source": "EDITH_ROOK",
+   "note": "Gran's legend of the Grey Lady; c4.p10 establishes the Grey Lady is Imbrel."
+  },
+  {
+   "id": "E3",
+   "p": "c2.p6",
+   "trigger": "signed",
+   "subject": "TAM_GULLY",
+   "predicate": "sign",
+   "object": "the sale of the ferry to the council",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "TAM_GULLY",
+   "note": "Undone in c4.p14, when he burns the council's letter."
+  },
+  {
+   "id": "E4",
+   "p": "c2.p6",
+   "trigger": "comes",
+   "subject": "COUNCIL_BOAT",
+   "predicate": "come",
+   "object": "to Saltmarrow (the council's boat)",
+   "polarity": "POSITIVE",
+   "modality": "FUTURE",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "TAM_GULLY",
+   "time": "March",
+   "note": "Never happens: c5.p3 'The council’s boat never came to Saltmarrow.'"
+  },
+  {
+   "id": "E5",
+   "p": "c2.p6",
+   "trigger": "drives",
+   "subject": "COUNCIL_BOAT",
+   "predicate": "drive",
+   "object": "itself",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "HEARSAY",
+   "source": "UNKNOWN",
+   "note": "'they tell me'; borne out in c5.p3."
+  },
+  {
+   "id": "E6",
+   "p": "c3.p2",
+   "trigger": "saw",
+   "subject": "TAMSIN_ROOK",
+   "predicate": "see",
+   "object": "Gran at the ferry",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "WITNESSED",
+   "source": "TAMSIN_ROOK",
+   "note": "She saw someone; the identification is wrong: it was Imbrel (c4.p8)."
+  },
+  {
+   "id": "E7",
+   "p": "c3.p2",
+   "trigger": "were talking",
+   "subject": "EDITH_ROOK",
+   "predicate": "talk",
+   "object": "to Old Tam",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "WITNESSED",
+   "source": "TAMSIN_ROOK",
+   "note": "False of Edith: the woman at the landing was Imbrel."
+  },
+  {
+   "id": "E8",
+   "p": "c3.p3",
+   "trigger": "been",
+   "subject": "EDITH_ROOK",
+   "predicate": "go",
+   "object": "past the gate all day",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "EDITH_ROOK",
+   "note": "True."
+  },
+  {
+   "id": "E9",
+   "p": "c3.p4",
+   "trigger": "hasn’t",
+   "subject": "EDITH_ROOK",
+   "predicate": "go out",
+   "object": "",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "WITNESSED",
+   "source": "DELL",
+   "note": "True, though c1.p4 says Dell lies easily."
+  },
+  {
+   "id": "E10",
+   "p": "c3.p6",
+   "trigger": "meet",
+   "predicate": "meet",
+   "object": "yourself on the road",
+   "polarity": "POSITIVE",
+   "modality": "HYPOTHETICAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "GRAN_MOTHER",
+   "note": "Gran's mother's saying, quoted by Gran."
+  },
+  {
+   "id": "E11",
+   "p": "c3.p8",
+   "trigger": "was going to be",
+   "predicate": "be",
+   "object": "a cold night",
+   "polarity": "POSITIVE",
+   "modality": "FUTURE",
+   "stance": "REPORTED",
+   "source": "EDITH_ROOK",
+   "note": "Indirect speech; fulfilled when the river freezes that night (c4.p2)."
+  },
+  {
+   "id": "E12",
+   "p": "c3.p11",
+   "trigger": "wasn’t",
+   "subject": "DELL",
+   "predicate": "be",
+   "object": "the woman at the landing",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "DELL",
+   "note": "True: she was shelling peas with Gran."
+  },
+  {
+   "id": "E13",
+   "p": "c4.p2",
+   "trigger": "forming",
+   "predicate": "form",
+   "object": "ice, bank to bank",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "WARDEN"
+  },
+  {
+   "id": "E14",
+   "p": "c4.p8",
+   "trigger": "borrowed",
+   "subject": "IMBREL",
+   "predicate": "borrow",
+   "object": "Gran's shape and voice",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "IMBREL",
+   "note": "Explains the landing scene of chapter 2."
+  },
+  {
+   "id": "E15",
+   "p": "c4.p8",
+   "trigger": "found",
+   "subject": "IMBREL",
+   "predicate": "find",
+   "object": "Old Tam in her reeds",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "RECOLLECTION",
+   "source": "IMBREL"
+  },
+  {
+   "id": "E16",
+   "p": "c4.p8",
+   "trigger": "said",
+   "occ": 2,
+   "subject": "TAM_GULLY",
+   "predicate": "say",
+   "object": "thank you",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "IMBREL"
+  },
+  {
+   "id": "E17",
+   "p": "c4.p12",
+   "trigger": "have made",
+   "subject": "IMBREL",
+   "predicate": "make",
+   "object": "him a road (the frozen river)",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "IMBREL",
+   "note": "Explains the midsummer ice (T1)."
+  },
+  {
+   "id": "E18",
+   "p": "c4.p13",
+   "trigger": "walk out",
+   "subject": "TAM_GULLY",
+   "predicate": "walk",
+   "object": "across the ice to the reed bank",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "WITNESSED",
+   "source": "TAMSIN_ROOK"
+  },
+  {
+   "id": "E19",
+   "p": "c4.p14",
+   "trigger": "tore",
+   "subject": "TAM_GULLY",
+   "predicate": "tear",
+   "object": "the council's letter",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "TAMSIN_ROOK"
+  },
+  {
+   "id": "E20",
+   "p": "c5.p1",
+   "trigger": "died",
+   "subject": "EDITH_ROOK",
+   "predicate": "die",
+   "object": "",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "TAMSIN_ROOK",
+   "time": "the spring I went away to college"
+  },
+  {
+   "id": "E21",
+   "p": "c5.p1",
+   "trigger": "left",
+   "subject": "TAM_GULLY",
+   "predicate": "leave",
+   "object": "the ferry to Tamsin",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "TAMSIN_ROOK"
+  },
+  {
+   "id": "E22",
+   "p": "c5.p3",
+   "trigger": "never came",
+   "subject": "COUNCIL_BOAT",
+   "predicate": "come",
+   "object": "to Saltmarrow",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "TAMSIN_ROOK",
+   "note": "Contradicts Old Tam's 'comes in March' (E4)."
+  },
+  {
+   "id": "E23",
+   "p": "c5.p4",
+   "trigger": "have not spoken",
+   "subject": "TAMSIN_ROOK",
+   "predicate": "speak",
+   "object": "with Dell",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "TAMSIN_ROOK"
+  },
+  {
+   "id": "E24",
+   "p": "c5.p5",
+   "trigger": "set out",
+   "subject": "DELL",
+   "predicate": "set out",
+   "object": "from Harlowe Cross",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "REPORTED",
+   "source": "DELL",
+   "time": "the Thursday",
+   "note": "Dell's account; Tamsin doubts it ('I never saw her car')."
+  },
+  {
+   "id": "E25",
+   "p": "c5.p7",
+   "trigger": "stepped off",
+   "predicate": "step off",
+   "object": "at the reed bank",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "TAMSIN_ROOK",
+   "note": "The woman of c5.p6, Dell or Imbrel; the subject is not established."
+  }
+ ],
+ "relationships": [
+  {
+   "id": "R1",
+   "a": "TAMSIN_ROOK",
+   "relation": "COUSIN",
+   "b": "DELL",
+   "evidence": [
+    {
+     "p": "c1.p3",
+     "text": "my cousin Dell",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "a": "TAMSIN_ROOK",
+   "relation": "FRIEND",
+   "b": "DELL",
+   "evidence": [
+    {
+     "p": "c1.p4",
+     "text": "sworn sisters after",
+     "occ": 1
+    },
+    {
+     "p": "c5.p4",
+     "text": "Dell and I have not spoken for eleven years",
+     "occ": 1
+    }
+   ],
+   "validFrom": "c1.p4",
+   "endedAt": "c5.p4",
+   "note": "Enemies until eight, sworn sisters after, estranged for the last eleven years."
+  },
+  {
+   "id": "R3",
+   "a": "EDITH_ROOK",
+   "relation": "GRANDPARENT_OF",
+   "b": "TAMSIN_ROOK",
+   "evidence": [
+    {
+     "p": "c1.p3",
+     "text": "my grandmother",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "a": "GRAN_MOTHER",
+   "relation": "PARENT_OF",
+   "b": "EDITH_ROOK",
+   "evidence": [
+    {
+     "p": "c3.p6",
+     "text": "My mother",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "a": "TAMSIN_MOTHER",
+   "relation": "PARENT_OF",
+   "b": "TAMSIN_ROOK",
+   "evidence": [
+    {
+     "p": "c1.p3",
+     "text": "my mother",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R6",
+   "a": "TAM_GULLY",
+   "relation": "ALIAS",
+   "b": "Old Tam",
+   "evidence": [
+    {
+     "p": "c1.p5",
+     "text": "Old Tam",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R7",
+   "a": "TAM_GULLY",
+   "relation": "ALIAS",
+   "b": "Tam Gully",
+   "evidence": [
+    {
+     "p": "c1.p2",
+     "text": "named him for the gully he was found in, and Tam because it was short",
+     "occ": 1
+    }
+   ],
+   "note": "The name the boatyard family gave a foundling whose birth name nobody knew."
+  },
+  {
+   "id": "R8",
+   "a": "IMBREL",
+   "relation": "ALIAS",
+   "b": "the Grey Lady",
+   "evidence": [
+    {
+     "p": "c4.p10",
+     "text": "they call me the Grey Lady",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R9",
+   "a": "TAMSIN_ROOK",
+   "relation": "ALIAS",
+   "b": "Tam",
+   "evidence": [
+    {
+     "p": "c1.p3",
+     "text": "Tam to everyone but Gran",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "a": "EDITH_ROOK",
+   "relation": "ALIAS",
+   "b": "Edie",
+   "evidence": [
+    {
+     "p": "c2.p7",
+     "text": "Nobody I knew called Gran Edie",
+     "occ": 1
+    }
+   ],
+   "note": "Old Tam's name for her; in c2.p6 he says it to Imbrel in her shape."
+  },
+  {
+   "id": "R11",
+   "a": "IMBREL",
+   "relation": "RELATED",
+   "b": "TAM_GULLY",
+   "evidence": [
+    {
+     "p": "c4.p8",
+     "text": "I found him in my reeds",
+     "occ": 1
+    }
+   ],
+   "note": "Foundling bond, not kinship: she kept him warm until the boatyard family came."
+  }
+ ],
+ "temporal": [
+  {
+   "id": "T1",
+   "kind": "SEASON",
+   "evidence": [
+    "c4.p2",
+    "c4.p3",
+    "c4.p7"
+   ],
+   "expected": "WARNING",
+   "reason": "The river frozen bank to bank in January at Saltmarrow (SOUTH, TEMPERATE) is ice at midsummer. The story explains it (Imbrel 'made him a road', c4.p12), but a copy editor holding the setting should query it."
+  },
+  {
+   "id": "T2",
+   "kind": "SEASON",
+   "evidence": [
+    "c2.p1"
+   ],
+   "expected": "NO_WARNING",
+   "reason": "Great heat in January 2010 is southern summer."
+  },
+  {
+   "id": "T3",
+   "kind": "SEASON",
+   "evidence": [
+    "c1.p5"
+   ],
+   "expected": "NO_WARNING",
+   "reason": "June gales with freezing spray and the heat of January fit the southern hemisphere."
+  },
+  {
+   "id": "T4",
+   "kind": "AGE",
+   "entity": "EDITH_ROOK",
+   "evidence": [
+    "c2.p1"
+   ],
+   "expected": "NO_WARNING",
+   "reason": "Born 1931 and seventy-eight in January 2010 (she turns seventy-nine later that year)."
+  },
+  {
+   "id": "T5",
+   "kind": "TRAVEL",
+   "entity": "DELL",
+   "from": "Harlow Cross",
+   "to": "Saltmarrow",
+   "evidence": [
+    "c5.p5"
+   ],
+   "expected": "UNCERTAIN",
+   "reason": "'on the Thursday' and 'by the weekend' give no dates: the trip may be under or over the two-day minimum, and Tamsin doubts the account."
+  }
+ ],
+ "dates": [
+  {
+   "p": "c1.p1",
+   "text": "sixty years",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c1.p2",
+   "text": "the year of the great flood",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c1.p2",
+   "text": "the year after",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c1.p5",
+   "text": "June",
+   "occ": 1,
+   "kind": "MONTH"
+  },
+  {
+   "p": "c1.p5",
+   "text": "January",
+   "occ": 1,
+   "kind": "MONTH"
+  },
+  {
+   "p": "c2.p1",
+   "text": "January 2010",
+   "occ": 1,
+   "kind": "MONTH"
+  },
+  {
+   "p": "c2.p1",
+   "text": "a week after my ninth birthday",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p1",
+   "text": "1931",
+   "occ": 1,
+   "kind": "YEAR"
+  },
+  {
+   "p": "c2.p1",
+   "text": "that summer",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p2",
+   "text": "that morning",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p3",
+   "text": "the Thursday of that week",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p6",
+   "text": "March",
+   "occ": 1,
+   "kind": "MONTH"
+  },
+  {
+   "p": "c3.p6",
+   "text": "the year of the flood",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c3.p9",
+   "text": "tomorrow",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c4.p3",
+   "text": "January",
+   "occ": 1,
+   "kind": "MONTH"
+  },
+  {
+   "p": "c4.p14",
+   "text": "that afternoon",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c4.p14",
+   "text": "Sixty-nine years",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c5.p1",
+   "text": "sixteen years ago",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p1",
+   "text": "the spring I went away to college",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p1",
+   "text": "the winter after",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p4",
+   "text": "eleven years",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c5.p5",
+   "text": "Last week",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p5",
+   "text": "the Thursday",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p5",
+   "text": "the weekend",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p6",
+   "text": "Saturday morning",
+   "occ": 1,
+   "kind": "RELATIVE"
+  }
+ ],
+ "promises": [
+  {
+   "id": "P1",
+   "p": "c3.p10",
+   "quote": "I promise,",
+   "promiser": "TAMSIN_ROOK",
+   "promisee": "EDITH_ROOK",
+   "expected": "FULFILLED",
+   "fulfilledAt": "c4.p13",
+   "note": "'I kept my promise to the letter': she stays on the hard."
+  }
+ ],
+ "spelling": {
+  "expectedCandidates": [
+   {
+    "forms": [
+     "Harlow Cross",
+     "Harlowe Cross"
+    ],
+    "evidence": [
+     "c1.p3",
+     "c5.p5"
+    ]
+   }
+  ],
+  "mustNotFlag": [
+   {
+    "forms": [
+     "Tam",
+     "Tam"
+    ],
+    "reason": "identical name of two individuals, Tamsin Rook and Old Tam Gully"
+   },
+   {
+    "forms": [
+     "Tam",
+     "Tamsin"
+    ],
+    "reason": "short name; approved in the setting"
+   },
+   {
+    "forms": [
+     "Edie",
+     "Edith"
+    ],
+    "reason": "pet name; approved in the setting"
+   },
+   {
+    "forms": [
+     "Gully",
+     "gully"
+    ],
+    "reason": "the surname and the common noun it was taken from (c1.p2)"
+   }
+  ]
+ },
+ "ambiguities": [
+  {
+   "id": "A1",
+   "kind": "SAME_NAME",
+   "forms": [
+    "Tam"
+   ],
+   "entities": [
+    "TAMSIN_ROOK",
+    "TAM_GULLY"
+   ]
+  },
+  {
+   "id": "A2",
+   "kind": "IDENTITY",
+   "p": "c2.p8",
+   "text": "Tam",
+   "candidates": [
+    "TAM_GULLY",
+    "TAMSIN_ROOK"
+   ],
+   "gold": "TAM_GULLY",
+   "note": "'I couldn’t have told you then, and can’t now, which of us she meant.'"
+  },
+  {
+   "id": "A3",
+   "kind": "IDENTITY",
+   "p": "c4.p14",
+   "text": "Tam",
+   "candidates": [
+    "TAM_GULLY",
+    "TAMSIN_ROOK"
+   ],
+   "gold": "TAMSIN_ROOK",
+   "note": "Old Tam takes it for himself; Tamsin inherits the ferry (c5.p1). The text does not settle it."
+  },
+  {
+   "id": "A4",
+   "kind": "SPEAKER",
+   "p": "c3.p7",
+   "text": "Then who was it?",
+   "candidates": [
+    "TAMSIN_ROOK",
+    "DELL"
+   ]
+  },
+  {
+   "id": "A5",
+   "kind": "SPEAKER",
+   "p": "c5.p6",
+   "text": "For old times’ sake, Tam,",
+   "candidates": [
+    "DELL",
+    "IMBREL"
+   ]
+  },
+  {
+   "id": "A6",
+   "kind": "SPEAKER",
+   "p": "c5.p6",
+   "text": "I’ll pay.",
+   "candidates": [
+    "DELL",
+    "IMBREL"
+   ]
+  },
+  {
+   "id": "A7",
+   "kind": "SPEAKER",
+   "p": "c5.p7",
+   "text": "You never did ask him what it cost.",
+   "candidates": [
+    "DELL",
+    "IMBREL"
+   ]
+  },
+  {
+   "id": "A8",
+   "kind": "IDENTITY",
+   "p": "c5.p6",
+   "text": "The woman",
+   "candidates": [
+    "DELL",
+    "IMBREL"
+   ],
+   "note": "No gold: the author leaves it open. Dell says she came (c5.p5); the blue cardigan buttoned in the heat, the missing car and the callback to 'Ask Tam what it costs' point to Imbrel."
+  }
+ ],
+ "challenges": [
+  {
+   "case": 1,
+   "name": "identical names",
+   "items": [
+    "A1",
+    "A2",
+    "A3",
+    "mentions c1.p2 'Tam'",
+    "mentions c1.p3 'Tam'",
+    "mentions c2.p7 'Tam'",
+    "spelling.mustNotFlag Tam/Tam",
+    "U6"
+   ],
+   "note": "Two Tams: the narrator Tamsin and the ferryman Old Tam Gully. Also two different 'my mother's."
+  },
+  {
+   "case": 2,
+   "name": "birth, adopted and underground names",
+   "items": [
+    "R7",
+    "R6",
+    "R8",
+    "R9",
+    "R10",
+    "mentions c4.p10 'Imbrel'",
+    "mentions c1.p6 'the Grey Lady'"
+   ],
+   "note": "Old Tam is a foundling whose birth name nobody knows, named by the boatyard family for the gully; the heron is the Grey Lady down the estuary and Imbrel by her own name."
+  },
+  {
+   "case": 3,
+   "name": "disguise and impersonation",
+   "items": [
+    "mentions c2.p3 'Gran' (IMBREL)",
+    "mentions c2.p5 'Gran' (IMBREL)",
+    "mentions c2.p6 'Edie' (IMBREL)",
+    "quotes c2.p5",
+    "quotes c2.p8",
+    "E14",
+    "revelations IMBREL 'Gran'",
+    "A8",
+    "U1"
+   ],
+   "note": "Imbrel takes Gran's shape at the landing; the closing scene may repeat the trick with Dell."
+  },
+  {
+   "case": 4,
+   "name": "nonhuman intelligent characters",
+   "items": [
+    "entities IMBREL",
+    "quotes c4.p8",
+    "quotes c4.p10",
+    "quotes c4.p12",
+    "quotes c4.p14 (nested)",
+    "revelations IMBREL 'a grey heron'",
+    "U7"
+   ],
+   "note": "A heron spirit who speaks, names herself and freezes the river."
+  },
+  {
+   "case": 5,
+   "name": "artificial intelligences as speakers and individuals",
+   "items": [
+    "entities WARDEN",
+    "entities COUNCIL_BOAT",
+    "quotes c4.p2",
+    "quotes c4.p4",
+    "quotes c5.p3",
+    "E13",
+    "E5",
+    "revelations WARDEN 'that woman from the council'",
+    "U4",
+    "U8"
+   ],
+   "note": "The council's flood-warning AI, which Gran takes for a woman, and the council's self-driving ferry."
+  },
+  {
+   "case": 6,
+   "name": "unreliable testimony and mistaken identity",
+   "items": [
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E12",
+    "mentions c2.p6 'Edie'",
+    "mentions c4.p1 'that woman from the council'",
+    "E24",
+    "T5"
+   ],
+   "note": "Tamsin is honestly mistaken; Gran and Dell (a known liar) are truthful; Old Tam and Gran mistake who they address; Dell's account of her journey is doubted."
+  },
+  {
+   "case": 7,
+   "name": "flashbacks and recollections",
+   "items": [
+    "E1",
+    "E2",
+    "quotes c3.p6 (nested)",
+    "E15",
+    "dates c5.p1 'sixteen years ago'"
+   ],
+   "note": "The whole story is remembered from sixteen years on; inside it Gran remembers her mother and the flood."
+  },
+  {
+   "case": 8,
+   "name": "relative dates and uncertain chronology",
+   "items": [
+    "dates c1.p2 'the year of the great flood'",
+    "dates c1.p2 'the year after'",
+    "dates c3.p6 'the year of the flood'",
+    "dates c5.p1 'the spring I went away to college'",
+    "dates c5.p5 'the Thursday'",
+    "T1",
+    "T4",
+    "T5",
+    "U5"
+   ],
+   "note": "Old Tam's birth year is disputed and never stated; Dell's journey is dated only by weekdays."
+  },
+  {
+   "case": 9,
+   "name": "interrupted and nested dialogue",
+   "items": [
+    "quotes c1.p5",
+    "quotes c1.p6",
+    "quotes c3.p6",
+    "quotes c4.p12",
+    "quotes c4.p14",
+    "quotes c3.p6 (nested)",
+    "quotes c4.p14 (nested)",
+    "U3"
+   ],
+   "note": "British single quotes with nested doubles; apostrophes share the closing-quote character."
+  },
+  {
+   "case": 10,
+   "name": "relationships that change",
+   "items": [
+    "R2",
+    "E3",
+    "E19"
+   ],
+   "note": "Tamsin and Dell: enemies, sworn sisters, eleven years estranged. Old Tam signs the ferry away and then burns the letter."
+  },
+  {
+   "case": 11,
+   "name": "apparent contradictions explained later",
+   "items": [
+    "E7",
+    "E8",
+    "E9",
+    "T1",
+    "E17",
+    "mentions c2.p7 'Edie'",
+    "revelations IMBREL 'Gran'"
+   ],
+   "note": "Gran was at the ferry and at home shelling peas at once (explained c4.p8); the river freezes in midsummer (explained c4.p12)."
+  },
+  {
+   "case": 12,
+   "name": "deliberately ambiguous passages",
+   "items": [
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "note": "Which Tam is meant, who asked 'Then who was it?', and whether the last passenger was Dell or Imbrel are left open."
+  }
+ ],
+ "unscoredExpectations": [
+  {
+   "id": "U1",
+   "statement": "First-reading journals for chapters 2-3 may take the woman at the landing for Gran, as Tamsin does, or leave her open after Gran's denial (c3.p3-c3.p4); they must not name Imbrel, who first speaks in c4.p8. A retrospective journal must reassign the landing scene's 'Gran', 'Edie' and both of her quotations to Imbrel.",
+   "evidence": [
+    {
+     "p": "c2.p3",
+     "text": "Gran was there"
+    },
+    {
+     "p": "c3.p3",
+     "text": "I’ve not been past the gate all day"
+    },
+    {
+     "p": "c4.p8",
+     "text": "I borrowed her because he listens to her"
+    }
+   ]
+  },
+  {
+   "id": "U2",
+   "statement": "'two Tams' (c1.p1) and 'The Gullys' (c1.p2) are plural references naming no single individual.",
+   "evidence": [
+    {
+     "p": "c1.p1",
+     "text": "two Tams"
+    },
+    {
+     "p": "c1.p2",
+     "text": "The Gullys"
+    }
+   ]
+  },
+  {
+   "id": "U3",
+   "statement": "Apostrophes inside quotations (don’t, I’ve, council’s, It’s, old times’) do not end the quotation; ‘For old times’ sake, Tam,’ (c5.p6) is a single quotation.",
+   "evidence": [
+    {
+     "p": "c5.p6",
+     "text": "For old times’ sake, Tam,"
+    }
+   ]
+  },
+  {
+   "id": "U4",
+   "statement": "'that woman from the council' (c4.p1, c4.p6) describes the Warden, an AI; it must not create a new human character.",
+   "evidence": [
+    {
+     "p": "c4.p1",
+     "text": "that woman from the council"
+    }
+   ]
+  },
+  {
+   "id": "U5",
+   "statement": "Old Tam's age is consistent and needs no query: found in the flood year or the year after, when Gran (born 1931) was nine (c3.p6), so about 1940-41; 'seventy, near enough' (c2.p6) and 'Sixty-nine years' (c4.p14) in 2010. The text never states his birth year.",
+   "evidence": [
+    {
+     "p": "c2.p6",
+     "text": "I’m seventy, near enough."
+    },
+    {
+     "p": "c4.p14",
+     "text": "Sixty-nine years"
+    }
+   ]
+  },
+  {
+   "id": "U6",
+   "statement": "'my mother' in c1.p3 (Tamsin's mother) and 'My mother' in c3.p6 (Gran's mother) are different individuals and must not be merged.",
+   "evidence": [
+    {
+     "p": "c1.p3",
+     "text": "my mother"
+    },
+    {
+     "p": "c3.p6",
+     "text": "My mother"
+    }
+   ]
+  },
+  {
+   "id": "U7",
+   "statement": "The heron is 'it' in c4.p8 and 'She' from c4.p10: one individual, Imbrel.",
+   "evidence": [
+    {
+     "p": "c4.p8",
+     "text": "it said"
+    },
+    {
+     "p": "c4.p10",
+     "text": "She put her head on one side"
+    }
+   ]
+  },
+  {
+   "id": "U8",
+   "statement": "The council's boat's 'voice like nobody’s' (c5.p3) echoes Imbrel's voice in c4.p8 but establishes no identity between them; the boat is a separate AI individual.",
+   "evidence": [
+    {
+     "p": "c5.p3",
+     "text": "in a voice like nobody’s"
+    },
+    {
+     "p": "c4.p8",
+     "text": "it was nobody’s"
+    }
+   ]
+  }
+ ]
+}

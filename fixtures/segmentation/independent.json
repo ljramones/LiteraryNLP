@@ -1,0 +1,268 @@
+{
+ "schema": "literarynlp.segmentation-labels.v1",
+ "set": "independent",
+ "note": "Invented sentence-splitting cases written by the independent author together with the three independent stories (2026-12-22) and frozen before any evaluation. Conventions: a quotation ending in ? or ! followed by a lower-case dialogue tag continues the sentence; a quotation followed by a capitalised narrative sentence ends it; a period belonging to an abbreviation, initial, decimal or unit ends the sentence only when the next word starts a new sentence ('6 a.m. The tide', 'etc. The boat'); an ellipsis followed by a capitalised word ends the sentence, followed by a lower-case word it does not; a quotation cut off by a dash and answered by another speaker is a sentence of its own.",
+ "cases": [
+  {
+   "id": "I1",
+   "text": "Dr. Halvesen met Mr. Pell at the St. Ivo gate. Neither of them spoke.",
+   "sentences": [
+    "Dr. Halvesen met Mr. Pell at the St. Ivo gate.",
+    "Neither of them spoke."
+   ],
+   "note": "titles and Saint abbreviations"
+  },
+  {
+   "id": "I2",
+   "text": "The letter was signed J. R. Amberley. It had been opened twice.",
+   "sentences": [
+    "The letter was signed J. R. Amberley.",
+    "It had been opened twice."
+   ],
+   "note": "initials"
+  },
+  {
+   "id": "I3",
+   "text": "\"Who's at the door?\" asked Pell. Nobody answered.",
+   "sentences": [
+    "\"Who's at the door?\" asked Pell.",
+    "Nobody answered."
+   ],
+   "note": "dialogue tag after a question mark"
+  },
+  {
+   "id": "I4",
+   "text": "\"Run!\" she shouted, and the dogs ran. The gate swung shut behind them.",
+   "sentences": [
+    "\"Run!\" she shouted, and the dogs ran.",
+    "The gate swung shut behind them."
+   ],
+   "note": "dialogue tag after an exclamation mark"
+  },
+  {
+   "id": "I5",
+   "text": "\"I think,\" said Morrow, \"that we should wait.\" He did not sit down.",
+   "sentences": [
+    "\"I think,\" said Morrow, \"that we should wait.\"",
+    "He did not sit down."
+   ],
+   "note": "interrupted quotation"
+  },
+  {
+   "id": "I6",
+   "text": "\"She told me, 'Bring the lamp,' and I brought it,\" said Ada. The lamp was cold.",
+   "sentences": [
+    "\"She told me, 'Bring the lamp,' and I brought it,\" said Ada.",
+    "The lamp was cold."
+   ],
+   "note": "nested quotation, straight quotes"
+  },
+  {
+   "id": "I7",
+   "text": "\"I wondered... no, it doesn't matter,\" he said. She let it go.",
+   "sentences": [
+    "\"I wondered... no, it doesn't matter,\" he said.",
+    "She let it go."
+   ],
+   "note": "ellipsis inside a sentence"
+  },
+  {
+   "id": "I8",
+   "text": "The engine coughed... Then it caught, and we were moving.",
+   "sentences": [
+    "The engine coughed...",
+    "Then it caught, and we were moving."
+   ],
+   "note": "ellipsis ending a sentence"
+  },
+  {
+   "id": "I9",
+   "text": "\"If the rope holds—\" \"It won't,\" said Iska.",
+   "sentences": [
+    "\"If the rope holds—\"",
+    "\"It won't,\" said Iska."
+   ],
+   "note": "dash cutting off a speaker"
+  },
+  {
+   "id": "I10",
+   "text": "The match was 98.6 percent at dawn. By noon it had fallen to 71.2.",
+   "sentences": [
+    "The match was 98.6 percent at dawn.",
+    "By noon it had fallen to 71.2."
+   ],
+   "note": "decimals"
+  },
+  {
+   "id": "I11",
+   "text": "We sailed at 6 a.m. The tide was already turning.",
+   "sentences": [
+    "We sailed at 6 a.m.",
+    "The tide was already turning."
+   ],
+   "note": "abbreviation that also ends the sentence"
+  },
+  {
+   "id": "I12",
+   "text": "By 4.30 p.m. on the Friday the hall was empty. Only the clock was talking.",
+   "sentences": [
+    "By 4.30 p.m. on the Friday the hall was empty.",
+    "Only the clock was talking."
+   ],
+   "note": "dotted time and p.m. inside a sentence"
+  },
+  {
+   "id": "I13",
+   "text": "The pump failed at 0312. It restarted at 0340, unprompted.",
+   "sentences": [
+    "The pump failed at 0312.",
+    "It restarted at 0340, unprompted."
+   ],
+   "note": "24-hour times"
+  },
+  {
+   "id": "I14",
+   "text": "The Mk. IV drone docked beside relay HX-9. Its battery read 12.4 V.",
+   "sentences": [
+    "The Mk. IV drone docked beside relay HX-9.",
+    "Its battery read 12.4 V."
+   ],
+   "note": "model designations and a unit at the end"
+  },
+  {
+   "id": "I15",
+   "text": "The pass is 14 km long and climbs 900 m. It took us five days.",
+   "sentences": [
+    "The pass is 14 km long and climbs 900 m.",
+    "It took us five days."
+   ],
+   "note": "unit abbreviation ending a sentence"
+  },
+  {
+   "id": "I16",
+   "text": "Room No. 7 was locked. The key hung on a nail beside it.",
+   "sentences": [
+    "Room No. 7 was locked.",
+    "The key hung on a nail beside it."
+   ],
+   "note": "No. before a number"
+  },
+  {
+   "id": "I17",
+   "text": "“Is it from her?” asked the baker. The widow shook her head.",
+   "sentences": [
+    "“Is it from her?” asked the baker.",
+    "The widow shook her head."
+   ],
+   "note": "curly quotes, tag after a question mark"
+  },
+  {
+   "id": "I18",
+   "text": "‘You’ve not been out?’ ‘Not past the gate,’ said Gran. ‘Not in this heat.’",
+   "sentences": [
+    "‘You’ve not been out?’",
+    "‘Not past the gate,’ said Gran.",
+    "‘Not in this heat.’"
+   ],
+   "note": "British single quotes, apostrophes inside"
+  },
+  {
+   "id": "I19",
+   "text": "‘She said, “Mind the ferry,” and that was all,’ he told me. I believed him.",
+   "sentences": [
+    "‘She said, “Mind the ferry,” and that was all,’ he told me.",
+    "I believed him."
+   ],
+   "note": "British nested quotation"
+  },
+  {
+   "id": "I20",
+   "text": "‘For old times’ sake,’ she said. ‘I’ll pay.’",
+   "sentences": [
+    "‘For old times’ sake,’ she said.",
+    "‘I’ll pay.’"
+   ],
+   "note": "plural possessive apostrophe before the closing quote"
+  },
+  {
+   "id": "I21",
+   "text": "Bring the usual things, e.g. rope, tar and lamp oil, etc. The boat leaves at noon.",
+   "sentences": [
+    "Bring the usual things, e.g. rope, tar and lamp oil, etc.",
+    "The boat leaves at noon."
+   ],
+   "note": "e.g. inside, etc. at the end"
+  },
+  {
+   "id": "I22",
+   "text": "Station log, Brannoch Deep, 10 July. Entered by H. V. Saltire, commanding.",
+   "sentences": [
+    "Station log, Brannoch Deep, 10 July.",
+    "Entered by H. V. Saltire, commanding."
+   ],
+   "note": "log heading and initials"
+  },
+  {
+   "id": "I23",
+   "text": "\"Which one?\" Nobody answered her.",
+   "sentences": [
+    "\"Which one?\"",
+    "Nobody answered her."
+   ],
+   "note": "question with no tag, then narration"
+  },
+  {
+   "id": "I24",
+   "text": "He said the price was fair (it was not!) and shook my hand. I counted my fingers afterwards.",
+   "sentences": [
+    "He said the price was fair (it was not!) and shook my hand.",
+    "I counted my fingers afterwards."
+   ],
+   "note": "exclamation inside parentheses"
+  },
+  {
+   "id": "I25",
+   "text": "The pamphlet was dated the 3rd of Fallowmonth, Year IV. It was signed with a bird.",
+   "sentences": [
+    "The pamphlet was dated the 3rd of Fallowmonth, Year IV.",
+    "It was signed with a bird."
+   ],
+   "note": "era date ending in a Roman numeral"
+  },
+  {
+   "id": "I26",
+   "text": "The parish book went into the river in the flood of ’61. Nobody kept a copy.",
+   "sentences": [
+    "The parish book went into the river in the flood of ’61.",
+    "Nobody kept a copy."
+   ],
+   "note": "abbreviated year with an apostrophe"
+  },
+  {
+   "id": "I27",
+   "text": "Mrs. Varrow-Lin, 61, kept bees on St. Brannan’s Row. She sold the honey by the jar.",
+   "sentences": [
+    "Mrs. Varrow-Lin, 61, kept bees on St. Brannan’s Row.",
+    "She sold the honey by the jar."
+   ],
+   "note": "Mrs. and St. with an age"
+  },
+  {
+   "id": "I28",
+   "text": "She asked, \"Is it far?\" and nobody knew.",
+   "sentences": [
+    "She asked, \"Is it far?\" and nobody knew."
+   ],
+   "note": "question mark inside a quotation, sentence continues"
+  },
+  {
+   "id": "I29",
+   "text": "Unit 7.2 answered first. Unit 7.3 never answered at all.",
+   "sentences": [
+    "Unit 7.2 answered first.",
+    "Unit 7.3 never answered at all."
+   ],
+   "note": "AI unit designations with decimals"
+  }
+ ]
+}

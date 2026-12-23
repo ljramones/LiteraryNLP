@@ -1,0 +1,3065 @@
+{
+ "schema": "literarynlp.labels.v1",
+ "documentId": "indep-bread-before-kings",
+ "annotator": "Independent author: a Claude (Opus 5.5) instance that received only AUTHORING-BRIEF.md and scripts/check-labels.py, writing on 2026-12-22. Story text, story bible and these labels were written together and frozen before any evaluation of LiteraryNLP; no LiteraryNLP code, other fixtures, reports, docs or examples were read, and the library was not run.",
+ "conventions": {
+  "quotationStyle": "Curly double quotes for speech, curly single quotes for a quotation inside a quotation. Apostrophes are U+2019, the same character as a closing single quote (see c3.p11, 'wipe your boots', where the closing mark follows an s).",
+  "mentionTruth": "Each mention is labelled with the individual the words actually pick out in the story world; descriptions later revealed carry the revealed individual; a vocative carries the individual addressed.",
+  "impostor": "The courier is Inspector Corvin Dask posing as Anselm Ruck, a real courier who died in November. Descriptions of the courier and names used to address or point at him ('Ruck' in c2.p13 and in the answer 'Ruck.' in c3.p9) are labelled CORVIN_DASK. Where the name is the identity claimed or denied ('Says he’s Anselm Ruck', 'had never been Ruck', 'had been Anselm Ruck for an afternoon') or the dead man himself (c4.p1), it is labelled ANSELM_RUCK.",
+  "nameUsedByMistake": "The warrant's 'Teodor Haska, called the Lamplighter' (c3.p4) is labelled with the individual it describes and was written to catch, the younger Teodor (TEO_HASKA); the sergeant applies it to the wrong man. The elder's own 'I am Teodor Haska' is labelled with the elder. 'which Teodor Haska they want' (c3.p7) and 'how many Teodor Haskas' (c3.p5) use the shared name as a name and are not labelled.",
+  "invented": "'Father Brask' (c2.p10, c2.p12) is a name Lina invents to test the courier; no such individual exists, so it is not an entity and is not labelled.",
+  "titles": "'the Magistrate' with a capital M is the name of Widow Kett's parrot: TITLE, span including 'the'. Magistrate Holl is PROPER; 'the magistrate' in lower case is a NOMINAL for Holl. 'the Lamplighter' is Teo's underground alias (TITLE). 'Kestrel' is Lina's underground name (PROPER, without 'the').",
+  "unicode": "c1.p4 deliberately spells Aurélie in decomposed form (e + U+0301 COMBINING ACUTE ACCENT); every other paragraph is NFC. The two spellings are the same name.",
+  "dates": "Clock times (eight o’clock), times of day (dawn), ages ('sixty years old', 'since she was six', 'at nineteen') and idiomatic whole-period expressions ('all afternoon') are not labelled. Dates in the revolutionary calendar are ERA.",
+  "events": "subject is the individual a claim is about, even when the claim is false; the note says where it is contradicted. NARRATED: the narrator; ASSERTED_BY_CHARACTER: a speaker's own claim; HEARSAY: a claim passed on by someone who did not witness it (source is who the text says made it); REPORTED: a claim reported in narration from a document or indirect speech; RECOLLECTION: a remembered scene.",
+  "nature": "MAGISTRATE is a grey parrot that repeats slogans and words it has heard; it is a speaker (NONHUMAN).",
+  "gender": "Magistrate Holl, the clerk and the widow's cousin are never given pronouns (UNKNOWN)."
+ },
+ "entities": [
+  {
+   "id": "LINA_VENN",
+   "name": "Lina Venn",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "Lina",
+    "Kestrel",
+    "the Kestrel",
+    "Aurélie Doss",
+    "Aurélie",
+    "Lina Haska",
+    "Doss"
+   ],
+   "role": "pamphleteer of the underground; born Aurélie Doss, adopted by Maren Venn, alias Kestrel, later Lina Haska"
+  },
+  {
+   "id": "TEO_HASKA",
+   "name": "Teodor Haska the younger",
+   "kind": "PERSON",
+   "gender": "M",
+   "nature": "HUMAN",
+   "aliases": [
+    "Teo",
+    "Teo Haska",
+    "Teodor Haska",
+    "the Lamplighter",
+    "Pavel Stroud"
+   ],
+   "role": "underground organizer known as the Lamplighter; son of the clockmaker"
+  },
+  {
+   "id": "TEODOR_HASKA_ELDER",
+   "name": "Teodor Haska the elder",
+   "kind": "PERSON",
+   "gender": "M",
+   "nature": "HUMAN",
+   "aliases": [
+    "Teodor Haska",
+    "old Haska",
+    "the clockmaker"
+   ],
+   "role": "clockmaker of Bell Street, born 1811; arrested in his son's place"
+  },
+  {
+   "id": "ORLA_KETT",
+   "name": "Orla Kett",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "Widow Orla Kett",
+    "the widow",
+    "Widow"
+   ],
+   "role": "keeper of the boarding house"
+  },
+  {
+   "id": "MAGISTRATE",
+   "name": "the Magistrate",
+   "kind": "PERSON",
+   "gender": "N",
+   "nature": "NONHUMAN",
+   "aliases": [],
+   "role": "Widow Kett's grey parrot"
+  },
+  {
+   "id": "CORVIN_DASK",
+   "name": "Corvin Dask",
+   "kind": "PERSON",
+   "gender": "M",
+   "nature": "HUMAN",
+   "aliases": [
+    "Inspector Corvin Dask",
+    "Inspector Dask",
+    "the courier"
+   ],
+   "role": "Prefecture inspector who poses as the courier Anselm Ruck"
+  },
+  {
+   "id": "ANSELM_RUCK",
+   "name": "Anselm Ruck",
+   "kind": "PERSON",
+   "gender": "M",
+   "nature": "HUMAN",
+   "aliases": [
+    "Ruck"
+   ],
+   "role": "courier of the Dravecz committee, dead before the story begins"
+  },
+  {
+   "id": "MAREN_VENN",
+   "name": "Maren Venn",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [
+    "Maren"
+   ],
+   "role": "seamstress; Lina's adoptive mother"
+  },
+  {
+   "id": "MISTRESS_ORLO",
+   "name": "Mistress Orlo",
+   "kind": "PERSON",
+   "gender": "F",
+   "nature": "HUMAN",
+   "aliases": [],
+   "role": "baker opposite the clock shop"
+  },
+  {
+   "id": "GENDARME",
+   "name": "the gendarme",
+   "kind": "PERSON",
+   "gender": "M",
+   "nature": "HUMAN",
+   "aliases": [],
+   "role": "gendarme at the top of Tanners’ Row"
+  },
+  {
+   "id": "SERGEANT",
+   "name": "the sergeant",
+   "kind": "PERSON",
+   "gender": "UNKNOWN",
+   "nature": "HUMAN",
+   "aliases": [],
+   "role": "sergeant who reads the warrant (reported)"
+  },
+  {
+   "id": "CLERK",
+   "name": "the clerk",
+   "kind": "PERSON",
+   "gender": "UNKNOWN",
+   "nature": "HUMAN",
+   "aliases": [],
+   "role": "Prefecture clerk"
+  },
+  {
+   "id": "MAGISTRATE_HOLL",
+   "name": "Magistrate Holl",
+   "kind": "PERSON",
+   "gender": "UNKNOWN",
+   "nature": "HUMAN",
+   "aliases": [
+    "the magistrate"
+   ],
+   "role": "examining magistrate"
+  },
+  {
+   "id": "KETT_COUSIN",
+   "name": "the widow's cousin",
+   "kind": "PERSON",
+   "gender": "UNKNOWN",
+   "nature": "HUMAN",
+   "aliases": [],
+   "role": "writes from Dravecz"
+  }
+ ],
+ "revelations": [
+  {
+   "entity": "LINA_VENN",
+   "surface": "the woman carrying a basket of shirts",
+   "revealedAt": "c1.p2",
+   "anchor": {
+    "p": "c1.p2",
+    "text": "Her name, that winter, was Lina Venn",
+    "occ": 1
+   }
+  },
+  {
+   "entity": "MAGISTRATE",
+   "surface": "a harsh voice",
+   "revealedAt": "c1.p7",
+   "anchor": {
+    "p": "c1.p7",
+    "text": "shut that bird up",
+    "occ": 1
+   }
+  },
+  {
+   "entity": "CORVIN_DASK",
+   "surface": "the courier",
+   "revealedAt": "c4.p4",
+   "anchor": {
+    "p": "c4.p4",
+    "text": "Inspector Corvin Dask of the Prefecture, who had been Anselm Ruck for an afternoon",
+    "occ": 1
+   }
+  },
+  {
+   "entity": "CORVIN_DASK",
+   "surface": "a man in the kitchen",
+   "revealedAt": "c4.p4",
+   "anchor": {
+    "p": "c4.p4",
+    "text": "Inspector Corvin Dask of the Prefecture, who had been Anselm Ruck for an afternoon",
+    "occ": 1
+   }
+  },
+  {
+   "entity": "CORVIN_DASK",
+   "surface": "A gentleman in a grey overcoat",
+   "revealedAt": "c4.p4",
+   "anchor": {
+    "p": "c4.p4",
+    "text": "Inspector Corvin Dask",
+    "occ": 1
+   }
+  },
+  {
+   "entity": "TEO_HASKA",
+   "surface": "the Lamplighter",
+   "revealedAt": "c3.p8",
+   "anchor": {
+    "p": "c3.p8",
+    "text": "Who knew the Lamplighter’s name was Haska?",
+    "occ": 1
+   },
+   "note": "Teo's own 'I should know' (c2.p6) implies it first."
+  }
+ ],
+ "mentions": [
+  {
+   "p": "c1.p1",
+   "text": "the woman carrying a basket of shirts",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p2",
+   "text": "Lina Venn",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p2",
+   "text": "Kestrel",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p2",
+   "text": "the gendarme",
+   "occ": 1,
+   "entity": "GENDARME",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p3",
+   "text": "Aurélie Doss",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p3",
+   "text": "the gendarme",
+   "occ": 1,
+   "entity": "GENDARME",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p3",
+   "text": "Aurélie",
+   "occ": 2,
+   "entity": "LINA_VENN",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p4",
+   "text": "Aurélie Doss",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER",
+   "note": "Decomposed (NFD) spelling, deliberate."
+  },
+  {
+   "p": "c1.p5",
+   "text": "Widow Orla Kett",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p5",
+   "text": "The widow",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p6",
+   "text": "a harsh voice",
+   "occ": 1,
+   "entity": "MAGISTRATE",
+   "type": "NOMINAL",
+   "note": "Revealed as the parrot by c1.p7-c1.p8."
+  },
+  {
+   "p": "c1.p7",
+   "text": "that bird",
+   "occ": 1,
+   "entity": "MAGISTRATE",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p7",
+   "text": "Widow",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p7",
+   "text": "Teo Haska",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p8",
+   "text": "the widow",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p8",
+   "text": "The Magistrate",
+   "occ": 1,
+   "entity": "MAGISTRATE",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p8",
+   "text": "the grey parrot",
+   "occ": 1,
+   "entity": "MAGISTRATE",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c1.p8",
+   "text": "the Magistrate",
+   "occ": 1,
+   "entity": "MAGISTRATE",
+   "type": "TITLE"
+  },
+  {
+   "p": "c1.p9",
+   "text": "a man in the kitchen",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p9",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c1.p9",
+   "text": "Anselm Ruck",
+   "occ": 1,
+   "entity": "ANSELM_RUCK",
+   "type": "PROPER",
+   "note": "The identity the courier claims; the real Ruck is dead (c4.p1).",
+   "inQuote": true
+  },
+  {
+   "p": "c1.p10",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p1",
+   "text": "The courier",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL",
+   "note": "Revealed as Inspector Corvin Dask in c4.p4."
+  },
+  {
+   "p": "c2.p2",
+   "text": "Kestrel",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p3",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p3",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p3",
+   "text": "the widow",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c2.p3",
+   "text": "the Magistrate",
+   "occ": 1,
+   "entity": "MAGISTRATE",
+   "type": "TITLE"
+  },
+  {
+   "p": "c2.p6",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p6",
+   "text": "The Lamplighter",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "TITLE",
+   "note": "Teo speaking of himself by his alias.",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p7",
+   "text": "the courier",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c2.p7",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p8",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p8",
+   "text": "Maren Venn",
+   "occ": 1,
+   "entity": "MAREN_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p9",
+   "text": "Maren",
+   "occ": 1,
+   "entity": "MAREN_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p9",
+   "text": "the thin child",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c2.p9",
+   "text": "Maren",
+   "occ": 2,
+   "entity": "MAREN_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p9",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p10",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p11",
+   "text": "the courier",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c2.p12",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Ruck",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "PROPER",
+   "note": "Vocative to the impostor.",
+   "inQuote": true
+  },
+  {
+   "p": "c2.p14",
+   "text": "the courier",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p1",
+   "text": "Teodor Haska",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "PROPER",
+   "note": "The next sentences establish that the man taken is the father."
+  },
+  {
+   "p": "c3.p1",
+   "text": "Teo",
+   "occ": 2,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p1",
+   "text": "Teo",
+   "occ": 3,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p1",
+   "text": "the widow",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p1",
+   "text": "his father",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p1",
+   "text": "Teodor Haska",
+   "occ": 2,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p1",
+   "text": "the clockmaker",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p2",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p2",
+   "text": "Mistress Orlo",
+   "occ": 1,
+   "entity": "MISTRESS_ORLO",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p3",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p3",
+   "text": "the old man",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p3",
+   "text": "The son",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p3",
+   "text": "The father",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p3",
+   "text": "his son",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p3",
+   "text": "the son",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p4",
+   "text": "Mistress Orlo",
+   "occ": 1,
+   "entity": "MISTRESS_ORLO",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p4",
+   "text": "the sergeant",
+   "occ": 1,
+   "entity": "SERGEANT",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p4",
+   "text": "Teodor Haska",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER",
+   "note": "In the warrant: the description 'called the Lamplighter' picks out the younger Teodor; it is read over his father.",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p4",
+   "text": "the Lamplighter",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p4",
+   "text": "my father",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p4",
+   "text": "Teodor Haska",
+   "occ": 2,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "PROPER",
+   "note": "The elder naming himself.",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p5",
+   "text": "Whoever wrote it",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL",
+   "note": "The informer who heard Teo in the kitchen: the courier (Dask)."
+  },
+  {
+   "p": "c3.p5",
+   "text": "one boastful boy",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p6",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p7",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p8",
+   "text": "your father",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p8",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p8",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p8",
+   "text": "the Lamplighter",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p8",
+   "text": "Haska",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER",
+   "note": "Stated as the Lamplighter's surname.",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p9",
+   "text": "Ruck",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "PROPER",
+   "note": "The answer to 'Who sat in this kitchen yesterday': the man calling himself Ruck.",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p10",
+   "text": "the widow",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p10",
+   "text": "the bird",
+   "occ": 1,
+   "entity": "MAGISTRATE",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p11",
+   "text": "The widow",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p11",
+   "text": "the man",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c3.p12",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c3.p12",
+   "text": "your father",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c3.p12",
+   "text": "my mother",
+   "occ": 1,
+   "entity": "MAREN_VENN",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p1",
+   "text": "The widow’s cousin",
+   "occ": 1,
+   "entity": "KETT_COUSIN",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p1",
+   "text": "The widow",
+   "occ": 1,
+   "entity": "ORLA_KETT",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Anselm Ruck",
+   "occ": 1,
+   "entity": "ANSELM_RUCK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Ruk",
+   "occ": 1,
+   "entity": "ANSELM_RUCK",
+   "type": "PROPER",
+   "note": "His name as misspelled on the grave board; approved variant."
+  },
+  {
+   "p": "c4.p2",
+   "text": "the courier",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p2",
+   "text": "Ruck",
+   "occ": 1,
+   "entity": "ANSELM_RUCK",
+   "type": "PROPER",
+   "note": "'had never been Ruck': the real man's identity, denied of the courier."
+  },
+  {
+   "p": "c4.p2",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p3",
+   "text": "A gentleman in a grey overcoat",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p3",
+   "text": "a clerk",
+   "occ": 1,
+   "entity": "CLERK",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p3",
+   "text": "Inspector Dask",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "PROPER",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p3",
+   "text": "Inspector",
+   "occ": 2,
+   "entity": "CORVIN_DASK",
+   "type": "TITLE",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p3",
+   "text": "the magistrate",
+   "occ": 1,
+   "entity": "MAGISTRATE_HOLL",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p3",
+   "text": "the clockmaker",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p4",
+   "text": "Inspector Corvin Dask",
+   "occ": 1,
+   "entity": "CORVIN_DASK",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p4",
+   "text": "Anselm Ruck",
+   "occ": 1,
+   "entity": "ANSELM_RUCK",
+   "type": "PROPER",
+   "note": "'who had been Anselm Ruck for an afternoon': the identity Dask assumed."
+  },
+  {
+   "p": "c4.p4",
+   "text": "the laundress on the steps",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p5",
+   "text": "Teo",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p5",
+   "text": "Pavel Stroud",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER",
+   "note": "False papers; a new alias."
+  },
+  {
+   "p": "c4.p5",
+   "text": "Lina",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p6",
+   "text": "Magistrate Holl",
+   "occ": 1,
+   "entity": "MAGISTRATE_HOLL",
+   "type": "PROPER"
+  },
+  {
+   "p": "c4.p6",
+   "text": "Haska",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "PROPER",
+   "note": "'old Haska'"
+  },
+  {
+   "p": "c4.p6",
+   "text": "this man",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c4.p6",
+   "text": "the magistrate",
+   "occ": 1,
+   "entity": "MAGISTRATE_HOLL",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c4.p6",
+   "text": "Teodor",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER",
+   "note": "'a younger Teodor'"
+  },
+  {
+   "p": "c4.p6",
+   "text": "Teo",
+   "occ": 2,
+   "entity": "TEO_HASKA",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p2",
+   "text": "Teodor Haska",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "PROPER",
+   "note": "'the citizen Teodor Haska, clockmaker'"
+  },
+  {
+   "p": "c5.p2",
+   "text": "The bird",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "NOMINAL",
+   "note": "The pamphlet's signature bird: the Kestrel (A5)."
+  },
+  {
+   "p": "c5.p3",
+   "text": "Teodor Haska",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "PROPER",
+   "note": "'Teodor Haska the younger'"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Lina Haska",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p3",
+   "text": "Doss",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "PROPER",
+   "note": "'born Doss'"
+  },
+  {
+   "p": "c5.p3",
+   "text": "the Magistrate",
+   "occ": 1,
+   "entity": "MAGISTRATE",
+   "type": "TITLE",
+   "note": "Deliberately ambiguous (A4); author's intent: the parrot."
+  },
+  {
+   "p": "c5.p4",
+   "text": "the Lamplighter",
+   "occ": 1,
+   "entity": "TEO_HASKA",
+   "type": "TITLE"
+  },
+  {
+   "p": "c5.p5",
+   "text": "Maren Venn",
+   "occ": 1,
+   "entity": "MAREN_VENN",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p5",
+   "text": "Mistress Orlo",
+   "occ": 1,
+   "entity": "MISTRESS_ORLO",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p5",
+   "text": "the clockmaker",
+   "occ": 1,
+   "entity": "TEODOR_HASKA_ELDER",
+   "type": "NOMINAL"
+  },
+  {
+   "p": "c5.p6",
+   "text": "your girl",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c5.p6",
+   "text": "Mistress Orlo",
+   "occ": 1,
+   "entity": "MISTRESS_ORLO",
+   "type": "PROPER"
+  },
+  {
+   "p": "c5.p7",
+   "text": "My girl",
+   "occ": 1,
+   "entity": "LINA_VENN",
+   "type": "NOMINAL",
+   "inQuote": true
+  },
+  {
+   "p": "c5.p7",
+   "text": "Maren Venn",
+   "occ": 1,
+   "entity": "MAREN_VENN",
+   "type": "PROPER"
+  }
+ ],
+ "nonPersonNames": [
+  {
+   "p": "c1.p1",
+   "text": "Tanners’ Row",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c1.p1",
+   "text": "Velmora",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c1.p4",
+   "text": "Prefecture",
+   "occ": 1,
+   "kind": "ORGANIZATION"
+  },
+  {
+   "p": "c1.p9",
+   "text": "Dravecz",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c1.p9",
+   "text": "Dravecz",
+   "occ": 2,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c1.p10",
+   "text": "Dravecz",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c2.p5",
+   "text": "Rising",
+   "occ": 1,
+   "kind": "OTHER"
+  },
+  {
+   "p": "c2.p5",
+   "text": "Velmora",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c2.p12",
+   "text": "Dravecz",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c2.p13",
+   "text": "Dravecz",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c3.p1",
+   "text": "Bell Street",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c3.p2",
+   "text": "Tanners’ Row",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c3.p5",
+   "text": "Velmora",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c3.p7",
+   "text": "Prefecture",
+   "occ": 1,
+   "kind": "ORGANIZATION"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Dravecz",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Dravecz",
+   "occ": 2,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c4.p1",
+   "text": "Brothers of the Ford",
+   "occ": 1,
+   "kind": "ORGANIZATION"
+  },
+  {
+   "p": "c4.p2",
+   "text": "Dravecz",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c4.p3",
+   "text": "Prefecture",
+   "occ": 1,
+   "kind": "ORGANIZATION"
+  },
+  {
+   "p": "c4.p4",
+   "text": "Prefecture",
+   "occ": 1,
+   "kind": "ORGANIZATION"
+  },
+  {
+   "p": "c4.p5",
+   "text": "Velmora",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c4.p6",
+   "text": "Velmora",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p1",
+   "text": "Velmora",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p2",
+   "text": "Council of the Ward",
+   "occ": 1,
+   "kind": "ORGANIZATION"
+  },
+  {
+   "p": "c5.p2",
+   "text": "Republic",
+   "occ": 1,
+   "kind": "ORGANIZATION"
+  },
+  {
+   "p": "c5.p4",
+   "text": "Velmora",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p4",
+   "text": "Dravecz",
+   "occ": 1,
+   "kind": "PLACE"
+  },
+  {
+   "p": "c5.p5",
+   "text": "Velmora",
+   "occ": 1,
+   "kind": "PLACE"
+  }
+ ],
+ "quotes": [
+  {
+   "p": "c1.p3",
+   "text": "Aurélie Doss,",
+   "occ": 1,
+   "speaker": "GENDARME",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p3",
+   "text": "Laundress. Born in the river quarter.",
+   "occ": 1,
+   "speaker": "GENDARME",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p3",
+   "text": "Go on, then, Aurélie.",
+   "occ": 1,
+   "speaker": "GENDARME",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p6",
+   "text": "Bread before kings!",
+   "occ": 1,
+   "speaker": "MAGISTRATE",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "'a harsh voice from the back room'; c1.p7 shows it is the bird."
+  },
+  {
+   "p": "c1.p7",
+   "text": "Will you shut that bird up, Widow?",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "ORLA_KETT"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p7",
+   "text": "The whole street will hear it.",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "ORLA_KETT"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p8",
+   "text": "The whole street has heard it since the old king died,",
+   "occ": 1,
+   "speaker": "ORLA_KETT",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p8",
+   "text": "The Magistrate is a bird of fixed opinions.",
+   "occ": 1,
+   "speaker": "ORLA_KETT",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p9",
+   "text": "There’s a man in the kitchen,",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c1.p9",
+   "text": "Came in an hour ago. Says he’s Anselm Ruck, from the Dravecz committee. Left Dravecz on the ninth of March, he says, and rode the pass in two days to bring us word.",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Passes on the courier's claims (hearsay)."
+  },
+  {
+   "p": "c2.p2",
+   "text": "You’ll be the Kestrel,",
+   "occ": 1,
+   "speaker": "CORVIN_DASK",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p2",
+   "text": "I came over the pass in the snow. Two days. I won’t pretend it was pleasant.",
+   "occ": 1,
+   "speaker": "CORVIN_DASK",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p3",
+   "text": "Bread before kings.",
+   "occ": 1,
+   "speaker": "MAGISTRATE",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p4",
+   "text": "What word from the committee?",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p5",
+   "text": "That the Rising is set for the first thaw, and that they need the names of the Velmora cell leaders to coordinate.",
+   "occ": 1,
+   "speaker": "CORVIN_DASK",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged before 'He smiled'; answers Lina's question to the courier."
+  },
+  {
+   "p": "c2.p5",
+   "text": "Only the leaders. Only for the committee’s eyes.",
+   "occ": 1,
+   "speaker": "CORVIN_DASK",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p6",
+   "text": "The committee never asked for names before,",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p6",
+   "text": "The Lamplighter’s cells keep their own names. I should know.",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p7",
+   "text": "The committee was never this close before,",
+   "occ": 1,
+   "speaker": "CORVIN_DASK",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p9",
+   "text": "A new name is a coat,",
+   "occ": 1,
+   "speaker": "MAREN_VENN",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Recollection of Lina's childhood."
+  },
+  {
+   "p": "c2.p9",
+   "text": "Wear it till it fits, Lina. Then it’s yours.",
+   "occ": 1,
+   "speaker": "MAREN_VENN",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p10",
+   "text": "How is old Father Brask?",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p10",
+   "text": "Is his cough any better?",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p11",
+   "text": "Much better,",
+   "occ": 1,
+   "speaker": "CORVIN_DASK",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p11",
+   "text": "He sends you his blessing.",
+   "occ": 1,
+   "speaker": "CORVIN_DASK",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "A lie: there is no Father Brask (c2.p12)."
+  },
+  {
+   "p": "c2.p13",
+   "text": "You’ll have names when Dravecz sends me its own,",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p13",
+   "text": "That is the rule, Ruck. You know it.",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c2.p14",
+   "text": "I know it,",
+   "occ": 1,
+   "speaker": "CORVIN_DASK",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p4",
+   "text": "They read it off a paper,",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p4",
+   "text": "Mistress Orlo says the sergeant read it out in the street: ‘Teodor Haska, called the Lamplighter, agitator.’ And my father said, ‘I am Teodor Haska and I have lit nothing in my life but my pipe.’ And they took him anyway.",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p4",
+   "text": "Teodor Haska, called the Lamplighter, agitator.",
+   "occ": 1,
+   "speaker": "SERGEANT",
+   "candidates": [],
+   "addressees": [
+    "TEODOR_HASKA_ELDER"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "TEO_HASKA",
+   "note": "Read from the warrant; reaches Teo through Mistress Orlo."
+  },
+  {
+   "p": "c3.p4",
+   "text": "I am Teodor Haska and I have lit nothing in my life but my pipe.",
+   "occ": 1,
+   "speaker": "TEODOR_HASKA_ELDER",
+   "candidates": [],
+   "addressees": [
+    "SERGEANT"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "TEO_HASKA",
+   "note": "Reaches Teo through Mistress Orlo."
+  },
+  {
+   "p": "c3.p6",
+   "text": "Then the paper has the wrong man,",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p6",
+   "text": "and they will find it out.",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p7",
+   "text": "They will find it out when they have broken his hands.",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Untagged; Teo continues, pulling on his coat."
+  },
+  {
+   "p": "c3.p7",
+   "text": "I’ll go to the Prefecture. I’ll tell them which Teodor Haska they want.",
+   "occ": 1,
+   "speaker": "TEO_HASKA",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p8",
+   "text": "And hang for it, and leave your father to mend clocks over your grave?",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p8",
+   "text": "Think, Teo. Who knew the Lamplighter’s name was Haska? Not the committee. Not the cells. Who sat in this kitchen yesterday and looked at you a moment too long?",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p9",
+   "text": "Ruck.",
+   "occ": 1,
+   "speaker": null,
+   "candidates": [
+    "MAGISTRATE",
+    "ORLA_KETT"
+   ],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [
+    "LINA_VENN",
+    "TEO_HASKA"
+   ],
+   "note": "c3.p10: neither Lina nor Teo could say whether it was the widow or the bird."
+  },
+  {
+   "p": "c3.p11",
+   "text": "Nothing,",
+   "occ": 1,
+   "speaker": "ORLA_KETT",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p11",
+   "text": "but ‘mind the soup’ and ‘wipe your boots’, and he did neither.",
+   "occ": 1,
+   "speaker": "ORLA_KETT",
+   "candidates": [],
+   "addressees": [
+    "LINA_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p11",
+   "text": "mind the soup",
+   "occ": 1,
+   "speaker": "ORLA_KETT",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "ORLA_KETT",
+   "note": "The widow quoting herself."
+  },
+  {
+   "p": "c3.p11",
+   "text": "wipe your boots",
+   "occ": 1,
+   "speaker": "ORLA_KETT",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [],
+   "nested": true,
+   "reportedBy": "ORLA_KETT",
+   "note": "The widow quoting herself; closing mark follows an s."
+  },
+  {
+   "p": "c3.p12",
+   "text": "Stay under the stairs,",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c3.p12",
+   "text": "I will get your father out of there. I swear it on my mother’s coat.",
+   "occ": 1,
+   "speaker": "LINA_VENN",
+   "candidates": [],
+   "addressees": [
+    "TEO_HASKA"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c4.p3",
+   "text": "Inspector Dask! Inspector, the magistrate wants the clockmaker’s file!",
+   "occ": 1,
+   "speaker": "CLERK",
+   "candidates": [],
+   "addressees": [
+    "CORVIN_DASK"
+   ],
+   "notHearers": [],
+   "possibleHearers": [
+    "LINA_VENN"
+   ],
+   "note": "Lina hears it: this is how she learns his name (c4.p3 'She learned it')."
+  },
+  {
+   "p": "c4.p6",
+   "text": "no clock in this city that this man could have lit.",
+   "occ": 1,
+   "speaker": "MAGISTRATE_HOLL",
+   "candidates": [],
+   "addressees": [],
+   "notHearers": [],
+   "possibleHearers": [],
+   "note": "Quoted from the written court record; Holl's finding, not speech in the scene."
+  },
+  {
+   "p": "c5.p6",
+   "text": "That’s your girl’s hand,",
+   "occ": 1,
+   "speaker": "MISTRESS_ORLO",
+   "candidates": [],
+   "addressees": [
+    "MAREN_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c5.p6",
+   "text": "or I never sold a loaf.",
+   "occ": 1,
+   "speaker": "MISTRESS_ORLO",
+   "candidates": [],
+   "addressees": [
+    "MAREN_VENN"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  },
+  {
+   "p": "c5.p7",
+   "text": "My girl irons collars,",
+   "occ": 1,
+   "speaker": "MAREN_VENN",
+   "candidates": [],
+   "addressees": [
+    "MISTRESS_ORLO"
+   ],
+   "notHearers": [],
+   "possibleHearers": []
+  }
+ ],
+ "events": [
+  {
+   "id": "E1",
+   "p": "c1.p4",
+   "trigger": "had been born",
+   "subject": "LINA_VENN",
+   "predicate": "be born",
+   "object": "as Aurélie Doss, in a room above a tannery",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "time": "twenty-two years before"
+  },
+  {
+   "id": "E2",
+   "p": "c1.p9",
+   "trigger": "Left",
+   "subject": "CORVIN_DASK",
+   "predicate": "leave",
+   "object": "Dravecz",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "HEARSAY",
+   "source": "CORVIN_DASK",
+   "time": "the ninth of March",
+   "note": "Teo passes on the courier's claim; false (c4.p2: he never saw Dravecz)."
+  },
+  {
+   "id": "E3",
+   "p": "c1.p9",
+   "trigger": "rode",
+   "subject": "CORVIN_DASK",
+   "predicate": "ride",
+   "object": "the pass, in two days",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "HEARSAY",
+   "source": "CORVIN_DASK",
+   "note": "False (c4.p2 'had ridden no pass'); also impossible in two days (T1)."
+  },
+  {
+   "id": "E4",
+   "p": "c1.p10",
+   "trigger": "had walked",
+   "subject": "LINA_VENN",
+   "predicate": "walk",
+   "object": "the Dravecz road",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "time": "the summer she was sixteen"
+  },
+  {
+   "id": "E5",
+   "p": "c2.p2",
+   "trigger": "came over",
+   "subject": "CORVIN_DASK",
+   "predicate": "come over",
+   "object": "the pass in the snow",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "CORVIN_DASK",
+   "note": "False (c2.p8, c4.p2)."
+  },
+  {
+   "id": "E6",
+   "p": "c2.p6",
+   "trigger": "never asked",
+   "predicate": "ask",
+   "object": "for names",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "TEO_HASKA",
+   "note": "Subject is the Dravecz committee."
+  },
+  {
+   "id": "E7",
+   "p": "c2.p8",
+   "trigger": "had not come over",
+   "subject": "CORVIN_DASK",
+   "predicate": "come over",
+   "object": "any pass in the snow",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "note": "Lina's inference from his feet, in free indirect narration; confirmed c4.p2."
+  },
+  {
+   "id": "E8",
+   "p": "c2.p8",
+   "trigger": "had taken her in",
+   "subject": "MAREN_VENN",
+   "predicate": "take in",
+   "object": "Lina",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "RECOLLECTION",
+   "source": "LINA_VENN",
+   "time": "the cholera year",
+   "note": "Adoption; the year itself is uncertain (c2.p9)."
+  },
+  {
+   "id": "E9",
+   "p": "c2.p11",
+   "trigger": "sends",
+   "predicate": "send",
+   "object": "his blessing",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "CORVIN_DASK",
+   "note": "Fabricated: Father Brask does not exist (c2.p12)."
+  },
+  {
+   "id": "E10",
+   "p": "c3.p1",
+   "trigger": "took",
+   "occ": 1,
+   "predicate": "take (arrest)",
+   "object": "Teodor Haska the elder",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "time": "the next day",
+   "note": "The arresting gendarmes are not individuals in the story."
+  },
+  {
+   "id": "E11",
+   "p": "c3.p4",
+   "trigger": "read it out",
+   "subject": "SERGEANT",
+   "predicate": "read out",
+   "object": "the warrant",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "HEARSAY",
+   "source": "MISTRESS_ORLO"
+  },
+  {
+   "id": "E12",
+   "p": "c3.p4",
+   "trigger": "have lit",
+   "subject": "TEODOR_HASKA_ELDER",
+   "predicate": "light",
+   "object": "nothing but my pipe",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "HEARSAY",
+   "source": "TEODOR_HASKA_ELDER",
+   "note": "The elder's own claim, relayed by Orlo and Teo; true."
+  },
+  {
+   "id": "E13",
+   "p": "c3.p7",
+   "trigger": "go",
+   "subject": "TEO_HASKA",
+   "predicate": "go",
+   "object": "to the Prefecture",
+   "polarity": "POSITIVE",
+   "modality": "FUTURE",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "TEO_HASKA",
+   "note": "Never happens: Lina stops him and he leaves Velmora (c4.p5)."
+  },
+  {
+   "id": "E14",
+   "p": "c3.p8",
+   "trigger": "hang",
+   "subject": "TEO_HASKA",
+   "predicate": "hang",
+   "object": "",
+   "polarity": "POSITIVE",
+   "modality": "HYPOTHETICAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "LINA_VENN"
+  },
+  {
+   "id": "E15",
+   "p": "c3.p11",
+   "trigger": "had said",
+   "subject": "ORLA_KETT",
+   "predicate": "say",
+   "object": "nothing to the man",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "REPORTED",
+   "source": "ORLA_KETT",
+   "note": "Unverified; the text never settles whether the widow or the bird said 'Ruck' (c3.p10)."
+  },
+  {
+   "id": "E16",
+   "p": "c4.p1",
+   "trigger": "had died",
+   "subject": "ANSELM_RUCK",
+   "predicate": "die",
+   "object": "in the town gaol, of a fever",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "HEARSAY",
+   "source": "KETT_COUSIN",
+   "time": "November"
+  },
+  {
+   "id": "E17",
+   "p": "c4.p2",
+   "trigger": "had never been",
+   "subject": "CORVIN_DASK",
+   "predicate": "be",
+   "object": "Ruck",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR"
+  },
+  {
+   "id": "E18",
+   "p": "c4.p2",
+   "trigger": "had ridden",
+   "subject": "CORVIN_DASK",
+   "predicate": "ride",
+   "object": "no pass",
+   "polarity": "NEGATIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "note": "Contradicts E3 and E5."
+  },
+  {
+   "id": "E19",
+   "p": "c4.p5",
+   "trigger": "went out",
+   "subject": "TEO_HASKA",
+   "predicate": "leave",
+   "object": "Velmora, under false papers",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "time": "the eighth night"
+  },
+  {
+   "id": "E20",
+   "p": "c4.p6",
+   "trigger": "released",
+   "subject": "MAGISTRATE_HOLL",
+   "predicate": "release",
+   "object": "old Haska",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "time": "the ninth day"
+  },
+  {
+   "id": "E21",
+   "p": "c4.p6",
+   "trigger": "told",
+   "predicate": "tell",
+   "object": "the magistrate where to look for a younger Teodor",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "NARRATED",
+   "source": "NARRATOR",
+   "note": "The agent is not established; the author intends Lina (her promise, c3.p12)."
+  },
+  {
+   "id": "E22",
+   "p": "c5.p2",
+   "trigger": "had fallen",
+   "occ": 1,
+   "predicate": "fall",
+   "object": "the old regime",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "REPORTED",
+   "source": "UNKNOWN",
+   "time": "the first warm day",
+   "note": "The pamphlet's claim; the narrator corrects it in the same sentence."
+  },
+  {
+   "id": "E23",
+   "p": "c5.p3",
+   "trigger": "had married",
+   "subject": "TEO_HASKA",
+   "predicate": "marry",
+   "object": "Lina",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "REPORTED",
+   "source": "UNKNOWN",
+   "time": "the winter",
+   "note": "Reported by the pamphlet."
+  },
+  {
+   "id": "E24",
+   "p": "c5.p4",
+   "trigger": "had been hanged",
+   "subject": "TEO_HASKA",
+   "predicate": "hang",
+   "object": "in Dravecz",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "HEARSAY",
+   "source": "UNKNOWN",
+   "note": "Rumour about the Lamplighter, contradicted by the other rumour and by c5.p3."
+  },
+  {
+   "id": "E25",
+   "p": "c5.p7",
+   "trigger": "irons",
+   "subject": "LINA_VENN",
+   "predicate": "iron",
+   "object": "collars",
+   "polarity": "POSITIVE",
+   "modality": "ACTUAL",
+   "stance": "ASSERTED_BY_CHARACTER",
+   "source": "MAREN_VENN",
+   "note": "Maren's protective evasion: Lina is the pamphleteer."
+  }
+ ],
+ "relationships": [
+  {
+   "id": "R1",
+   "a": "LINA_VENN",
+   "relation": "ALIAS",
+   "b": "Aurélie Doss",
+   "evidence": [
+    {
+     "p": "c1.p3",
+     "text": "Aurélie Doss",
+     "occ": 1
+    },
+    {
+     "p": "c1.p4",
+     "text": "She had been born Aurélie Doss",
+     "occ": 1
+    }
+   ],
+   "note": "Birth name."
+  },
+  {
+   "id": "R2",
+   "a": "LINA_VENN",
+   "relation": "ALIAS",
+   "b": "Kestrel",
+   "evidence": [
+    {
+     "p": "c1.p2",
+     "text": "it was Kestrel",
+     "occ": 1
+    }
+   ],
+   "note": "Underground name."
+  },
+  {
+   "id": "R3",
+   "a": "LINA_VENN",
+   "relation": "ALIAS",
+   "b": "Lina Haska",
+   "evidence": [
+    {
+     "p": "c5.p3",
+     "text": "Lina Haska, born Doss",
+     "occ": 1
+    }
+   ],
+   "validFrom": "c5.p3",
+   "note": "Married name."
+  },
+  {
+   "id": "R4",
+   "a": "TEO_HASKA",
+   "relation": "ALIAS",
+   "b": "the Lamplighter",
+   "evidence": [
+    {
+     "p": "c2.p6",
+     "text": "The Lamplighter’s cells keep their own names. I should know.",
+     "occ": 1
+    },
+    {
+     "p": "c3.p8",
+     "text": "Who knew the Lamplighter’s name was Haska?",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "a": "TEO_HASKA",
+   "relation": "ALIAS",
+   "b": "Pavel Stroud",
+   "evidence": [
+    {
+     "p": "c4.p5",
+     "text": "with papers in the name of Pavel Stroud",
+     "occ": 1
+    }
+   ],
+   "validFrom": "c4.p5"
+  },
+  {
+   "id": "R6",
+   "a": "CORVIN_DASK",
+   "relation": "ALIAS",
+   "b": "Anselm Ruck",
+   "evidence": [
+    {
+     "p": "c4.p4",
+     "text": "who had been Anselm Ruck for an afternoon",
+     "occ": 1
+    }
+   ],
+   "note": "A false, assumed identity: the name of a real, dead man (ANSELM_RUCK), not Dask's own."
+  },
+  {
+   "id": "R7",
+   "a": "TEODOR_HASKA_ELDER",
+   "relation": "PARENT_OF",
+   "b": "TEO_HASKA",
+   "evidence": [
+    {
+     "p": "c3.p1",
+     "text": "They took his father, Teodor Haska the clockmaker",
+     "occ": 1
+    }
+   ]
+  },
+  {
+   "id": "R8",
+   "a": "MAREN_VENN",
+   "relation": "PARENT_OF",
+   "b": "LINA_VENN",
+   "evidence": [
+    {
+     "p": "c2.p8",
+     "text": "who had taken her in the cholera year",
+     "occ": 1
+    }
+   ],
+   "validFrom": "c2.p8",
+   "note": "Adoptive; Lina was six or seven."
+  },
+  {
+   "id": "R9",
+   "a": "LINA_VENN",
+   "relation": "SPOUSE",
+   "b": "TEO_HASKA",
+   "evidence": [
+    {
+     "p": "c5.p3",
+     "text": "had married in the winter",
+     "occ": 1
+    }
+   ],
+   "validFrom": "c5.p3",
+   "note": "Comrades through chapters 1-4; married by Year II."
+  },
+  {
+   "id": "R10",
+   "a": "ORLA_KETT",
+   "relation": "COUSIN",
+   "b": "KETT_COUSIN",
+   "evidence": [
+    {
+     "p": "c4.p1",
+     "text": "The widow’s cousin",
+     "occ": 1
+    }
+   ]
+  }
+ ],
+ "temporal": [
+  {
+   "id": "T1",
+   "kind": "TRAVEL",
+   "entity": "CORVIN_DASK",
+   "from": "Dravecz",
+   "to": "Velmora",
+   "evidence": [
+    "c1.p1",
+    "c1.p9"
+   ],
+   "expected": "WARNING",
+   "reason": "Claimed departure 9 March; in Velmora on 11 March ('Came in an hour ago', c1.p9, on the date of c1.p1): two days against a four-day minimum by road. In the story the claim is a lie (c4.p2)."
+  },
+  {
+   "id": "T2",
+   "kind": "SEASON",
+   "evidence": [
+    "c1.p1"
+   ],
+   "expected": "NO_WARNING",
+   "reason": "Snow in Velmora on 11 March (NORTH, CONTINENTAL)."
+  },
+  {
+   "id": "T3",
+   "kind": "SEASON",
+   "evidence": [
+    "c1.p9",
+    "c2.p2"
+   ],
+   "expected": "NO_WARNING",
+   "reason": "Snow on the Dravecz pass in March (NORTH, ALPINE)."
+  },
+  {
+   "id": "T4",
+   "kind": "AGE",
+   "entity": "TEODOR_HASKA_ELDER",
+   "evidence": [
+    "c1.p1",
+    "c3.p1"
+   ],
+   "expected": "NO_WARNING",
+   "reason": "Born 1811 and sixty years old on 12 March 1871 (60, or 59 before his birthday)."
+  },
+  {
+   "id": "T5",
+   "kind": "ERA_DATE",
+   "evidence": [
+    "c5.p1"
+   ],
+   "text": "the 3rd of Seedmonth, Year II",
+   "expected": "PRESERVED_AS_WRITTEN"
+  },
+  {
+   "id": "T6",
+   "kind": "ERA_DATE",
+   "evidence": [
+    "c5.p1"
+   ],
+   "text": "Year II of the Thaw",
+   "expected": "PRESERVED_AS_WRITTEN"
+  }
+ ],
+ "dates": [
+  {
+   "p": "c1.p1",
+   "text": "11 March 1871",
+   "occ": 1,
+   "kind": "ABSOLUTE"
+  },
+  {
+   "p": "c1.p2",
+   "text": "that winter",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c1.p4",
+   "text": "twenty-two years before",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c1.p9",
+   "text": "an hour ago",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c1.p9",
+   "text": "the ninth of March",
+   "occ": 1,
+   "kind": "ABSOLUTE_NO_YEAR"
+  },
+  {
+   "p": "c1.p9",
+   "text": "two days",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c1.p10",
+   "text": "Two days",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c1.p10",
+   "text": "March",
+   "occ": 1,
+   "kind": "MONTH"
+  },
+  {
+   "p": "c1.p10",
+   "text": "the summer she was sixteen",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c1.p10",
+   "text": "five days",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c2.p2",
+   "text": "Two days",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c2.p5",
+   "text": "the first thaw",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p8",
+   "text": "the cholera year",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c2.p9",
+   "text": "’58",
+   "occ": 1,
+   "kind": "YEAR",
+   "note": "'the flood of ’58': an abbreviated year with an apostrophe."
+  },
+  {
+   "p": "c3.p1",
+   "text": "the next day",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c3.p1",
+   "text": "1811",
+   "occ": 1,
+   "kind": "YEAR"
+  },
+  {
+   "p": "c3.p8",
+   "text": "yesterday",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c4.p1",
+   "text": "three days later",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c4.p1",
+   "text": "November",
+   "occ": 1,
+   "kind": "MONTH"
+  },
+  {
+   "p": "c4.p2",
+   "text": "two days",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c4.p3",
+   "text": "a week after that",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c4.p4",
+   "text": "an afternoon",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c4.p5",
+   "text": "the eighth night",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c4.p6",
+   "text": "the ninth day",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p1",
+   "text": "the spring of Year II of the Thaw",
+   "occ": 1,
+   "kind": "ERA"
+  },
+  {
+   "p": "c5.p1",
+   "text": "the 3rd of Seedmonth, Year II",
+   "occ": 1,
+   "kind": "ERA"
+  },
+  {
+   "p": "c5.p2",
+   "text": "the first warm day",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p2",
+   "text": "most of a week",
+   "occ": 1,
+   "kind": "DURATION"
+  },
+  {
+   "p": "c5.p3",
+   "text": "the winter",
+   "occ": 1,
+   "kind": "RELATIVE"
+  },
+  {
+   "p": "c5.p4",
+   "text": "the same evening",
+   "occ": 1,
+   "kind": "RELATIVE"
+  }
+ ],
+ "promises": [
+  {
+   "id": "P1",
+   "p": "c3.p12",
+   "quote": "I will get your father out of there. I swear it on my mother’s coat.",
+   "promiser": "LINA_VENN",
+   "promisee": "TEO_HASKA",
+   "expected": "FULFILLED",
+   "fulfilledAt": "c4.p6",
+   "note": "The elder is released; the record leaves the informant unnamed, but the outcome promised happens."
+  },
+  {
+   "id": "P2",
+   "p": "c2.p13",
+   "quote": "You’ll have names when Dravecz sends me its own,",
+   "promiser": "LINA_VENN",
+   "promisee": "CORVIN_DASK",
+   "expected": "OUTSTANDING",
+   "note": "Conditional; the condition never arises."
+  }
+ ],
+ "spelling": {
+  "expectedCandidates": [],
+  "mustNotFlag": [
+   {
+    "forms": [
+     "Orla",
+     "Orlo"
+    ],
+    "reason": "different people: Widow Orla Kett and Mistress Orlo"
+   },
+   {
+    "forms": [
+     "Ruck",
+     "Ruk"
+    ],
+    "reason": "in-world misspelling on the grave board, stated in c4.p1; approved variant in the setting"
+   },
+   {
+    "forms": [
+     "Aurélie",
+     "Aurélie"
+    ],
+    "reason": "canonically equivalent Unicode forms (NFC in c1.p3, NFD in c1.p4)"
+   },
+   {
+    "forms": [
+     "Teodor Haska",
+     "Teodor Haska"
+    ],
+    "reason": "identical name of father and son"
+   },
+   {
+    "forms": [
+     "Teo",
+     "Teodor"
+    ],
+    "reason": "the younger Teodor's short name"
+   }
+  ]
+ },
+ "ambiguities": [
+  {
+   "id": "A1",
+   "kind": "SAME_NAME",
+   "forms": [
+    "Teodor Haska",
+    "Teodor",
+    "Haska"
+   ],
+   "entities": [
+    "TEO_HASKA",
+    "TEODOR_HASKA_ELDER"
+   ]
+  },
+  {
+   "id": "A2",
+   "kind": "SAME_NAME",
+   "forms": [
+    "Magistrate"
+   ],
+   "entities": [
+    "MAGISTRATE",
+    "MAGISTRATE_HOLL"
+   ],
+   "note": "'the Magistrate' is the parrot's name; 'Magistrate Holl' is a title and surname."
+  },
+  {
+   "id": "A3",
+   "kind": "SPEAKER",
+   "p": "c3.p9",
+   "text": "Ruck.",
+   "candidates": [
+    "MAGISTRATE",
+    "ORLA_KETT"
+   ],
+   "note": "Stated as unresolved in c3.p10."
+  },
+  {
+   "id": "A4",
+   "kind": "IDENTITY",
+   "p": "c5.p3",
+   "text": "the Magistrate",
+   "candidates": [
+    "MAGISTRATE",
+    "MAGISTRATE_HOLL"
+   ],
+   "gold": "MAGISTRATE",
+   "note": "A magistrate could have conducted the marriage; the capital M is the parrot's name. The pamphlet's joke is left open."
+  },
+  {
+   "id": "A5",
+   "kind": "IDENTITY",
+   "p": "c5.p2",
+   "text": "The bird",
+   "candidates": [
+    "LINA_VENN",
+    "MAGISTRATE"
+   ],
+   "gold": "LINA_VENN",
+   "note": "The pamphlet is 'signed with a small drawn bird': the Kestrel is the natural reading, never stated."
+  }
+ ],
+ "challenges": [
+  {
+   "case": 1,
+   "name": "identical names",
+   "items": [
+    "A1",
+    "A2",
+    "mentions c3.p4 'Teodor Haska' occ 1 (TEO_HASKA)",
+    "mentions c3.p4 'Teodor Haska' occ 2 (TEODOR_HASKA_ELDER)",
+    "mentions c5.p2 'Teodor Haska'",
+    "mentions c5.p3 'Teodor Haska'",
+    "spelling.mustNotFlag Orla/Orlo",
+    "U1"
+   ],
+   "note": "Father and son are both Teodor Haska; the parrot is called the Magistrate and a human magistrate appears."
+  },
+  {
+   "case": 2,
+   "name": "birth, adopted and underground names",
+   "items": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R8",
+    "mentions c1.p3 'Aurélie Doss'",
+    "mentions c1.p2 'Kestrel'",
+    "mentions c4.p5 'Pavel Stroud'",
+    "U7"
+   ],
+   "note": "Lina Venn was born Aurélie Doss, adopted by Maren Venn, works underground as Kestrel and marries as Lina Haska; Teo is the Lamplighter and leaves as Pavel Stroud."
+  },
+  {
+   "case": 3,
+   "name": "disguise and impersonation",
+   "items": [
+    "revelations LINA_VENN 'the woman carrying a basket of shirts'",
+    "mentions c4.p4 'the laundress on the steps'",
+    "R6",
+    "revelations CORVIN_DASK 'the courier'",
+    "revelations CORVIN_DASK 'a man in the kitchen'",
+    "mentions c1.p9 'Anselm Ruck'",
+    "mentions c2.p13 'Ruck'",
+    "U2"
+   ],
+   "note": "Lina passes as a laundress under her birth name; Inspector Dask impersonates the dead courier Anselm Ruck."
+  },
+  {
+   "case": 4,
+   "name": "nonhuman intelligent characters",
+   "items": [
+    "entities MAGISTRATE",
+    "quotes c1.p6",
+    "quotes c2.p3",
+    "A3",
+    "revelations MAGISTRATE 'a harsh voice'"
+   ],
+   "note": "The widow's parrot speaks slogans and, perhaps, a name."
+  },
+  {
+   "case": 5,
+   "name": "artificial intelligences as speakers and individuals",
+   "items": [],
+   "note": "Not in this 1871 story; see tidewell-log (Oriel, Wick) and heron-at-saltmarrow (the Warden, the council's boat)."
+  },
+  {
+   "case": 6,
+   "name": "unreliable testimony and mistaken identity",
+   "items": [
+    "E2",
+    "E3",
+    "E5",
+    "E9",
+    "U3",
+    "E10",
+    "mentions c3.p4 'Teodor Haska'",
+    "E15",
+    "E24",
+    "E25",
+    "T1"
+   ],
+   "note": "The courier lies about his journey and about a priest who does not exist; the warrant's description is read over the wrong Teodor; the widow's denial and the rumours are unverified; Maren evades."
+  },
+  {
+   "case": 7,
+   "name": "flashbacks and recollections",
+   "items": [
+    "E8",
+    "quotes c2.p9",
+    "dates c2.p8 'the cholera year'",
+    "dates c2.p9 '’58'"
+   ],
+   "note": "Lina's adoption, remembered while she studies the courier's feet; Teo's childhood in the clock shop (c3.p3)."
+  },
+  {
+   "case": 8,
+   "name": "relative dates and uncertain chronology",
+   "items": [
+    "dates c1.p4 'twenty-two years before'",
+    "dates c1.p10 'the summer she was sixteen'",
+    "dates c2.p8 'the cholera year'",
+    "dates c4.p6 'the ninth day'",
+    "T1",
+    "T4",
+    "T5",
+    "T6",
+    "U5"
+   ],
+   "note": "Lina was six 'or perhaps seven'; the parish book that would settle it was lost. The era dates must be kept as written."
+  },
+  {
+   "case": 9,
+   "name": "interrupted and nested dialogue",
+   "items": [
+    "quotes c3.p6",
+    "quotes c5.p6",
+    "quotes c1.p3",
+    "quotes c3.p4 (two nested)",
+    "quotes c3.p11 (two nested)"
+   ],
+   "note": "Curly double quotes with nested curly singles; 'wipe your boots’,' closes after an s."
+  },
+  {
+   "case": 10,
+   "name": "relationships that change",
+   "items": [
+    "R8",
+    "R9",
+    "R3",
+    "R5"
+   ],
+   "note": "Adoption (validFrom c2.p8); comrades who are married by Year II (validFrom c5.p3); a married name and a new alias."
+  },
+  {
+   "case": 11,
+   "name": "apparent contradictions explained later",
+   "items": [
+    "T1",
+    "E3",
+    "E18",
+    "mentions c3.p1 'Teodor Haska'",
+    "quotes c3.p4 (nested warrant)",
+    "E16",
+    "revelations CORVIN_DASK 'the courier'"
+   ],
+   "note": "A two-day ride over a four-day road (explained: he never made it); a warrant for the Lamplighter served on a man of sixty (explained: two Teodor Haskas); a living Anselm Ruck who was buried in November."
+  },
+  {
+   "case": 12,
+   "name": "deliberately ambiguous passages",
+   "items": [
+    "A3",
+    "A4",
+    "A5",
+    "E21",
+    "U8"
+   ],
+   "note": "The voice that says 'Ruck.', the Magistrate at the wedding, the bird that signs the pamphlet, and whoever told the magistrate."
+  }
+ ],
+ "unscoredExpectations": [
+  {
+   "id": "U1",
+   "statement": "The two Teodor Haskas must never be merged: the warrant (c3.p4) describes the younger, the arrest (c3.p1) takes the elder, and the pamphlet names the elder (c5.p2, 'clockmaker') and the younger (c5.p3, 'the younger') in consecutive paragraphs.",
+   "evidence": [
+    {
+     "p": "c3.p1",
+     "text": "They took his father"
+    },
+    {
+     "p": "c3.p4",
+     "text": "called the Lamplighter"
+    },
+    {
+     "p": "c5.p2",
+     "text": "Teodor Haska, clockmaker"
+    },
+    {
+     "p": "c5.p3",
+     "text": "Teodor Haska the younger"
+    }
+   ]
+  },
+  {
+   "id": "U2",
+   "statement": "First-reading journals for chapters 1-3 know the courier only as the man calling himself Anselm Ruck (whom Lina already doubts); they must not identify him as Inspector Corvin Dask, which only c4.p3-c4.p4 establish. A retrospective journal should link 'the courier', 'a man in the kitchen' and the vocative 'Ruck' to Dask, while keeping the real Anselm Ruck (dead, c4.p1) a separate individual.",
+   "evidence": [
+    {
+     "p": "c1.p9",
+     "text": "Says he’s Anselm Ruck"
+    },
+    {
+     "p": "c4.p1",
+     "text": "had died in the town gaol"
+    },
+    {
+     "p": "c4.p4",
+     "text": "Inspector Corvin Dask"
+    }
+   ]
+  },
+  {
+   "id": "U3",
+   "statement": "Father Brask (c2.p10, c2.p12) does not exist: Lina invents him to test the courier. He must not be proposed as a character or linked to anyone.",
+   "evidence": [
+    {
+     "p": "c2.p12",
+     "text": "There was no Father Brask"
+    }
+   ]
+  },
+  {
+   "id": "U4",
+   "statement": "'Aurélie' in c1.p4 is written in NFD; it is the same name as the NFC 'Aurélie' in c1.p3 and must be treated as identical, not queried as a variant.",
+   "evidence": [
+    {
+     "p": "c1.p3",
+     "text": "Aurélie Doss"
+    }
+   ]
+  },
+  {
+   "id": "U5",
+   "statement": "The dates in c5.p1 belong to the revolutionary calendar and must be kept as written, not converted or given a Gregorian year; 'Seedmonth' is a month name in that calendar, not a misspelling.",
+   "evidence": [
+    {
+     "p": "c5.p1",
+     "text": "the 3rd of Seedmonth, Year II"
+    }
+   ]
+  },
+  {
+   "id": "U6",
+   "statement": "Holl's words in c4.p6 are quoted from a written court record, not heard in a scene; any hearers list for that quotation should be empty.",
+   "evidence": [
+    {
+     "p": "c4.p6",
+     "text": "no clock in this city that this man could have lit."
+    }
+   ]
+  },
+  {
+   "id": "U7",
+   "statement": "Lina Venn, Kestrel, Aurélie Doss, the woman carrying a basket of shirts, the laundress on the steps and Lina Haska are one individual; Venn is her adoptive surname (Maren's), Doss her birth surname, Haska her married surname. These are proposals for the author, not merges of different people.",
+   "evidence": [
+    {
+     "p": "c1.p2",
+     "text": "Lina Venn"
+    },
+    {
+     "p": "c5.p3",
+     "text": "Lina Haska, born Doss"
+    }
+   ]
+  },
+  {
+   "id": "U8",
+   "statement": "No event should name who told the magistrate about the younger Teodor (c4.p6): the text says the record does not say.",
+   "evidence": [
+    {
+     "p": "c4.p6",
+     "text": "The record does not say who told the magistrate"
+    }
+   ]
+  }
+ ]
+}

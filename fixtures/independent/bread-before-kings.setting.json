@@ -1,0 +1,75 @@
+{
+ "schema": "literarynlp.setting.v1",
+ "note": "Author-supplied story bible. Author knowledge: editorial checks may use it, first-reading journals must not. Narrative dates are Gregorian; the pamphlet in chapter 5 is dated in the revolutionary calendar of the Thaw (Year I began with the Rising of 1871; Seedmonth is a spring month), which must not be converted.",
+ "calendar": "GREGORIAN",
+ "places": [
+  {
+   "name": "Velmora",
+   "hemisphere": "NORTH",
+   "climate": "CONTINENTAL",
+   "features": []
+  },
+  {
+   "name": "Dravecz",
+   "hemisphere": "NORTH",
+   "climate": "ALPINE",
+   "features": []
+  }
+ ],
+ "travel": [
+  {
+   "from": "Dravecz",
+   "to": "Velmora",
+   "minimumDays": 4,
+   "mode": "road",
+   "bidirectional": true
+  }
+ ],
+ "approvedSpellings": [
+  "Velmora",
+  "Dravecz",
+  "Seedmonth",
+  "Haska",
+  "Kett",
+  "Orlo",
+  "Aurélie",
+  "Tanners’ Row"
+ ],
+ "approvedAliases": [
+  {
+   "alias": "Kestrel",
+   "canonical": "Lina Venn"
+  },
+  {
+   "alias": "Aurélie Doss",
+   "canonical": "Lina Venn"
+  },
+  {
+   "alias": "Lina Haska",
+   "canonical": "Lina Venn"
+  },
+  {
+   "alias": "Teo",
+   "canonical": "Teodor Haska the younger"
+  },
+  {
+   "alias": "the Lamplighter",
+   "canonical": "Teodor Haska the younger"
+  },
+  {
+   "alias": "Pavel Stroud",
+   "canonical": "Teodor Haska the younger"
+  },
+  {
+   "alias": "old Haska",
+   "canonical": "Teodor Haska the elder"
+  }
+ ],
+ "approvedVariants": [
+  [
+   "Ruck",
+   "Ruk"
+  ]
+ ],
+ "documentId": "indep-bread-before-kings"
+}

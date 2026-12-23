@@ -1,0 +1,57 @@
+{
+ "schema": "literarynlp.setting.v1",
+ "note": "Author-supplied story bible. Author knowledge: editorial checks may use it, first-reading journals must not.",
+ "calendar": "GREGORIAN",
+ "places": [
+  {
+   "name": "Tidewell",
+   "hemisphere": "SOUTH",
+   "climate": "TEMPERATE",
+   "features": []
+  },
+  {
+   "name": "Calloway Harbour",
+   "hemisphere": "SOUTH",
+   "climate": "TEMPERATE",
+   "features": []
+  }
+ ],
+ "travel": [
+  {
+   "from": "Calloway Harbour",
+   "to": "Tidewell",
+   "minimumDays": 2,
+   "mode": "submersible",
+   "bidirectional": true
+  }
+ ],
+ "approvedSpellings": [
+  "Tidewell",
+  "Calloway Harbour",
+  "Lindqvist",
+  "Achterberg",
+  "Abernathy",
+  "Brannock",
+  "HX-4"
+ ],
+ "approvedAliases": [
+  {
+   "alias": "HX-4",
+   "canonical": "Oriel"
+  },
+  {
+   "alias": "Vance",
+   "canonical": "Dr. Oriel Vance"
+  },
+  {
+   "alias": "Halla",
+   "canonical": "Halla Brannock"
+  },
+  {
+   "alias": "Sefa",
+   "canonical": "Sefa Lindqvist"
+  }
+ ],
+ "approvedVariants": [],
+ "documentId": "indep-tidewell-log"
+}

@@ -1,0 +1,14 @@
+# SHA-256 of the independent confirmation corpus, recorded 2026-12-23T01:52Z before any LiteraryNLP code read it.
+# Authored by a separate agent that saw only AUTHORING-BRIEF.md and scripts/check-labels.py.
+# Verify with: shasum -a 256 -c fixtures/independent/HASHES.txt (from the repository root)
+96361fca5006fe4d238a246a539235e3a866617beeebb419930af33ee26f812d  fixtures/independent/AUTHORING-BRIEF.md
+44b55b627a8369a7f998d92893f48638d8090468ae646e0099f87fee0d2dbef8  fixtures/independent/bread-before-kings.book.json
+0f88e8187e3dc4accdeaab2fab5ea8fe9970902288fdd23edc418741116fe5d3  fixtures/independent/bread-before-kings.labels.json
+02cf335f4d05312c5669dbdebbe651b94bad2aead6053b17b446a308020e475a  fixtures/independent/bread-before-kings.setting.json
+d5742d7a8fcdd273ee0da293eec15c257d870a4665ebbca6cefa290d41ecaae4  fixtures/independent/heron-at-saltmarrow.book.json
+41ac7db1018fc94043260589ce57811ea6186faa7d7639f486d2a2d829f22885  fixtures/independent/heron-at-saltmarrow.labels.json
+0989a821ec4150dfcc2e9f4a19178460d2d78f048250bd06efef68cc985e6805  fixtures/independent/heron-at-saltmarrow.setting.json
+d8b024d63e68876032d73ce4f8c288565c4834731b3853a23956989bdf5893be  fixtures/independent/tidewell-log.book.json
+1f92b65b85526f650c6184f239703356112a6a0c3b1fed00caffad77231a5ab8  fixtures/independent/tidewell-log.labels.json
+9fe4e39c312d920e436bbfe149643d08d37132d1850c27b6a65e2028774302b2  fixtures/independent/tidewell-log.setting.json
+684dd2a8ca2efe46091f79f82ee9c508cb6c6806ec626923c2b0f828bb3f2590  fixtures/segmentation/independent.json
