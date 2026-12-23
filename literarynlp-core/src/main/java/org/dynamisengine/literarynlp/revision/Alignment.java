@@ -218,6 +218,7 @@ public final class Alignment {
 
     /** Aligns one anchor. */
     public static Result align(Anchor a, Map<String, TextItem> before, Map<String, TextItem> after) {
+        ALIGNMENTS.increment();
         TextItem old = before.get(a.item());
         if (old == null || !old.revision().equals(a.revision())) {
             throw new IllegalArgumentException("the anchor does not belong to the old revision");
@@ -558,7 +559,16 @@ public final class Alignment {
     }
 
     /** Myers diff over tokens; returns, per old token, the matched new token index or -1. */
+    private static final java.util.concurrent.atomic.LongAdder DIFF_TOKENS = new java.util.concurrent.atomic.LongAdder();
+    private static final java.util.concurrent.atomic.LongAdder ALIGNMENTS = new java.util.concurrent.atomic.LongAdder();
+
+    /** Burden counters (process-wide, monotonic): tokens entered into token diffs, and alignments run. */
+    public static long[] counters() {
+        return new long[] {ALIGNMENTS.sum(), DIFF_TOKENS.sum()};
+    }
+
     static int[] diff(String o, List<int[]> ot, String n, List<int[]> nt) {
+        DIFF_TOKENS.add(ot.size() + nt.size());
         int na = ot.size();
         int nb = nt.size();
         String[] a = new String[na];

@@ -47,7 +47,9 @@ public enum DigestDomain {
     /** A sealed assessment's reader entry set. */
     READER_ENTRY("reader-entry.v1"),
     /** An identity-correction preview. */
-    PREVIEW("preview.v1");
+    PREVIEW("preview.v1"),
+    /** A benchmark's canonical recomputation result (equality checks only). */
+    RUN_RESULT("run-result.v1");
 
     private final String wire;
 

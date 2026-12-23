@@ -160,9 +160,9 @@ public final class FirstReadingRun {
         export.put("include", List.of("report", "journals"));
         export.put("report", report);
         export.put("journals", js);
-        byte[] exportBytes = CanonicalJson.write(export);
-        cache.put(projection.digest(), "report", CanonicalJson.write(report));
-        cache.put(projection.digest(), "journals", CanonicalJson.write(journalChannel));
+        byte[] exportBytes = CanonicalJson.write(export, CanonicalJson.Limits.OUTPUT);
+        cache.put(projection.digest(), "report", CanonicalJson.write(report, CanonicalJson.Limits.OUTPUT));
+        cache.put(projection.digest(), "journals", CanonicalJson.write(journalChannel, CanonicalJson.Limits.OUTPUT));
 
         List<Object> logs = new ArrayList<>();
         logs.add("plan " + plan.digest().wire());
@@ -170,15 +170,15 @@ public final class FirstReadingRun {
         logs.addAll(diagnostics);
 
         Map<String, byte[]> channels = new LinkedHashMap<>();
-        channels.put("journal", CanonicalJson.write(journalChannel));
-        channels.put("report", CanonicalJson.write(report));
-        channels.put("questions", CanonicalJson.write(questionChannel));
-        channels.put("ids", CanonicalJson.write(ids));
-        channels.put("diagnostics", CanonicalJson.write(diagnostics));
-        channels.put("pagination", CanonicalJson.write(pagination));
+        channels.put("journal", CanonicalJson.write(journalChannel, CanonicalJson.Limits.OUTPUT));
+        channels.put("report", CanonicalJson.write(report, CanonicalJson.Limits.OUTPUT));
+        channels.put("questions", CanonicalJson.write(questionChannel, CanonicalJson.Limits.OUTPUT));
+        channels.put("ids", CanonicalJson.write(ids, CanonicalJson.Limits.OUTPUT));
+        channels.put("diagnostics", CanonicalJson.write(diagnostics, CanonicalJson.Limits.OUTPUT));
+        channels.put("pagination", CanonicalJson.write(pagination, CanonicalJson.Limits.OUTPUT));
         channels.put("export", exportBytes);
         channels.put("cache", CanonicalJson.write(cache.metadata(projection.digest())));
-        channels.put("logs", CanonicalJson.write(logs));
+        channels.put("logs", CanonicalJson.write(logs, CanonicalJson.Limits.OUTPUT));
         Map<String, TypedDigest> outputs = new TreeMap<>();
         for (Map.Entry<String, byte[]> e : channels.entrySet()) {
             outputs.put(e.getKey(), TypedDigest.of(DigestDomain.EXPORT, e.getValue()));
@@ -190,7 +190,7 @@ public final class FirstReadingRun {
         RunManifest manifest = RunManifest.of("first-reading", projection, plan, config,
                 projection.coverage().complete() ? "COMPLETE" : "PARTIAL",
                 projection.coverage().complete() ? null : Status.UNKNOWN.wire(), outputs);
-        channels.put("manifest", CanonicalJson.write(manifest.canonical()));
+        channels.put("manifest", CanonicalJson.write(manifest.canonical(), CanonicalJson.Limits.OUTPUT));
         long t2 = System.nanoTime();
         Map<String, Long> timings = new LinkedHashMap<>();
         timings.put("analyse", (t1 - t0) / 1_000_000);

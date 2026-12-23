@@ -49,6 +49,12 @@ public final class CanonicalJson {
         /** Defaults: 16 MiB document, depth 64, 4 Mi characters per string, 1024 per key, 65,536 members, 1 Mi elements. */
         public static final Limits DEFAULT = new Limits(16 * 1024 * 1024, 64, 4 * 1024 * 1024, 1024, 65_536,
                 1024 * 1024);
+        /**
+         * For documents the library writes from its own results (reports, journals of a whole novel):
+         * 1 GiB document, depth 64, 64 Mi characters per string, 1024 per key, 1 Mi members, 16 Mi elements.
+         * Untrusted input is still parsed with {@link #DEFAULT}.
+         */
+        public static final Limits OUTPUT = new Limits(1 << 30, 64, 64 << 20, 1024, 1 << 20, 16 << 20);
 
         /** Validates the limits. */
         public Limits {
