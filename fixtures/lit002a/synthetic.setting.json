@@ -1,0 +1,36 @@
+{
+  "schema": "literarynlp.setting.v1",
+  "documentId": "synthetic",
+  "note": "Invented story bible for the synthetic benchmark novels (bench.SyntheticNovel), LIT-002A F5. It gives the editorial checks real work: every place, a route between every pair, a southern-hemisphere town and an alpine one, so travel and season findings appear. The equivalence harness uses it so a broken optimisation of those checks shows up as a difference.",
+  "calendar": "GREGORIAN",
+  "places": [
+    {"name": "Harrowgate", "hemisphere": "NORTH", "climate": "TEMPERATE"},
+    {"name": "Ostwick", "hemisphere": "NORTH", "climate": "TEMPERATE"},
+    {"name": "Calder", "hemisphere": "NORTH", "climate": "TEMPERATE"},
+    {"name": "Port Senna", "hemisphere": "SOUTH", "climate": "TEMPERATE"},
+    {"name": "Mount Ashby", "hemisphere": "NORTH", "climate": "ALPINE", "features": ["PERENNIAL_SNOW_ON_SUMMIT"]},
+    {"name": "Dunmore", "hemisphere": "NORTH", "climate": "TEMPERATE"}
+  ],
+  "travel": [
+    {"from": "Harrowgate", "to": "Ostwick", "minimumDays": 3, "mode": "road", "bidirectional": true},
+    {"from": "Harrowgate", "to": "Calder", "minimumDays": 1, "mode": "road", "bidirectional": true},
+    {"from": "Harrowgate", "to": "Port Senna", "minimumDays": 9, "mode": "sea", "bidirectional": true},
+    {"from": "Harrowgate", "to": "Mount Ashby", "minimumDays": 4, "mode": "road", "bidirectional": true},
+    {"from": "Harrowgate", "to": "Dunmore", "minimumDays": 2, "mode": "road", "bidirectional": true},
+    {"from": "Ostwick", "to": "Calder", "minimumDays": 2, "mode": "road", "bidirectional": true},
+    {"from": "Ostwick", "to": "Port Senna", "minimumDays": 8, "mode": "sea", "bidirectional": true},
+    {"from": "Ostwick", "to": "Mount Ashby", "minimumDays": 5, "mode": "road", "bidirectional": true},
+    {"from": "Ostwick", "to": "Dunmore", "minimumDays": 1, "mode": "road", "bidirectional": true},
+    {"from": "Calder", "to": "Port Senna", "minimumDays": 10, "mode": "sea", "bidirectional": true},
+    {"from": "Calder", "to": "Mount Ashby", "minimumDays": 3, "mode": "road", "bidirectional": true},
+    {"from": "Calder", "to": "Dunmore", "minimumDays": 2, "mode": "road", "bidirectional": true},
+    {"from": "Port Senna", "to": "Mount Ashby", "minimumDays": 12, "mode": "sea", "bidirectional": true},
+    {"from": "Port Senna", "to": "Dunmore", "minimumDays": 7, "mode": "sea", "bidirectional": true},
+    {"from": "Mount Ashby", "to": "Dunmore", "minimumDays": 4, "mode": "road", "bidirectional": true}
+  ],
+  "approvedSpellings": ["Mara", "Zoë", "Renée", "Ines", "Greta", "Oskar", "Harrowgate", "Ostwick"],
+  "approvedAliases": [
+    {"alias": "Old Crow", "canonical": "Arthur Hale"}
+  ],
+  "approvedVariants": []
+}

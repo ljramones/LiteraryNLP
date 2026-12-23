@@ -15,14 +15,16 @@ import org.dynamisengine.literarynlp.scope.SourceManifest;
 import org.dynamisengine.literarynlp.scope.SourceSnapshot;
 
 /**
- * H2 differential matrix (05 §4): ten hidden perturbations crossed with ten reader-visible channels of
- * a first reading through {@code s3}. Also usable from a fresh JVM via {@link #main(String[])}.
+ * H2 differential matrix (05 §4): hidden perturbations crossed with the ten reader-visible channels of
+ * a first reading through {@code s3}. LIT-002 had ten perturbations; LIT-002A (F5) adds a private
+ * manifest extension and an author-approved alias, so twelve. Also usable from a fresh JVM via
+ * {@link #main(String[])}.
  */
 public final class LeakMatrix {
     /** Canaries planted in hidden inputs. */
     public static final List<String> CANARIES = List.of(ScopeFixtures.CANARY_NOTE, ScopeFixtures.CANARY_WITHHELD,
             ScopeFixtures.CANARY_TITLE, ScopeFixtures.CANARY_LATER, "CANARY-DECISION-2P", "CANARY-ANSWER-8D",
-            "CANARY-PROFILE-4W", "CANARY-OTHERWORLD-6T", "CANARY-NAMESAKE-1B");
+            "CANARY-PROFILE-4W", "CANARY-OTHERWORLD-6T", "CANARY-NAMESAKE-1B", "CANARY-EXTENSION-7V", "CANARY-ALIAS-3K");
 
     static final String THROUGH = "draft/part-1/s3";
 
@@ -52,7 +54,7 @@ public final class LeakMatrix {
         return SourceSnapshot.ofTexts(m, Map.of("s1", ScopeFixtures.utf8(text)));
     }
 
-    /** The ten hidden perturbations, in the order of 05 §4. */
+    /** The hidden perturbations: the ten of 05 §4, then the two added by LIT-002A (F5). */
     public static Map<String, Workspace> perturbations() {
         Workspace b = base();
         SourceSnapshot d = ScopeFixtures.draft();
@@ -82,6 +84,16 @@ public final class LeakMatrix {
         out.put("later-namesake", with(b, ScopeFixtures.draft(ScopeFixtures.S1, ScopeFixtures.S3, ScopeFixtures.NOTE,
                 ScopeFixtures.WITHHELD, "A second Ada Fenn arrived, CANARY-NAMESAKE-1B, and a second Wren Hollis.",
                 ScopeFixtures.CANARY_TITLE)));
+        // LIT-002A F5: private manifest extensions at the root, on a visible item and on a hidden one.
+        SourceManifest extended = m.withExtensions(Map.of("x-plan", "CANARY-EXTENSION-7V the ending is a dream"))
+                .with(m.item("draft/part-1/s1").withExtensions(Map.of("x-note", "CANARY-EXTENSION-7V visible item",
+                        "x-tags", java.util.Arrays.asList("a", null, false))))
+                .with(m.item("draft/part-2/s5").withExtensions(Map.of("x-note", "CANARY-EXTENSION-7V hidden item")));
+        out.put("manifest-extension", with(b, d.withManifest(extended, Map.of())));
+        // LIT-002A F5: an author-approved alias naming a character of the hidden suffix.
+        List<Map<String, Object>> aliased = new ArrayList<>(b.decisions());
+        aliased.add(Map.of("approvedAlias", Map.of("alias", "the Cutter CANARY-ALIAS-3K", "canonical", "Wren Hollis")));
+        out.put("approved-alias", new Workspace(b.sources(), aliased, b.answers(), b.profile()));
         return out;
     }
 

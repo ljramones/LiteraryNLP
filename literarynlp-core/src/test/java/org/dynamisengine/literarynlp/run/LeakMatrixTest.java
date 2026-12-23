@@ -18,7 +18,10 @@ import java.util.concurrent.TimeUnit;
 import org.dynamisengine.literarynlp.contract.CanonicalJson;
 import org.junit.jupiter.api.Test;
 
-/** H2 / EPI-03 / Q03 / Q12: zero observed leaks across 10 hidden changes x 10 channels, in every configuration. */
+/**
+ * H2 / EPI-03 / Q03 / Q12: zero observed leaks across 12 hidden changes x 10 channels, in every
+ * configuration (10 x 10 in LIT-002; LIT-002A F5 added a manifest extension and an approved alias).
+ */
 class LeakMatrixTest {
 
     @Test
@@ -47,7 +50,8 @@ class LeakMatrixTest {
                     }
                 }
             }
-            assertEquals(100, identical);
+            assertEquals(12 * 10, identical);
+            assertEquals(12, LeakMatrix.perturbations().size());
             Map<String, byte[]> positive = LeakMatrix.channels(LeakMatrix.visibleChange(), workers);
             List<Object> sensitivity = new ArrayList<>();
             for (String c : FirstReadingRun.CHANNELS) {
