@@ -296,8 +296,8 @@ public final class MentionExtractor {
             parts.add(ts.get(k).text());
         }
         int spanStart = honorific != null ? i : from;
-        Lexicon.Gender g = honorific != null ? Lexicon.TITLES.getOrDefault(Lexicon.key(honorific), Lexicon.Gender.UNKNOWN)
-                : Lexicon.Gender.UNKNOWN;
+        // A name or a title establishes no gender (F3); only pronoun mentions carry one.
+        Lexicon.Gender g = Lexicon.Gender.UNKNOWN;
         out.add(mention(p, spanStart, j, Mention.Type.PROPER, Mention.Kind.UNKNOWN, g, honorific, parts, modifier,
                 null, null, initial));
         return j;
@@ -306,7 +306,7 @@ public final class MentionExtractor {
     private static int tryTitle(SegmentedParagraph p, List<Token> ts, int i, boolean[] initial, List<Mention> out) {
         Token t = ts.get(i);
         Token prev = i > 0 ? ts.get(i - 1) : null;
-        Lexicon.Gender g = Lexicon.TITLES.getOrDefault(t.key(), Lexicon.Gender.UNKNOWN);
+        Lexicon.Gender g = Lexicon.Gender.UNKNOWN;
         if (prev != null && prev.key().equals("the")) {
             out.add(mention(p, i - 1, i + 1, Mention.Type.TITLE, Mention.Kind.PERSON, g, null, List.of(t.text()), null,
                     t.key(), null, initial));
@@ -452,7 +452,7 @@ public final class MentionExtractor {
         int start = possessor != null && det.key().equals("'s") ? i - 1 : i;
         String headKey = ts.get(head).key();
         boolean animal = Lexicon.ANIMAL_NOUNS.containsKey(headKey) && !Lexicon.PERSON_NOUNS.containsKey(headKey);
-        Lexicon.Gender g = animal ? Lexicon.ANIMAL_NOUNS.get(headKey) : Lexicon.PERSON_NOUNS.get(headKey);
+        Lexicon.Gender g = Lexicon.Gender.UNKNOWN;
         boolean[] initial = initialFlags(p);
         out.add(mention(p, start, head + 1, Mention.Type.NOMINAL, animal ? Mention.Kind.ANIMAL : Mention.Kind.PERSON,
                 g, null, List.of(), null, headKey, possessor, initial));

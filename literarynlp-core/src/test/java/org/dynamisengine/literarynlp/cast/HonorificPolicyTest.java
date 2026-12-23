@@ -61,6 +61,11 @@ class HonorificPolicyTest {
         return Analyzer.analyze(PlainTextBook.parse(text, "control", "control"));
     }
 
+    static Analysis faithful(String text) {
+        return Analyzer.analyze(PlainTextBook.parse(text, "control", "control"), CastAnalyzer.Mode.BOOKNLP_FAITHFUL,
+                new java.util.LinkedHashMap<>());
+    }
+
     /** Everything decided about the cast and the questions, with surface text and offsets left out. */
     static List<String> signature(Analysis a) {
         Cast c = a.cast();
@@ -104,11 +109,44 @@ class HonorificPolicyTest {
     @Test
     void matchedTitlesAndNamesChangeNothingButTheText() {
         List<String> reference = signature(analyse(story("", "Vale")));
+        List<String> faithfulReference = signature(faithful(story("", "Vale")));
         for (String name : NAMES) {
             for (String title : TITLES) {
                 assertEquals(reference, signature(analyse(story(title, name))), "title '" + title + "' name " + name);
+                assertEquals(faithfulReference, signature(faithful(story(title, name))),
+                        "BookNLP-faithful mode, title '" + title + "' name " + name);
             }
         }
+    }
+
+    @Test
+    void theCliAnalysisOutputCarriesNoGenderReadFromATitle(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir)
+            throws Exception {
+        // The 0.1.0 entry point (the CLI's analyze JSON) and the 0.2.0 one (Analyzer and the journal) agree.
+        String[] json = new String[2];
+        int i = 0;
+        for (String title : List.of("", "Mrs. ")) {
+            java.nio.file.Path book = dir.resolve("b" + i + ".txt");
+            java.nio.file.Files.writeString(book, story(title, "Vale"));
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            int code = org.dynamisengine.literarynlp.cli.Main.run(new String[] {"analyze", book.toString()},
+                    new java.io.PrintStream(out, true, java.nio.charset.StandardCharsets.UTF_8),
+                    new java.io.PrintStream(java.io.OutputStream.nullOutputStream()));
+            assertEquals(0, code);
+            json[i++] = out.toString(java.nio.charset.StandardCharsets.UTF_8);
+        }
+        Map<?, ?> plain = org.dynamisengine.literarynlp.json.Json.parseObject(json[0]);
+        Map<?, ?> titled = org.dynamisengine.literarynlp.json.Json.parseObject(json[1]);
+        assertEquals(genders(plain), genders(titled));
+        assertFalse(json[1].contains("HONORIFIC_GENDER") || json[1].contains("GENDERED_NOUN"));
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<String> genders(Map<?, ?> analysis) {
+        Map<?, ?> cast = analysis.containsKey("cast") ? (Map<?, ?>) analysis.get("cast") : analysis;
+        return ((List<Map<?, ?>>) cast.get("entities")).stream().map(e -> e.get("gender") + " "
+                + ((List<Map<?, ?>>) e.get("genderEvidence")).stream().map(ev -> ev.get("rule") + "/" + ev.get("direction")).toList())
+                .toList();
     }
 
     @Test
