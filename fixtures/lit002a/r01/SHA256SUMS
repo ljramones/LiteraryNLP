@@ -1,0 +1,13 @@
+# SHA-256 of the LIT-R01 inputs copied here, each equal to its entry in the research package's SHA256SUMS.
+# Verify from this folder with: shasum -a 256 -c SHA256SUMS
+d116e8e0de933a023ef08cafb6099789e81295c27f942f96a13491ffc36dbc3e  R01-A.book.json
+4b938b9a9fc40ded4f20950361b843ca0769fc97c331c73ba9df82c2401b1229  R01-B.book.json
+96213ca4b4629fbe3d5d26775be123fa0b94471b77eb0b56d1a83850db32531b  R04-A.book.json
+3cb379821bb43410a3d04d9a661efe60a31b1193144cf7954043d73d65fdb241  R04-B.book.json
+455ce5cc8ba680026dbf2d8228f11dd78d11e7c2437159e3b68688ee946d932d  R05-A.book.json
+2e9311ab7b07e110c517cc0894ab7ba659a5e05d5d079d140f8300a4a14bce6a  R11.fixture.json
+05aefae4ac4f9abe0c93478aae09dad08c3e1da8b80cfc3fb099a200d38479d8  R12-A.book.json
+95b4ecf554b47827145862e460a9e1153d5fd6eaea805440f2ffd03babb6c9e5  R12-B.book.json
+cff4df707ce3b9ca8814eea5a293051d5e3c7a61923a316bad6df25c1b607b15  X2-Mr.book.json
+20f7de17302d697508ad8b06dd8706e7ee2b76c8ff48fe31d25994d06c55a29e  X2-Mrs.book.json
+8b2157df1d18e32415e5231205371000087c634fd0aaba46c4e393e8ef4f0a9a  X3.book.json

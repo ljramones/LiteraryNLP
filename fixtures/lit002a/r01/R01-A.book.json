@@ -1,0 +1,25 @@
+{
+ "schema": "literarynlp.book.v1",
+ "documentId": "R01",
+ "title": "R01",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "",
+   "paragraphs": [
+    {
+     "id": "R01.c1.p1",
+     "text": "Ines Varro rented the room above the bakery on Kettle Lane and paid three months in advance."
+    },
+    {
+     "id": "R01.c1.p2",
+     "text": "A week later, at the harbour office, Ines Varro signed for a crate of window glass. The clerk knew her face from the bakery queue on Kettle Lane."
+    },
+    {
+     "id": "R01.c1.p3",
+     "text": "Ines Varro missed the evening ferry."
+    }
+   ]
+  }
+ ]
+}

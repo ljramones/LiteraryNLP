@@ -1,0 +1,25 @@
+{
+ "schema": "literarynlp.book.v1",
+ "documentId": "R05",
+ "title": "R05",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "",
+   "paragraphs": [
+    {
+     "id": "R05.c1.p1",
+     "text": "In the great hall the herald, Pell Amarin, announced to the assembled guilds that the northern bridge had fallen."
+    },
+    {
+     "id": "R05.c1.p2",
+     "text": "The bridge stood. Pell had misread a smudged dispatch."
+    },
+    {
+     "id": "R05.c1.p3",
+     "text": "That evening, alone with Pell in the empty archive, the scribe Ysmay Corr laid the clean copy of the dispatch on the desk. Pell read it twice."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "schema": "literarynlp.book.v1",
+ "documentId": "R12",
+ "title": "R12",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "",
+   "paragraphs": [
+    {
+     "id": "R12.c1.p1",
+     "text": "When the verdict was read, Halloran Iske turned the ring on her finger twice and looked toward the door."
+    },
+    {
+     "id": "R12.c1.p2",
+     "text": "Her husband, in the gallery, did not look up."
+    },
+    {
+     "id": "R12.c1.p3",
+     "text": "Years later Halloran wrote that she had turned the ring to stop herself from speaking. Her mother had taught her to count two turns before saying anything in anger."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "literarynlp.book.v1",
+ "documentId": "R04",
+ "title": "R04",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "",
+   "paragraphs": [
+    {
+     "id": "R04.c1.p1",
+     "text": "Before dawn the ferryman, Hosk Abernay, told the toll clerk, Mabry Fenn, that the chain had broken in the night."
+    },
+    {
+     "id": "R04.c1.p2",
+     "text": "At noon Tavi Quell leaned on the toll window and said to Mabry, “I watched the chain snap from the quay.”"
+    }
+   ]
+  }
+ ]
+}

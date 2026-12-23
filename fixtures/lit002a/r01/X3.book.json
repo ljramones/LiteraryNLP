@@ -1,0 +1,21 @@
+{
+ "schema": "literarynlp.book.v1",
+ "documentId": "X3",
+ "title": "X3",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "",
+   "paragraphs": [
+    {
+     "id": "X3.c1.p1",
+     "text": "“Not yet,” said Ilsabet Marrow, and shut the gate."
+    },
+    {
+     "id": "X3.c1.p2",
+     "text": "At midnight the boy at the window asked again whether the boats were back. “Not yet,” said the watchman."
+    }
+   ]
+  }
+ ]
+}

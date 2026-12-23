@@ -1,0 +1,21 @@
+{
+ "schema": "literarynlp.book.v1",
+ "documentId": "X2",
+ "title": "X2",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "",
+   "paragraphs": [
+    {
+     "id": "X2.c1.p1",
+     "text": "Ashby Kerr and Ruen Dalo reached the archive gate at dusk."
+    },
+    {
+     "id": "X2.c1.p2",
+     "text": "Mr. Kerr knocked twice. She was let in at once."
+    }
+   ]
+  }
+ ]
+}
