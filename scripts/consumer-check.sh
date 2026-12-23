@@ -74,6 +74,13 @@ if command -v sandbox-exec > /dev/null; then
   sandbox-exec -p "$DENY" java -jar "$installed" demo > "$ROOT/.work/demo-sandboxed.txt"
   grep '^PASSED ' "$ROOT/.work/demo-sandboxed.txt"
   echo "the demo passed with all networking denied (sandbox-exec, profile: $DENY)"
+  cd "$ROOT/examples/consumer-v2"
+  sandbox-exec -p "$DENY" java --module-path "target/classes:$installed" \
+    -m com.example.novelist.v2/com.example.novelist.v2.Session "$ROOT/fixtures/lit002" > /dev/null
+  echo "the named-module session ran with all networking denied"
+  sandbox-exec -p "$DENY" "${MVN[@]}" test
+  [ "$(surefire_jar $VERSION)" = "$installed" ] || { echo "sandboxed consumer-v2 did not use the isolated jar" >&2; exit 5; }
+  echo "consumer-v2 tests ($(grep -ho 'tests="[0-9]*"' target/surefire-reports/TEST-*.xml | tr -dc '0-9\n' | paste -sd+ - | bc) cases) passed with all networking denied"
 else
   echo "LIMITATION: sandbox-exec is unavailable; network denial was not demonstrated"
 fi
