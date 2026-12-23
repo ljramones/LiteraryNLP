@@ -10,7 +10,7 @@ same text as the `META-INF/LICENSE.txt` of twelve Apache jars in the local Maven
 
 ## What ships in the core jar
 
-`org.dynamisengine:literarynlp:0.1.0` has **no runtime dependencies** beyond the JDK. It contains
+`org.dynamisengine:literarynlp:0.2.0` has **no runtime dependencies** beyond the JDK. It contains
 one port of third-party code:
 
 | Code | Source | Licence | Where |
@@ -50,10 +50,10 @@ Test-only dependency: JUnit Jupiter 5.11.4 (EPL-2.0), not shipped.
 
 | Artifact | Runtime dependencies |
 | --- | --- |
-| `org.dynamisengine:literarynlp:0.1.0` | none |
-| `org.dynamisengine:literarynlp-onnx:0.1.0` | `literarynlp`, `com.microsoft.onnxruntime:onnxruntime:1.32.0` (MIT) |
-| `org.dynamisengine:literarynlp-burrtoken:0.1.0` | `literarynlp`, `org.dynamisengine:burrtoken:1.1.0` (Apache-2.0, release candidate) |
-| `org.dynamisengine:literarynlp-eval:0.1.0` | none at run time; every comparison library is test scope and the module is never distributed |
+| `org.dynamisengine:literarynlp:0.2.0` | none |
+| `org.dynamisengine:literarynlp-onnx:0.2.0` | `literarynlp`, `com.microsoft.onnxruntime:onnxruntime:1.32.0` (MIT) |
+| `org.dynamisengine:literarynlp-burrtoken:0.2.0` | `literarynlp`, `org.dynamisengine:burrtoken:1.1.0` (Apache-2.0, release candidate) |
+| `org.dynamisengine:literarynlp-eval:0.2.0` | none at run time; every comparison library is test scope and the module is never distributed |
 
 ## What the repository redistributes
 

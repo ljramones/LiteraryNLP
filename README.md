@@ -4,8 +4,8 @@ A Java 25 library that reads English fiction on your own machine and gives a nov
 check. Every finding cites the exact passage. Where the text is open, it asks instead of guessing, and
 it never decides who is who for the author.
 
-**0.2.0 release candidate** (unreleased) · `org.dynamisengine:literarynlp:0.2.0` · Apache-2.0 · JDK 25 only,
-no network, no models. Latest release: 0.1.0. Release notes: [CHANGELOG.md](CHANGELOG.md). Consumer
+**0.2.0** (2026-12-23) · `org.dynamisengine:literarynlp:0.2.0` · Apache-2.0 · JDK 25 only,
+no network, no models. Previous release: 0.1.0. Release notes: [CHANGELOG.md](CHANGELOG.md). Consumer
 contract: [docs/API.md](docs/API.md) (0.1.0, unchanged) and [docs/lit-002/API-MAPPING.md](docs/lit-002/API-MAPPING.md)
 (0.2.0 additions).
 
@@ -76,8 +76,10 @@ chronology. Results:
   [QUALIFICATION.md §5](docs/QUALIFICATION.md#5-independent-qualification-release).
 
 A 100k-word novel analyses in about 0.5 s cold and 0.26 s
-warm on an Apple M4 Max ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)). For the 0.2.0 recomputation after a
-decision or edit, see [docs/lit-002/PERFORMANCE.md](docs/lit-002/PERFORMANCE.md).
+warm on an Apple M4 Max ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The 0.2.0 recomputation after a
+decision or edit takes 0.41 s at 100k words and 5.5 s at 1M words (warm, p95;
+[docs/lit-002a/PERFORMANCE.md](docs/lit-002a/PERFORMANCE.md)). Qualification and release evidence:
+[docs/lit-002a/EVIDENCE.md](docs/lit-002a/EVIDENCE.md).
 
 ## Layout
 

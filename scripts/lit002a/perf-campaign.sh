@@ -13,6 +13,7 @@
 #   warm1m    30 warm observations: 1M words, 50 chapters, seed 42, -Xmx24g, no first reading at every boundary
 #   scaling   stress (20 edits, then 20 decisions) at 10k, 50k, 100k, 250k, 500k and 1M words, for the
 #             12 recurring names and for a 1,000-person varied cast
+#   warm1m8g  as warm1m with -Xmx8g (peak RSS at a bounded heap; reported apart from the matched runs)
 #   jfr       JFR profile of 1M warm (3 observations), separate and not measured
 # Every measured launch runs under /usr/bin/time -l (macOS) or -v (GNU) for peak RSS. The run order,
 # with UTC times and exit codes, is appended to <out-dir>/run-order.log.
@@ -56,6 +57,8 @@ for phase in $phases; do
       measure warm100k -Xmx4g -cp classes $M warm 100000 20 42 30 warm100k.json ;;
     warm1m)
       measure warm1m -Xmx24g -cp classes $M warm 1000000 50 42 30 --no-first-reading warm1m.json ;;
+    warm1m8g)
+      measure warm1m8g -Xmx8g -cp classes $M warm 1000000 50 42 30 --no-first-reading warm1m8g.json ;;
     scaling)
       for cast in 12 1000; do
         for words in 10000 50000 100000 250000 500000 1000000; do

@@ -7,8 +7,8 @@ question, never into the analysis as a fact.
 ## Modules
 
 ```
-literarynlp-parent (pom)            org.dynamisengine:literarynlp-parent:0.1.0
-├── literarynlp-core                org.dynamisengine:literarynlp:0.1.0   JPMS module org.dynamisengine.literarynlp
+literarynlp-parent (pom)            org.dynamisengine:literarynlp-parent:0.2.0
+├── literarynlp-core                org.dynamisengine:literarynlp:0.2.0   JPMS module org.dynamisengine.literarynlp
 │                                   Java 25 (no preview), JDK only, no network, no models
 ├── literarynlp-burrtoken  -Pburrtoken  model-subword counts and offsets via BurrToken 1.1.0
 ├── literarynlp-onnx       -Ponnx       MiniLM sentence embeddings + passage finder (ONNX Runtime)

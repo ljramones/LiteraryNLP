@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (release candidate, unreleased)
+## 0.2.0 (2026-12-23)
 
 Foundations for independent literary reading (CLAUDE-LIT-002). Additive: every 0.1.0 API and behaviour is
 unchanged and pinned by characterization tests. The core still needs only Java 25.
@@ -39,10 +39,44 @@ unchanged and pinned by characterization tests. The core still needs only Java 2
 - A first reading of a whole novel (about 50k words or more) failed because its output exceeded the 16 MiB
   parse limit. Library output now uses `CanonicalJson.Limits.OUTPUT`.
 
+### Corrected in qualification (CLAUDE-LIT-002A)
+
+Each fix has a regression test that fails on the LIT-002 handoff (`92f845f`). See
+[docs/lit-002a/CORRECTIONS.md](docs/lit-002a/CORRECTIONS.md).
+
+- **F1:** source manifests keep private, versioned extensions losslessly. Extensions are inside the
+  digest (`manifest.v2`). Critical item-level declarations are rejected, and wrong member types are no
+  longer coerced (API-01).
+- **F2:** machine-readable output is identical between launches and locales. `questions --json` member
+  order is now fixed.
+- **F3 and CLM-05:** gender is never inferred from names, honorifics, or occupational, kinship or
+  status labels. Only a cited pronoun gives a gender cue, and gender no longer prunes candidates. LIT-R01
+  cases X2, R04, X3 and R12 are regression tests.
+- **F4:** the Orr/Kel option reads exactly "Yes, Kel means the cutting of the rope", and a narrated
+  sighting is a positive control.
+- **F5:** the inherited invariants are rechecked: prefix isolation under hidden extensions, notes, aliases
+  and preferences; opaque visible IDs; and a setting that changes a permitted result.
+- **K5:** an intact paragraph moved within its item aligns as MOVED (it was EDITED or SPLIT). Its
+  decision stays applied, and its discussion closed (LIT-R01 D2). Ambiguous, duplicate, negated and
+  changed-context moves are not transferred.
+- The CoreNLP comparison is configured explicitly (`-Dliterarynlp.corenlp`); unconfigured, it reports a
+  skip.
+
+### Performance
+
+- Editorial checks use an immutable per-call index. Edited recomputation, warm p95: 591 → 406 ms at
+  100k words, and 66 → 5.5 s at 1M words. Results are identical. 1M peak RSS is 8.5 GiB at `-Xmx8g`. See
+  [docs/lit-002a/PERFORMANCE.md](docs/lit-002a/PERFORMANCE.md).
+
 ### Not included
 
-- A live literary reader (LIT-003). The bundled reading is a recording that proves the workflow only.
-- A fine-grained dependency index. See `docs/lit-002/PERFORMANCE.md`.
+- A live literary reader (LIT-003). The bundled reading is a recording that proves the workflow only; its
+  author inputs are scripted.
+- Carried into LIT-003: same-name identity collisions, reported speech read as narration, reworded
+  closed discussions (INT-06), and CLM-04, QA-01 and K4. H9 goes to LIT-004 and B-05 to LIT-008. See
+  [docs/lit-002a/R01-FINDINGS.md](docs/lit-002a/R01-FINDINGS.md).
+- Casts with hundreds of distinct names still recompute slowly at novel length (about 31 s at 1M words
+  with 1,000 names).
 
 ## 0.1.0 (2026-12-22)
 
