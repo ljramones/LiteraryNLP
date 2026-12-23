@@ -47,6 +47,10 @@ each section. No push, no tag: everything stays local until the owner reviews it
   windows, online checkpoints) and `run` (FirstReadingRun, RunManifest, RunReceipt, Environment, Workspace,
   ScopedCache). ProviderAdmissionTest 10, LeakMatrixTest 2 (100 cells x 2 worker counts, 4 fresh JVMs).
   Core suite: 122 tests, 0 failures.
+- M5 journal (`20b51fc`): `journal` (JournalStore, Frame, Head, AppendRequest, Receipt, RecoveryReport,
+  V1Migration). JournalStoreTest 16, RetentionTest 7, V1MigrationTest 6, CrashCampaignTest 4 (seed 0x11E002,
+  1,000 torn writes: 69 rolled forward, 871 quarantined, 60 nothing written, 0 failures; real halts at
+  each boundary; forced kills; 3 writer processes). Core suite: 155 tests, 0 failures.
 
 ## Outstanding
 
@@ -56,7 +60,7 @@ each section. No push, no tag: everything stays local until the owner reviews it
 - [x] 2 SRC-03/04 transformation and quote binding, Unicode fixture
 - [ ] 2 Ontology records, rules and typed examples (Letter, Map, Rope, Revised clue, two events, omitted clause, shared body, identity bridge)
 - [x] 3 K7 provider plan/admission, import admission, token budget SPI, H2 leak matrix
-- [ ] 4 K9 journal v2 store, retry, recovery, v1 migration, AD-06 retention, crash campaign
+- [x] 4 K9 journal v2 store, retry, recovery, v1 migration, AD-06 retention, crash campaign
 - [ ] 4 K5 alignment, K10 four axes, notices
 - [ ] 5 K12 assessment seal and presentation, interview session, identity correction, revision scenario
 - [ ] 6 Performance, compatibility, consumers, network denial
