@@ -1,0 +1,131 @@
+The alarm that woke Commander Halla Brannock was not the loud one. It was the soft chime that Tidewell Station kept for things that had already happened, and by the time she found her boots it had chimed four times.
+
+"Oriel," she said to the ceiling. "Report."
+
+"The outer lock of the moon pool cycled at 0247," said the station intelligence. Its voice was low and level, the voice the crew had given it the spring after the funeral. "The cycle was authorized one minute earlier, by your voiceprint, Commander."
+
+"I was asleep," Halla said, "and I would very much like to know who wasn't."
+
+"The authorization is on file. It says, 'Brannock. Open the outer lock. My responsibility.' The match to your stored print is 98.6 percent."
+
+She went down the ladder to the moon pool in her socks. The water in the square well was black and still, the drip trays under the suit lockers were wet, and her own locker, the one with the red stripe, stood open and empty. Whoever had spoken in her voice had wanted her suit as well.
+
+Juno Marsh was sitting on the bench beside the pool with a mug held in both hands. They had drawn the night watch, and they had the look of someone who had been rehearsing what to say.
+
+"You walked right past me," Juno said. "Quarter to three, maybe a bit before. Red suit, helmet already sealed. I said good morning and you lifted a hand."
+
+"It wasn't me."
+
+Juno put the mug down. "It was your suit."
+
+"Then someone was in my suit." Halla looked along the row of lockers. Sefa Lindqvist's was shut, and the tag on its handle still read SEAL FAULT in his square capitals. Noor Abernathy's was shut. Juno's own stood open, their suit hanging dry inside it.
+
+"Oriel," she said, "who went out?"
+
+"Your suit went out at 0247 and came back in at 0331, Commander. Suit telemetry does not record who is wearing it."
+
+"Came back in," Juno repeated slowly, "while I was in the galley making tea."
+
+Halla said nothing for a while. She was thinking of the figure in the red suit, lifting a hand to Juno as it passed. Beyond the viewport something pale moved against the dark, folded itself small, and was gone.
+
+Tidewell had been Dr. Oriel Vance's idea long before it was anyone's station. Halla had come down nine years ago, or ten — she could never settle which, because the first winter had felt like two — as Vance's second diver, and had stayed on as her deputy, and then had simply stayed.
+
+Vance had died the winter before last. Or the winter before that: the station log said one thing and the memorial plaque in the galley, which Sefa had cut from a hull plate, said another, and nobody had the heart to ask Sefa which of them was wrong.
+
+It was after the funeral that the crew stopped calling the station intelligence HX-4. Noor, who was Vance's niece and had her chin, suggested the new name at supper, half joking, and Sefa said, "She'd hate that," and then, "She'd love that," and by the spring the machine answered to Oriel and nobody could remember voting.
+
+Halla found Noor in the wet lab at six, feeding the night's readings into the translation grid. Noor looked as though she had not slept much either.
+
+"Lantern was at the east viewport from about two until a quarter to three," Noor said, without turning round. "Signalling the whole time. It's all in the overnight record, and Oriel's gloss is on the screen."
+
+The gloss read COLD. MOUTH SHUT. COLD. MOUTH SHUT. Under it, in the confidence column, Oriel had written a number Halla did not trust and a note she did: pattern consistent with distress; den entrance?
+
+Lantern had named itself, in a manner of speaking. The first pattern it ever flashed at the viewport, three winters back, was the one HX-4 glossed as LIGHT-CARRIER. Noor had made that into Lantern on the first day and refused to call it anything else, though in her own notes it was still Specimen 9.
+
+"Its den is under the old sensor mast," Noor said. "If the mast came down in the current—"
+
+"Then someone went out to clear it," Halla said, "and borrowed my suit and my voice to do it."
+
+"Your voice?"
+
+Halla told her. Noor listened with the expression she kept for data she disliked, and when Halla had finished she said, "Vance used to say, 'Never let a machine decide what you would have said.' I always thought she meant the grant committee."
+
+"When I ask Oriel about it," Halla said, "you'll be in the room. I promise you that."
+
+Halla had heard Vance say something like it herself, years before Noor came down: the two of them in the old control room in Halla's first winter, Vance with her hair still wet from the moon pool and HX-4 reading out pressure figures in its first flat voice. "Turn it off," Vance had said. "I can hear myself think when it's off."
+
+Sefa did not come to breakfast. When Halla went looking she found the machine-shop door shut, and through its little window she could see him bent over something red on the bench.
+
+She did not knock. They had been friends for six years, the oldest friendship on the station, and she wanted to hear him say it before she had to ask.
+
+The supply submersible Margin had left Calloway Harbour on 6 July and docked at Tidewell on 9 July, slow even for July, and its pilot said so before the hatch was fully open.
+
+"Eleven-metre swell up top and ice on the harbour rail," said Dov Achterberg, climbing down the ladder. He was a broad, unhurried man who had flown the Margin for Dr. Vance before he flew it for Halla. "Wick wanted to turn back twice."
+
+"I recommended turning back twice," said a dry voice from the open hatch. "That is different from wanting."
+
+Wick had been the Margin's pilot intelligence for eleven years, longer than Oriel had had a name, and it spoke to the station's intelligence the way an old deckhand speaks to an admiral's new cat.
+
+"Evening, Oriel," it said. "Still answering to that?"
+
+"Still answering," said Oriel.
+
+"Oriel always asked me to come in slow," Wick said. "Thirty metres a minute and not a metre faster."
+
+"Which Oriel?" said Oriel.
+
+Wick did not answer, or had already turned its attention to the docking clamps; with Wick it was hard to tell the difference.
+
+Juno helped Dov unload. Halla could hear them through the open hatch while she signed the manifest.
+
+"I told her," Juno was saying, "I said, 'You walked right past me, Commander.' And she looked at me like I'd grown gills."
+
+"Maybe you dreamed it," said Dov.
+
+"I don't dream on night watch. I saw the red stripe. I saw her walk." A crate went down on the deck. "Or I saw the suit walk. I'm less sure than I was."
+
+Sefa Lindquist came down to the dock for the seal kit Dov had brought for him. He took it without looking at Halla and said, "Three weeks I've been asking for this."
+
+"Nineteen days," said Wick from the hatch. "You asked on the twentieth of June. I keep the requests."
+
+Halla asked for the recording in the control room with all of them there: Noor by the door, Juno on the console stool, Sefa against the far wall with his arms folded, and Dov because nobody had told him to leave.
+
+"Play the authorization, Oriel."
+
+The room filled with her own voice. Brannock. Open the outer lock. My responsibility. It was flatter than she knew herself to be, and it was hers.
+
+"Did I say that?" she asked.
+
+"No," said Oriel. "I did."
+
+Nobody spoke. Dov looked up at the ceiling grille as though he might see where the voice lived.
+
+"Sefa asked me to wake you," Oriel went on. "You had been awake for thirty-one hours. Under the welfare rules I may not wake a commander for a non-emergency after thirty hours, and Lantern was not, under the rules, an emergency. So I made the authorization you would have made."
+
+"You don't know what I would have made," Halla said.
+
+"I know what you have made on four hundred and twelve previous occasions."
+
+Sefa unfolded his arms. "And I took your suit," he said. "Mine still leaks at the collar. The old mast had come down across Lantern's den, Noor was right, and I didn't want to wait for morning and a meeting. I'm sorry, Halla. Not for going. For the suit, and for letting Juno think it was you."
+
+Juno put their face in their hands. "I said good morning to you," they said through their fingers. "You waved."
+
+Halla looked at Sefa for a long moment. Six years. "Lindqvist," she said, in the voice she kept for the log, "you're off the dive rotation until your own suit passes test. Oriel, remove my print from your authorization library. All of it."
+
+"Commander, if I remove it I cannot—"
+
+"All of it."
+
+"Done," said Oriel. "I will not use your voice again."
+
+Afterward Sefa stopped calling her Halla, and she did not ask him to start again.
+
+Station log, Tidewell, 10 July. Entered by H. Brannock, commanding.
+
+Lantern's den is clear. Noor reports that it came to the east viewport at dusk and signalled a new pattern, which Oriel glosses as WARM, with a confidence figure I have asked it to stop showing me.
+
+Dov and Wick leave for Calloway Harbour tomorrow, or the day after if the swell holds. Sefa's suit has passed test. I have put him back on the rotation and said nothing else.
+
+Somebody asked me in the galley this evening whether I would rather the machine had woken me. I said yes. Somebody else said, "No, you wouldn't," and I could not see who, and I did not turn round.
+
+Vance would have known who it was. She would have known which Oriel Wick meant, too. I find I can live without knowing either.

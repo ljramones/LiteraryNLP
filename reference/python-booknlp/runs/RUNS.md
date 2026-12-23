@@ -11,6 +11,22 @@ byte-for-byte copy of the run-1 output, and run 2 and every later run produced i
 This folder is a reference for comparing the Java library against BookNLP. It is not part of the
 library and is not needed to build it.
 
+## Independent release corpus (added later)
+
+The three stories of `fixtures/independent/` were run the same way on 2026-12-22, after the runs
+below. Each story was run twice, offline, with the same environment, and run 2 was byte-identical
+to run 1 for every output file. Outputs are in `runs/indep-<story>/`; logs, the raw `/usr/bin/time
+-l` reports and the run information for both runs are in `runs/logs/indep-<story>.run{1,2}.*`; the
+offset checks are in `runs/indep-<story>.offset-check.json`. `run-metadata.json` and
+`pip-freeze.txt` were left as they were recorded for the first two documents, and they still
+describe the environment.
+
+| Document | Tokens (verified) | Entity rows | Quotes | Run 1 wall / max RSS |
+|---|---:|---:|---:|---|
+| indep-tidewell-log | 2176 (2176) | 323 | 68 | 4.79 s / 906.5 MiB |
+| indep-bread-before-kings | 2065 (2065) | 331 | 46 | 3.63 s / 863.6 MiB |
+| indep-heron-at-saltmarrow | 2057 (2057) | 358 | 47 | 3.62 s / 845.7 MiB |
+
 ## Summary
 
 | Document | Tokens | Entity rows | Quotes | Supersense rows | `.book` characters | Run 1: wall / max RSS | Run 2: wall / max RSS |

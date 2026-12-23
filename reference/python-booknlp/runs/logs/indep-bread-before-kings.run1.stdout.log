@@ -1,0 +1,10 @@
+using device cpu
+{'pipeline': 'entity,quote,supersense,event,coref', 'model': 'small', 'model_path': '.work/python-booknlp/models'}
+--- startup: 0.767 seconds ---
+--- spacy: 0.163 seconds ---
+--- entities: 0.698 seconds ---
+--- quotes: 0.001 seconds ---
+--- attribution: 0.212 seconds ---
+--- name coref: 0.002 seconds ---
+--- coref: 0.823 seconds ---
+--- TOTAL (excl. startup): 1.902 seconds ---, 2065 words

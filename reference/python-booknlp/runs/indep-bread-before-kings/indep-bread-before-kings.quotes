@@ -1,0 +1,47 @@
+quote_start	quote_end	mention_start	mention_end	mention_phrase	char_id	quote
+93	97	98	99	the gendarme	30	“ Aurélie Doss , ”
+110	119	98	99	the gendarme	30	“ Laundress . Born in the river quarter . ”
+131	139	120	120	He	30	“ Go on , then , Aurélie . ”
+255	260	219	220	The widow	36	“ Bread before kings ! ”
+261	271	273	274	Teo Haska	12	“ Will you shut that bird up , Widow ? ”
+287	295	273	274	Teo Haska	12	“ The whole street will hear it . ”
+296	309	311	312	the widow	36	“ The whole street has heard it since the old king died , ”
+314	324	311	312	the widow	36	“ The Magistrate is a bird of fixed opinions . ”
+354	363	364	364	Teo	12	“ There ’s a man in the kitchen , ”
+369	410	364	364	Teo	12	“ Came in an hour ago . Says he ’s Anselm Ruck , from the Dravecz committee . Left Dravecz on the ninth of March , he says , and rode the pass in two days to bring us word . ”
+489	496	497	497	he	46	“ You ’ll be the Kestrel , ”
+516	537	497	497	he	46	“ I came over the pass in the snow . Two days . I wo n’t pretend it was pleasant . ”
+578	583	570	571	the Magistrate	118	“ Bread before kings . ”
+584	591	592	592	she	7	“ What word from the committee ? ”
+595	620	621	621	He	46	“ That the Rising is set for the first thaw , and that they need the names of the Velmora cell leaders to coordinate . ”
+624	636	621	621	He	46	“ Only the leaders . Only for the committee ’s eyes . ”
+637	646	647	647	Teo	12	“ The committee never asked for names before , ”
+650	664	647	647	Teo	12	“ The Lamplighter ’s cells keep their own names . I should know . ”
+665	674	675	676	the courier	45	“ The committee was never this close before , ”
+795	803	804	804	Maren	16	“ A new name is a coat , ”
+818	832	804	804	Maren	16	“ Wear it till it fits , Lina . Then it ’s yours . ”
+833	840	841	841	Lina	7	“ How is old Father Brask ? ”
+848	855	841	841	Lina	7	“ Is his cough any better ? ”
+856	860	862	863	the courier	45	“ Much better , ”
+865	872	862	863	the courier	45	“ He sends you his blessing . ”
+895	907	908	908	Lina	7	“ You ’ll have names when Dravecz sends me its own , ”
+911	923	908	908	Lina	7	“ That is the rule , Ruck . You know it . ”
+924	929	931	932	the courier	45	“ I know it , ”
+1111	1119	1120	1120	Teo	12	“ They read it off a paper , ”
+1129	1182	1120	1120	Teo	12	“ Mistress Orlo says the sergeant read it out in the street : ‘ Teodor Haska , called the Lamplighter , agitator . ’ And my father said , ‘ I am Teodor Haska and I have lit nothing in my life but my pipe . ’ And they took him anyway . ”
+1228	1237	1238	1238	Lina	7	“ Then the paper has the wrong man , ”
+1241	1249	1238	1238	Lina	7	“ and they will find it out . ”
+1250	1263	1264	1264	Teo	12	“ They will find it out when they have broken his hands . ”
+1272	1290	1264	1264	Teo	12	“ I ’ll go to the Prefecture . I ’ll tell them which Teodor Haska they want . ”
+1291	1308	1309	1309	Lina	7	“ And hang for it , and leave your father to mend clocks over your grave ? ”
+1314	1351	1309	1309	Lina	7	“ Think , Teo . Who knew the Lamplighter ’s name was Haska ? Not the committee . Not the cells . Who sat in this kitchen yesterday and looked at you a moment too long ? ”
+1364	1367	1384	1385	The widow	36	“ Ruck . ”
+1400	1403	1404	1404	she	36	“ Nothing , ”
+1407	1426	1404	1404	she	36	“ but ‘ mind the soup ’ and ‘ wipe your boots ’ , and he did neither . ”
+1427	1433	1434	1434	Lina	7	“ Stay under the stairs , ”
+1437	1456	1434	1434	Lina	7	“ I will get your father out of there . I swear it on my mother ’s coat . ”
+1613	1627	1606	1607	a clerk	92	“ Inspector Dask ! Inspector , the magistrate wants the clockmaker ’s file ! ”
+1752	1765	1737	1738	old Haska	12	“ no clock in this city that this man could have lit . ”
+2027	2035	2037	2038	Mistress Orlo	19	“ That ’s your girl ’s hand , ”
+2040	2048	2037	2038	Mistress Orlo	19	“ or I never sold a loaf . ”
+2049	2055	2057	2058	Maren Venn	16	“ My girl irons collars , ”

@@ -1,0 +1,19 @@
+{
+  "input": "reference/python-booknlp/input/indep-bread-before-kings.txt",
+  "tokens_file": "reference/python-booknlp/runs/indep-bread-before-kings/indep-bread-before-kings.tokens",
+  "input_utf8_bytes": 9254,
+  "input_code_points_raw": 8997,
+  "input_code_points_translated": 8997,
+  "input_utf16_units_translated": 8997,
+  "carriage_returns": [],
+  "tokens": 2065,
+  "match_translated_codepoints": 2065,
+  "match_raw_codepoints": 2065,
+  "match_utf8_byte_slices": 28,
+  "offset_minus_onset_equals_len_word": 2065,
+  "tokens_after_crlf": 0,
+  "tokens_after_crlf_matching_raw_when_shifted_by_crlf_count": 0,
+  "first_raw_mismatch": null,
+  "tokens_whose_utf16_onset_differs_from_codepoint_onset": 0,
+  "mismatches_translated": []
+}

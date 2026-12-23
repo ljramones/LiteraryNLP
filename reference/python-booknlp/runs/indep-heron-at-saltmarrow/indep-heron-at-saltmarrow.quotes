@@ -1,0 +1,48 @@
+quote_start	quote_end	mention_start	mention_end	mention_phrase	char_id	quote
+307	313	292	292	He	8	‘ The river keeps accounts , ’
+319	326	292	292	He	8	‘ even if I do n’t . ’
+378	389	390	390	Gran	9	‘ Nobody ’s seen her since I was a girl , ’
+394	400	390	390	Gran	9	‘ and nobody needs to . ’
+579	587	588	588	Gran	9	‘ Do n’t sell her , Tam , ’
+591	596	588	588	Gran	9	‘ Not to them . ’
+597	604	605	606	Old Tam	8	‘ I ’ve signed , Edie . ’
+618	639	614	614	he	8	‘ The council ’s boat comes in March . It drives itself , they tell me , and talks . I ’m
+649	649	614	614	he	8	’
+715	722	723	723	she	9	‘ Ask Tam what it costs , ’
+831	838	839	839	I	0	‘ You were at the ferry , ’
+842	854	839	839	I	0	‘ I saw you . You were talking to Old Tam . ’
+855	866	868	868	Gran	9	‘ I ’ve not been past the gate all day , ’
+874	880	868	868	Gran	9	‘ Not in this heat . ’
+881	886	887	887	Dell	12	‘ She has n’t , ’
+890	905	910	910	she	9	‘ She ’s been here with me since dinner . We did the peas . ’
+914	923	910	910	she	9	‘ You need your eyes testing , Tam . ’
+968	975	976	976	she	9	‘ My mother used to say , ’
+982	1023	976	976	she	9	‘ “ If you meet yourself on the road , go home by the other one . ” I thought it was one of her sayings . I was nine , the year of the flood . Same as you . ’
+1024	1030	976	976	she	9	‘ Then who was it ? ’
+1075	1084	1085	1085	she	9	‘ Stay off the river tomorrow , Tamsin , ’
+1090	1096	1085	1085	she	9	‘ Whatever it looks like . ’
+1097	1101	1102	1102	I	0	‘ I promise , ’
+1121	1133	1118	1118	Dell	12	‘ It was n’t me either , if that ’s what you ’re
+1136	1144	1118	1118	Dell	12	’ I had n’t been , until then .
+1182	1188	1179	1179	Gran	9	‘ that woman from the council ’
+1199	1205	1179	1179	Gran	9	‘ This is the Warden , ’
+1225	1255	1219	1219	Dell	12	‘ River Quell at Saltmarrow : surface temperature minus 1.5 degrees . Ice forming bank to bank . This is not an error . Please stay off the river . ’
+1256	1261	1262	1262	I	0	‘ It ’s January , ’
+1266	1274	1276	1277	the Warden	64	‘ I am aware of the date , ’
+1283	1288	1290	1290	Dell	12	‘ Who was that ? ’
+1300	1307	1308	1308	I	0	‘ That woman from the council , ’
+1357	1362	1369	1369	Gran	9	‘ You saw me , ’
+1383	1433	1369	1369	Gran	9	‘ I borrowed her because he listens to her . He has never listened to me . I found him in my reeds when he was smaller than a loaf , and kept him warm till the boatyard people came , and he has never once said thank you . ’
+1434	1439	1440	1440	I	0	‘ Who are you ? ’
+1451	1467	1468	1468	She	71	‘ Down the estuary they call me the Grey Lady . My name is Imbrel . ’
+1476	1487	1468	1468	She	71	‘ You may keep that . Do n’t spend it . ’
+1488	1493	1494	1494	I	0	‘ Why the river ? ’
+1497	1509	1511	1511	Imbrel	16	‘ Because he would not come to me on the water , ’
+1513	1522	1511	1511	Imbrel	16	‘ so I have made him a road . ’
+1624	1628	1629	1629	he	8	‘ She said , ’
+1639	1666	1629	1629	he	8	‘ “ Mind the ferry , Tam . ” That ’s all . Sixty - nine years , and that ’s all she had to say . ’
+1823	1829	1814	1814	I	0	‘ Welcome aboard , Tam , ’
+1959	1963	1966	1966	Tam	8	‘ For old times ’
+1968	1972	1973	1973	I	0	’ she said . ‘
+1977	1977	1973	1973	I	0	’
+2004	2014	1994	1994	she	0	‘ You never did ask him what it cost . ’

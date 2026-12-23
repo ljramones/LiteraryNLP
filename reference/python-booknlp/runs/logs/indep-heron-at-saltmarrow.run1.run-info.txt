@@ -1,0 +1,6 @@
+cwd=<repo>
+command=/usr/bin/time -l -o .work/python-booknlp/out/indep-heron-at-saltmarrow/run1/indep-heron-at-saltmarrow.time.txt .work/python-booknlp/.venv/bin/python -I -X utf8 reference/python-booknlp/run_small.py .work/python-booknlp/models reference/python-booknlp/input/indep-heron-at-saltmarrow.txt .work/python-booknlp/out/indep-heron-at-saltmarrow/run1 indep-heron-at-saltmarrow
+started_utc=2026-12-23T01:58:31Z
+ended_utc=2026-12-23T01:58:34Z
+exit_status=0
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1

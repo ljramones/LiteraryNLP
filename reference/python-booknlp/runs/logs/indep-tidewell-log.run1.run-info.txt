@@ -1,0 +1,6 @@
+cwd=<repo>
+command=/usr/bin/time -l -o .work/python-booknlp/out/indep-tidewell-log/run1/indep-tidewell-log.time.txt .work/python-booknlp/.venv/bin/python -I -X utf8 reference/python-booknlp/run_small.py .work/python-booknlp/models reference/python-booknlp/input/indep-tidewell-log.txt .work/python-booknlp/out/indep-tidewell-log/run1 indep-tidewell-log
+started_utc=2026-12-23T01:58:14Z
+ended_utc=2026-12-23T01:58:19Z
+exit_status=0
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
