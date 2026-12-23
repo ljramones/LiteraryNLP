@@ -41,7 +41,13 @@ public enum DigestDomain {
     /** A journal generation's retained content. */
     GENERATION("generation.v1"),
     /** An exported artifact. */
-    EXPORT("export.v1");
+    EXPORT("export.v1"),
+    /** A migration source (a released log), recorded in a migration receipt. */
+    MIGRATION_SOURCE("migration-source.v1"),
+    /** A sealed assessment's reader entry set. */
+    READER_ENTRY("reader-entry.v1"),
+    /** An identity-correction preview. */
+    PREVIEW("preview.v1");
 
     private final String wire;
 
