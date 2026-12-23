@@ -76,6 +76,12 @@ public final class Lit002Benchmark {
         int words = Integer.parseInt(args[1]);
         int chapters = Integer.parseInt(args[2]);
         long seed = Long.parseLong(args[3]);
+        // LIT-002A options, given before the output path: --cast N (varied-cast control; 12 is the default
+        // workload) and --no-first-reading (warm mode: skip the first reading at every boundary).
+        List<String> rest = Arrays.asList(args).subList(4, args.length - 1);
+        int castAt = rest.indexOf("--cast");
+        cast = castAt < 0 ? 12 : Integer.parseInt(rest.get(castAt + 1));
+        firstReading = !rest.contains("--no-first-reading");
         Map<String, Object> report = switch (mode) {
             case "cold" -> cold(words, chapters, seed);
             case "warm" -> warm(words, chapters, seed, Integer.parseInt(args[4]));
@@ -253,8 +259,13 @@ public final class Lit002Benchmark {
                          RevisionHistory history, long words) {
     }
 
+    /** Cast size of the synthetic novel (12: the LIT-002 workload). */
+    static int cast = 12;
+    /** Whether warm mode also measures the first reading at every boundary. */
+    static boolean firstReading = true;
+
     private static Setup setup(int words, int chapters, long seed, int decisions) throws IOException {
-        Book book = SyntheticNovel.generate(seed, words, chapters);
+        Book book = SyntheticNovel.generate(seed, words, chapters, cast);
         Map<String, String> texts = texts(book);
         SourceSnapshot source = snapshot(texts);
         Path dir = Files.createTempDirectory("literarynlp-bench-");
@@ -290,6 +301,7 @@ public final class Lit002Benchmark {
         r.put("words", words);
         r.put("chapters", (long) chapters);
         r.put("seed", seed);
+        r.put("cast", (long) cast);
         r.put("environment", environment());
         return r;
     }
@@ -332,6 +344,9 @@ public final class Lit002Benchmark {
         Map<String, Object> r = header("warm", s.words(), chapters, seed);
         r.put("observations", obs);
         r.put("totalMs", stats(obs, "totalMs"));
+        r.put("editedTotalMs", stats(obs.stream().filter(o -> "edited".equals(((Map<?, ?>) o).get("revision"))).toList(),
+                "totalMs"));
+        r.put("questionsMs", stats(obs, "questionsMs"));
         r.put("analysisMs", stats(obs, "analysisMs"));
         r.put("ledgerReplayMs", stats(obs, "ledgerReplayMs"));
         r.put("serializeMs", stats(obs, "serializeMs"));
@@ -341,7 +356,7 @@ public final class Lit002Benchmark {
 
         List<Object> fr = new ArrayList<>();
         Workspace w = Workspace.of(s.source());
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < (firstReading ? 6 : 0); i++) {
             long t0 = System.nanoTime();
             FirstReadingRun.Result res = FirstReadingRun.run(w, Scope.firstReading(s.source().manifest(),
                     s.source().manifest().items().getLast().key()), ProviderPlan.core(),
@@ -395,6 +410,8 @@ public final class Lit002Benchmark {
         r.put("decisionTotalMs", stats(decisionObs, "totalMs"));
         r.put("edits", editObs);
         r.put("editTotalMs", stats(editObs, "totalMs"));
+        r.put("editQuestionsMs", stats(editObs, "questionsMs"));
+        r.put("decisionQuestionsMs", stats(decisionObs, "questionsMs"));
         r.put("editLedgerReplayMs", stats(editObs, "ledgerReplayMs"));
         r.put("peakHeapMiB", peakHeapMiB());
         cleanup(s.dir());
@@ -492,7 +509,8 @@ public final class Lit002Benchmark {
         Map<String, Object> s = new LinkedHashMap<>();
         s.put("mode", r.get("mode"));
         s.put("words", r.get("words"));
-        for (String k : List.of("observation", "totalMs", "analysisMs", "ledgerReplayMs", "canonicalResultsEqual",
+        for (String k : List.of("observation", "totalMs", "editedTotalMs", "questionsMs", "analysisMs", "ledgerReplayMs",
+                "canonicalResultsEqual",
                 "decisionTotalMs", "editTotalMs", "editLedgerReplayMs", "peakHeapMiB", "firstReadingEveryBoundary")) {
             if (r.containsKey(k)) {
                 Object v = r.get(k);
