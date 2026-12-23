@@ -39,15 +39,23 @@ each section. No push, no tag: everything stays local until the owner reviews it
 ## Milestones
 
 - M1 step 1: `ReleasedBehaviourTest` (10 tests) and `CHARACTERIZATION.md` (inventory, error catalogue by cause).
+- M2 contracts (`9a0db75`): `contract` (CanonicalJson, TypedDigest, DigestDomain, Status, Outcome, Critical) and `span`
+  (TextItem, ByteSpan, ItemSpan, Graphemes, Units, SearchForm, QuoteBinder). Golden vectors from
+  `scripts/contracts/canonical_json_vectors.py`. Tests: CanonicalJsonTest 10, UnicodeFixtureTest 10.
+- M3 scope (`851e43d`): `scope` (manifest, snapshot, scope, projection, local IDs). ProjectionTest 10.
+- M4 providers (`12b675e`): `provider` (plan, descriptor, catalog, rules analyzer, import admission, exact budget,
+  windows, online checkpoints) and `run` (FirstReadingRun, RunManifest, RunReceipt, Environment, Workspace,
+  ScopedCache). ProviderAdmissionTest 10, LeakMatrixTest 2 (100 cells x 2 worker counts, 4 fresh JVMs).
+  Core suite: 122 tests, 0 failures.
 
 ## Outstanding
 
 - [x] 1 Freeze and characterize: characterization tests on released behaviour, error catalogue
-- [ ] 2 K1 canonical JSON, K2 digests, K3 spans/graphemes, K8 results, K11 run manifest
-- [ ] 2 SRC-01 manifest, K6 scope and projection, coverage, gaps
-- [ ] 2 SRC-03/04 transformation and quote binding, Unicode fixture
+- [x] 2 K1 canonical JSON, K2 digests, K3 spans/graphemes, K8 results, K11 run manifest
+- [x] 2 SRC-01 manifest, K6 scope and projection, coverage, gaps
+- [x] 2 SRC-03/04 transformation and quote binding, Unicode fixture
 - [ ] 2 Ontology records, rules and typed examples (Letter, Map, Rope, Revised clue, two events, omitted clause, shared body, identity bridge)
-- [ ] 3 K7 provider plan/admission, import admission, token budget SPI, H2 leak matrix
+- [x] 3 K7 provider plan/admission, import admission, token budget SPI, H2 leak matrix
 - [ ] 4 K9 journal v2 store, retry, recovery, v1 migration, AD-06 retention, crash campaign
 - [ ] 4 K5 alignment, K10 four axes, notices
 - [ ] 5 K12 assessment seal and presentation, interview session, identity correction, revision scenario
