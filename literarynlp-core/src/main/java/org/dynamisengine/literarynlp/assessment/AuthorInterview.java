@@ -87,9 +87,11 @@ public final class AuthorInterview {
     public record Burden(int raised, int waiting, int suppressed, int quarantined, int answered, int unclassified,
                          int skipped, int deferred, int closed, int reopened, int stops, int ideas, int notices,
                          Map<Feedback, Integer> verdicts) {
-        /** Copies. */
+        /** Copies, in verdict order (F2: a stable iteration order). */
         public Burden {
-            verdicts = Map.copyOf(verdicts);
+            Map<Feedback, Integer> v = new java.util.EnumMap<>(Feedback.class);
+            v.putAll(Map.copyOf(verdicts));
+            verdicts = java.util.Collections.unmodifiableMap(v);
         }
     }
 

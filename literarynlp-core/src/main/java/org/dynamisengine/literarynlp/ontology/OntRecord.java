@@ -152,7 +152,8 @@ public sealed interface OntRecord {
     record Agent(Rid id, Meta meta, Set<AgentKind> kindCandidates) implements OntRecord {
         /** Copies. */
         public Agent {
-            kindCandidates = Set.copyOf(kindCandidates);
+            kindCandidates = kindCandidates.isEmpty() ? Set.of() // declaration order (F2)
+                    : java.util.Collections.unmodifiableSet(java.util.EnumSet.copyOf(Set.copyOf(kindCandidates)));
         }
 
         @Override

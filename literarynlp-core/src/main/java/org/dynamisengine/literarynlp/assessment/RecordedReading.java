@@ -58,7 +58,7 @@ public record RecordedReading(Reader reader, Map<String, Object> settings, boole
             Objects.requireNonNull(id, "id");
             Objects.requireNonNull(kind, "kind");
             quotes = List.copyOf(quotes);
-            extra = Map.copyOf(extra);
+            extra = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(extra))); // key order (F2)
         }
 
         /** Canonical form. */
@@ -74,8 +74,8 @@ public record RecordedReading(Reader reader, Map<String, Object> settings, boole
 
     /** Copies. */
     public RecordedReading {
-        settings = Map.copyOf(settings);
-        source = Map.copyOf(source);
+        settings = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(settings))); // key order (F2)
+        source = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(source)));
         entries = List.copyOf(entries);
     }
 

@@ -32,7 +32,7 @@ public record AppendRequest(String retryKey, Head expected, String kind, Map<Str
         if (kind == null || !KIND.matcher(kind).matches()) {
             throw new IllegalArgumentException("invalid entry kind");
         }
-        body = Map.copyOf(body);
+        body = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(body))); // members in key order (F2)
     }
 
     /** Canonical payload written into the frame. */

@@ -18,7 +18,7 @@ public record Entry(String entryId, long sequence, String kind, Map<String, Obje
     public Entry {
         Objects.requireNonNull(entryId, "entryId");
         Objects.requireNonNull(kind, "kind");
-        body = Map.copyOf(body);
+        body = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(body))); // members in key order (F2)
         Objects.requireNonNull(record, "record");
     }
 }

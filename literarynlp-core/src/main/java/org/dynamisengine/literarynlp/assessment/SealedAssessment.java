@@ -36,9 +36,9 @@ public record SealedAssessment(String id, String kind, String sourceRevision, Ma
 
     /** Copies. */
     public SealedAssessment {
-        visibleScope = Map.copyOf(visibleScope);
-        settings = Map.copyOf(settings);
-        coverage = Map.copyOf(coverage);
+        visibleScope = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(visibleScope))); // key order (F2)
+        settings = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(settings)));
+        coverage = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(coverage)));
         entries = List.copyOf(entries);
     }
 
