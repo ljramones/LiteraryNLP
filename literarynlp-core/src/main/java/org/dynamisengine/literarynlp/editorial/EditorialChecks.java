@@ -42,6 +42,9 @@ public final class EditorialChecks {
     private static final Set<String> PROMISE_VERBS = Set.of("meet", "take", "come", "bring", "return", "write", "send",
             "wait", "show", "help", "carry", "fetch", "find", "pay", "marry", "visit", "keep", "go");
     private static final Set<String> SYMMETRIC = Set.of("meet", "marry");
+    private static final Set<String> WAS_WERE = Set.of("was", "were");
+    private static final Set<String> IN_AT = Set.of("in", "at");
+    private static final Set<String> NOT_AN_AGE = Set.of("o'clock", "dawn", "noon", "night", "days", "hours");
 
     private EditorialChecks() {
     }
@@ -54,14 +57,16 @@ public final class EditorialChecks {
     /** Runs every check. */
     public static List<Finding> run(Inputs in) {
         Timeline timeline = Timeline.of(in.times(), in.seg());
+        // Built once for this call's (already scoped) inputs and dropped with it (LIT-002A P2).
+        CheckIndex ix = CheckIndex.of(in);
         List<Finding> out = new ArrayList<>();
-        out.addAll(spelling(in));
+        out.addAll(spelling(in, ix));
         out.addAll(timeline.yearInferences());
-        out.addAll(travel(in, timeline));
-        out.addAll(age(in, timeline));
-        out.addAll(season(in, timeline));
+        out.addAll(travel(in, timeline, ix));
+        out.addAll(age(in, timeline, ix));
+        out.addAll(season(in, timeline, ix));
         out.addAll(era(in));
-        out.addAll(promises(in));
+        out.addAll(promises(in, ix));
         return out;
     }
 
@@ -90,7 +95,7 @@ public final class EditorialChecks {
         return d[x.length][y.length];
     }
 
-    static List<Finding> spelling(Inputs in) {
+    static List<Finding> spelling(Inputs in, CheckIndex ix) {
         Map<String, List<Citation>> forms = new TreeMap<>();
         for (Mention m : in.cast().mentions()) {
             if (m.type() != Mention.Type.PROPER) {
@@ -151,17 +156,17 @@ public final class EditorialChecks {
                         probable ? Finding.Severity.WARNING : Finding.Severity.UNCERTAIN,
                         "'" + suspect + "' (" + forms.get(suspect).size() + "×) differs from '" + other + "' ("
                                 + forms.get(other).size() + "×) by " + dist + " letter" + (dist == 1 ? "" : "s"),
-                        entitiesOfForms(in, forms.get(suspect), forms.get(other)), ev, d));
+                        entitiesOfForms(in, ix, forms.get(suspect), forms.get(other)), ev, d));
             }
         }
         return out;
     }
 
-    private static List<String> entitiesOfForms(Inputs in, List<Citation> a, List<Citation> b) {
+    private static List<String> entitiesOfForms(Inputs in, CheckIndex ix, List<Citation> a, List<Citation> b) {
         List<String> out = new ArrayList<>();
         for (List<Citation> cs : List.of(a, b)) {
             for (Citation c : cs) {
-                for (Mention m : in.cast().mentions()) {
+                for (Mention m : ix.mentionsIn(c.paragraphId())) {
                     if (m.paragraphId().equals(c.paragraphId()) && m.start() <= c.start() && m.end() >= c.end()
                             && m.type() == Mention.Type.PROPER) {
                         MentionLink l = in.cast().links().get(m.id());
@@ -181,7 +186,7 @@ public final class EditorialChecks {
                         java.time.LocalDate latest, Citation citation, List<Evidence> evidence, int order) {
     }
 
-    static List<Finding> travel(Inputs in, Timeline timeline) {
+    static List<Finding> travel(Inputs in, Timeline timeline, CheckIndex ix) {
         List<Stop> stops = new ArrayList<>();
         int order = 0;
         for (Event e : in.events()) {
@@ -204,13 +209,13 @@ public final class EditorialChecks {
         for (SegmentedParagraph p : in.seg().paragraphs()) {
             List<Token> ts = p.tokens();
             for (int i = 0; i + 3 < ts.size(); i++) {
-                if (p.inQuote(i) || !Set.of("was", "were").contains(ts.get(i).key()) || !ts.get(i + 1).key().equals("back")
-                        || !Set.of("in", "at").contains(ts.get(i + 2).key())) {
+                if (p.inQuote(i) || !WAS_WERE.contains(ts.get(i).key()) || !ts.get(i + 1).key().equals("back")
+                        || !IN_AT.contains(ts.get(i + 2).key())) {
                     continue;
                 }
                 Sentence s = p.sentenceOf(i);
                 Mention subject = null;
-                for (Mention m : in.cast().mentions()) {
+                for (Mention m : ix.mentionsIn(p.paragraphId())) {
                     if (m.paragraphId().equals(p.paragraphId()) && m.sentence() == s.index() && m.tokenEnd() <= i
                             && !m.inQuote()) {
                         subject = m;
@@ -226,7 +231,7 @@ public final class EditorialChecks {
                     continue;
                 }
                 TimeExpression rel = null;
-                for (TimeExpression t : in.times()) {
+                for (TimeExpression t : ix.timesIn(p.paragraphId())) {
                     if (t.citation().paragraphId().equals(p.paragraphId()) && t.sentenceIndex() == s.index()
                             && t.kind() == TimeExpression.Kind.RELATIVE) {
                         rel = t;
@@ -349,7 +354,7 @@ public final class EditorialChecks {
 
     // ----------------------------------------------------------------------------------------- age
 
-    static List<Finding> age(Inputs in, Timeline timeline) {
+    static List<Finding> age(Inputs in, Timeline timeline, CheckIndex ix) {
         Map<String, Object[]> births = new LinkedHashMap<>();
         List<Finding> out = new ArrayList<>();
         for (SegmentedParagraph p : in.seg().paragraphs()) {
@@ -357,7 +362,7 @@ public final class EditorialChecks {
             for (int i = 0; i + 3 < ts.size(); i++) {
                 if (!p.inQuote(i) && ts.get(i).key().equals("was") && ts.get(i + 1).key().equals("born")
                         && ts.get(i + 2).key().equals("in") && ts.get(i + 3).kind() == Token.Kind.NUMBER) {
-                    String who = subjectBefore(in, p, i);
+                    String who = subjectBefore(in, ix, p, i);
                     Integer year = parse(ts.get(i + 3).text());
                     if (who != null && year != null) {
                         births.put(in.identity().canonical(who), new Object[] {year,
@@ -377,8 +382,7 @@ public final class EditorialChecks {
                 if ((ts.get(i).key().equals("at") || ts.get(i).key().equals("aged"))) {
                     stated = TemporalExpressions.numberValue(ts.get(i + 1));
                     ageEnd = i + 2;
-                    if (stated != null && ageEnd < ts.size() && Set.of("o'clock", "dawn", "noon", "night", "days", "hours")
-                            .contains(ts.get(ageEnd).key())) {
+                    if (stated != null && ageEnd < ts.size() && NOT_AN_AGE.contains(ts.get(ageEnd).key())) {
                         stated = null;
                     }
                 }
@@ -386,7 +390,7 @@ public final class EditorialChecks {
                     continue;
                 }
                 Sentence s = p.sentenceOf(i);
-                String who = sentenceSubject(in, p, s, i);
+                String who = sentenceSubject(in, ix, p, s, i);
                 if (who == null) {
                     continue;
                 }
@@ -397,7 +401,7 @@ public final class EditorialChecks {
                 Citation ageCite = Citations.of(in.book(), p.paragraphId(), ts.get(i).start(), ts.get(ageEnd - 1).end());
                 Integer refYear = null;
                 Citation refCite = null;
-                for (TimeExpression t : in.times()) {
+                for (TimeExpression t : ix.timesIn(p.paragraphId())) {
                     if (t.citation().paragraphId().equals(p.paragraphId()) && t.sentenceIndex() == s.index() && t.year() != null) {
                         refYear = t.year();
                         refCite = t.citation();
@@ -444,9 +448,9 @@ public final class EditorialChecks {
         }
     }
 
-    private static String subjectBefore(Inputs in, SegmentedParagraph p, int token) {
+    private static String subjectBefore(Inputs in, CheckIndex ix, SegmentedParagraph p, int token) {
         String who = null;
-        for (Mention m : in.cast().mentions()) {
+        for (Mention m : ix.mentionsIn(p.paragraphId())) {
             if (m.paragraphId().equals(p.paragraphId()) && m.tokenEnd() <= token && !m.inQuote()
                     && m.sentence() == p.sentenceOf(token).index()) {
                 MentionLink l = in.cast().links().get(m.id());
@@ -456,9 +460,9 @@ public final class EditorialChecks {
         return who;
     }
 
-    private static String sentenceSubject(Inputs in, SegmentedParagraph p, Sentence s, int near) {
+    private static String sentenceSubject(Inputs in, CheckIndex ix, SegmentedParagraph p, Sentence s, int near) {
         String best = null;
-        for (Mention m : in.cast().mentions()) {
+        for (Mention m : ix.mentionsIn(p.paragraphId())) {
             if (!m.paragraphId().equals(p.paragraphId()) || m.sentence() != s.index() || m.inQuote()) {
                 continue;
             }
@@ -477,7 +481,7 @@ public final class EditorialChecks {
 
     // -------------------------------------------------------------------------------------- season
 
-    static List<Finding> season(Inputs in, Timeline timeline) {
+    static List<Finding> season(Inputs in, Timeline timeline, CheckIndex ix) {
         List<Finding> out = new ArrayList<>();
         for (SegmentedParagraph p : in.seg().paragraphs()) {
             List<Token> ts = p.tokens();
@@ -495,7 +499,7 @@ public final class EditorialChecks {
                 Citation sentence = Citations.of(in.book(), p.paragraphId(), s.start(), s.end());
                 Citation clueCite = Citations.of(in.book(), p.paragraphId(), ts.get(clue).start(), ts.get(clue).end());
                 TimeExpression month = null;
-                for (TimeExpression t : in.times()) {
+                for (TimeExpression t : ix.timesIn(p.paragraphId())) {
                     if (t.citation().paragraphId().equals(p.paragraphId()) && t.month() != null
                             && (t.sentenceIndex() == s.index() || t.sentenceIndex() == s.index() - 1)) {
                         month = t;
@@ -591,7 +595,7 @@ public final class EditorialChecks {
 
     // ------------------------------------------------------------------------------------ promises
 
-    static List<Finding> promises(Inputs in) {
+    static List<Finding> promises(Inputs in, CheckIndex ix) {
         List<Finding> out = new ArrayList<>();
         for (QuoteAttribution q : in.cast().quotes()) {
             if (q.depth() != 0) {
@@ -636,22 +640,46 @@ public final class EditorialChecks {
             Finding.Severity sev = Finding.Severity.UNCERTAIN;
             String status = "OUTSTANDING";
             int qIndex = p.globalIndex();
-            for (Event e : in.events()) {
-                int ei = in.seg().paragraph(e.trigger().paragraphId()).globalIndex();
-                if (ei < qIndex || ei == qIndex && e.trigger().start() <= q.content().end()) {
-                    continue;
+            // The first event, in input order, that shows the promise kept or broken. Only events with the
+            // promised predicate whose subject is the promiser (or, for a symmetric action, the promisee)
+            // can qualify, so only those two lists are scanned; the earlier of their first matches is the
+            // first match overall.
+            List<List<CheckIndex.Placed>> lists = new ArrayList<>();
+            lists.add(ix.events(action, promiser));
+            if (SYMMETRIC.contains(action) && promisee != null && !promisee.equals(promiser)) {
+                lists.add(ix.events(action, promisee));
+            }
+            Event outcome = null;
+            int outcomeOrder = Integer.MAX_VALUE;
+            for (List<CheckIndex.Placed> list : lists) {
+                for (int k = ix.firstAfter(list, qIndex, q.content().end()); k < list.size(); k++) {
+                    CheckIndex.Placed placed = list.get(k);
+                    if (placed.order() > outcomeOrder) {
+                        break;
+                    }
+                    Event e = placed.event();
+                    int ei = placed.paragraph();
+                    if (ei < qIndex || ei == qIndex && e.trigger().start() <= q.content().end()) {
+                        continue;
+                    }
+                    if (e.stance() == Event.Stance.ASSERTED_BY_CHARACTER || !action.equals(e.predicate())
+                            || e.modality() != Event.Modality.ACTUAL || e.subject() == null) {
+                        continue;
+                    }
+                    String subj = in.identity().canonical(e.subject());
+                    String obj = e.object() != null ? in.identity().canonical(e.object()) : null;
+                    boolean bySubject = subj.equals(promiser) && (promisee == null || promisee.equals(obj) || obj == null);
+                    boolean symmetric = SYMMETRIC.contains(action) && promisee != null && subj.equals(promisee) && promiser.equals(obj);
+                    if (!bySubject && !symmetric) {
+                        continue;
+                    }
+                    outcome = e;
+                    outcomeOrder = placed.order();
+                    break;
                 }
-                if (e.stance() == Event.Stance.ASSERTED_BY_CHARACTER || !action.equals(e.predicate())
-                        || e.modality() != Event.Modality.ACTUAL || e.subject() == null) {
-                    continue;
-                }
-                String subj = in.identity().canonical(e.subject());
-                String obj = e.object() != null ? in.identity().canonical(e.object()) : null;
-                boolean bySubject = subj.equals(promiser) && (promisee == null || promisee.equals(obj) || obj == null);
-                boolean symmetric = SYMMETRIC.contains(action) && promisee != null && subj.equals(promisee) && promiser.equals(obj);
-                if (!bySubject && !symmetric) {
-                    continue;
-                }
+            }
+            if (outcome != null) {
+                Event e = outcome;
                 if (e.polarity() == Event.Polarity.POSITIVE) {
                     status = "FULFILLED";
                     sev = Finding.Severity.CONSISTENT;
@@ -661,11 +689,18 @@ public final class EditorialChecks {
                     sev = Finding.Severity.WARNING;
                     ev.add(Evidence.supports("BROKEN", "the text says it did not happen", e.sentence()));
                 }
-                break;
             }
             if (status.equals("OUTSTANDING")) {
-                for (Event e : in.events()) {
-                    int ei = in.seg().paragraph(e.trigger().paragraphId()).globalIndex();
+                // Every later "wait" by the promiser or the promisee, in input order.
+                List<CheckIndex.Placed> waits = new ArrayList<>();
+                for (String who : promisee == null || promisee.equals(promiser) ? List.of(promiser) : List.of(promiser, promisee)) {
+                    List<CheckIndex.Placed> list = ix.events("wait", who);
+                    waits.addAll(list.subList(ix.firstAfter(list, qIndex, -1), list.size()));
+                }
+                waits.sort(java.util.Comparator.comparingInt(CheckIndex.Placed::order));
+                for (CheckIndex.Placed placed : waits) {
+                    Event e = placed.event();
+                    int ei = placed.paragraph();
                     if (ei <= qIndex || e.subject() == null || !"wait".equals(e.predicate())) {
                         continue;
                     }
