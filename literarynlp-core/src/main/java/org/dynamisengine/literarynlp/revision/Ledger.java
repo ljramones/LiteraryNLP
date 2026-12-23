@@ -197,14 +197,33 @@ public final class Ledger {
         return null;
     }
 
-    /** Folds the journal against the current items. */
+    /**
+     * The authority of every decision and the discussion state of every topic, without aligning
+     * premises. Topics are compared after alias resolution, so closure survives renames.
+     *
+     * @param decisions    decision entries by ID, in journal order
+     * @param authority    authority by decision ID
+     * @param archived     archived entry IDs
+     * @param topics       discussion by canonical topic key
+     * @param closeReasons the latest close reason by canonical topic key
+     * @param topicByKey   canonical topics seen in close and reopen entries
+     * @param lastNotified the applicability last notified per decision
+     * @param seenKeys     notice keys already recorded
+     */
+    public record Scan(Map<String, Entry> decisions, Map<String, Authority> authority, Map<String, Boolean> archived,
+                       Map<TypedDigest, Discussion> topics, Map<TypedDigest, String> closeReasons,
+                       Map<TypedDigest, Topic> topicByKey, Map<String, Applicability> lastNotified, Set<String> seenKeys) {
+    }
+
+    /** Scans the journal for authority and discussion (see {@link Scan}). */
     @SuppressWarnings("unchecked")
-    public static View fold(List<Entry> journal, Map<String, TextItem> current, RevisionHistory history,
-                            Predicate<String> subjectResolves) {
+    public static Scan scan(List<Entry> journal, java.util.function.UnaryOperator<String> alias) {
         Map<String, Entry> decisions = new LinkedHashMap<>();
         Map<String, Authority> authority = new LinkedHashMap<>();
         Map<String, String> revokeTarget = new LinkedHashMap<>();
         Map<String, Boolean> archived = new LinkedHashMap<>();
+        Map<TypedDigest, String> closeReasons = new LinkedHashMap<>();
+        Map<TypedDigest, Topic> topicByKey = new LinkedHashMap<>();
         Map<TypedDigest, Discussion> topics = new LinkedHashMap<>();
         Map<String, List<TypedDigest>> closeHistory = new LinkedHashMap<>();
         Map<String, Applicability> lastNotified = new LinkedHashMap<>();
@@ -249,13 +268,17 @@ public final class Ledger {
                     }
                 }
                 case CLOSE -> {
-                    TypedDigest k = Topic.fromCanonical((Map<String, Object>) b.get("topic")).key();
+                    TypedDigest k = Topic.fromCanonical((Map<String, Object>) b.get("topic")).canonical(alias).key();
                     topics.put(k, Discussion.CLOSED);
                     closeHistory.put(e.entryId(), List.of(k));
+                    closeReasons.put(k, (String) b.get("reason"));
+                    topicByKey.put(k, Topic.fromCanonical((Map<String, Object>) b.get("topic")).canonical(alias));
                 }
                 case REOPEN -> {
                     if (AUTHOR.equals(b.get("actor"))) {
-                        topics.put(Topic.fromCanonical((Map<String, Object>) b.get("topic")).key(), Discussion.REOPENED);
+                        topicByKey.put(Topic.fromCanonical((Map<String, Object>) b.get("topic")).canonical(alias).key(),
+                                Topic.fromCanonical((Map<String, Object>) b.get("topic")).canonical(alias));
+                        topics.put(Topic.fromCanonical((Map<String, Object>) b.get("topic")).canonical(alias).key(), Discussion.REOPENED);
                     }
                 }
                 case ARCHIVE -> archived.put((String) b.get("target"), true);
@@ -267,6 +290,20 @@ public final class Ledger {
                 }
             }
         }
+        return new Scan(decisions, authority, archived, topics, closeReasons, topicByKey, lastNotified, seenKeys);
+    }
+
+    /** Folds the journal against the current items. */
+    @SuppressWarnings("unchecked")
+    public static View fold(List<Entry> journal, Map<String, TextItem> current, RevisionHistory history,
+                            Predicate<String> subjectResolves) {
+        Scan sc = scan(journal, java.util.function.UnaryOperator.identity());
+        Map<String, Entry> decisions = sc.decisions();
+        Map<String, Authority> authority = sc.authority();
+        Map<String, Boolean> archived = sc.archived();
+        Map<TypedDigest, Discussion> topics = sc.topics();
+        Map<String, Applicability> lastNotified = sc.lastNotified();
+        Set<String> seenKeys = sc.seenKeys();
         List<DecisionState> states = new ArrayList<>();
         List<Notice> notices = new ArrayList<>();
         for (Entry e : decisions.values()) {

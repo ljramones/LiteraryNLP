@@ -10,6 +10,7 @@ module org.dynamisengine.literarynlp {
     exports org.dynamisengine.literarynlp.booknlp;
     exports org.dynamisengine.literarynlp.cast;
     exports org.dynamisengine.literarynlp.cli;
+    exports org.dynamisengine.literarynlp.assessment;
     exports org.dynamisengine.literarynlp.contract;
     exports org.dynamisengine.literarynlp.editorial;
     exports org.dynamisengine.literarynlp.eval;

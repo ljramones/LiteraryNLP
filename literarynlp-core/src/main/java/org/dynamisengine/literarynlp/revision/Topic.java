@@ -48,6 +48,11 @@ public record Topic(String world, String kind, List<String> subjects, String asp
                 (String) m.get("aspect"));
     }
 
+    /** The same topic with each subject replaced by its canonical identity (aliases, merged names). */
+    public Topic canonical(java.util.function.UnaryOperator<String> alias) {
+        return new Topic(world, kind, subjects.stream().map(alias).toList(), aspect);
+    }
+
     /** Stable key. */
     public TypedDigest key() {
         return TypedDigest.ofCanonical(DigestDomain.TOPIC, toCanonical());
