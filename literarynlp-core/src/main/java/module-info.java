@@ -17,6 +17,7 @@ module org.dynamisengine.literarynlp {
     exports org.dynamisengine.literarynlp.interview;
     exports org.dynamisengine.literarynlp.journal;
     exports org.dynamisengine.literarynlp.json;
+    exports org.dynamisengine.literarynlp.ontology;
     exports org.dynamisengine.literarynlp.provider;
     exports org.dynamisengine.literarynlp.reading;
     exports org.dynamisengine.literarynlp.run;

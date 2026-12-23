@@ -51,6 +51,10 @@ each section. No push, no tag: everything stays local until the owner reviews it
   V1Migration). JournalStoreTest 16, RetentionTest 7, V1MigrationTest 6, CrashCampaignTest 4 (seed 0x11E002,
   1,000 torn writes: 69 rolled forward, 871 quarantined, 60 nothing written, 0 failures; real halts at
   each boundary; forced kills; 3 writer processes). Core suite: 155 tests, 0 failures.
+- M6 ontology: `ontology` (Rid, Meta, OntRecord with 19 record types, OntologyStore views/trace/tally, Reasoner
+  R1-R12 and H10, IdentityGraph, TemporalNetwork, EventIndex). OntologyExamplesTest 23 (Letter + control, Map,
+  Rope, two events, relays, memory, lie, conflict, gaps, identity closure, title succession, transitions, time,
+  pronouns per speaker, provenance, validation, separate scoring).
 
 ## Outstanding
 
@@ -58,7 +62,7 @@ each section. No push, no tag: everything stays local until the owner reviews it
 - [x] 2 K1 canonical JSON, K2 digests, K3 spans/graphemes, K8 results, K11 run manifest
 - [x] 2 SRC-01 manifest, K6 scope and projection, coverage, gaps
 - [x] 2 SRC-03/04 transformation and quote binding, Unicode fixture
-- [ ] 2 Ontology records, rules and typed examples (Letter, Map, Rope, Revised clue, two events, omitted clause, shared body, identity bridge)
+- [x] 2 Ontology records, rules and typed examples (Letter, Map, Rope, Revised clue, two events, omitted clause, shared body, identity bridge)
 - [x] 3 K7 provider plan/admission, import admission, token budget SPI, H2 leak matrix
 - [x] 4 K9 journal v2 store, retry, recovery, v1 migration, AD-06 retention, crash campaign
 - [ ] 4 K5 alignment, K10 four axes, notices
