@@ -66,6 +66,10 @@ public final class Projection {
     public record Gap(String id, GapKind kind, String after) {
     }
 
+    /** Positions (count of preceding visible items) of gaps and unavailable items, for prefixes. */
+    private record Positions(List<Integer> gaps, List<Integer> unavailable) {
+    }
+
     /**
      * Coverage of the visible boundary.
      *
@@ -89,8 +93,11 @@ public final class Projection {
     private final Coverage coverage;
     private final String boundary;
     private final TypedDigest digest;
+    private final Positions positions;
 
-    private Projection(Scope scope, String workId, List<Item> items, List<Gap> gaps, Coverage coverage, String boundary) {
+    private Projection(Scope scope, String workId, List<Item> items, List<Gap> gaps, Coverage coverage, String boundary,
+                       Positions positions) {
+        this.positions = positions;
         this.scope = scope;
         this.workId = workId;
         this.items = List.copyOf(items);
@@ -136,6 +143,8 @@ public final class Projection {
         List<Item> visible = new ArrayList<>();
         List<Gap> gaps = new ArrayList<>();
         List<String> unavailable = new ArrayList<>();
+        List<Integer> gapAt = new ArrayList<>();
+        List<Integer> unavailableAt = new ArrayList<>();
         int partial = 0;
         String after = "start";
         int run = 0;
@@ -144,6 +153,7 @@ public final class Projection {
             if (withheld) {
                 if (i.gapVisible() && scope.policy().withheldGaps() && scope.audience() != Scope.Audience.PUBLIC) {
                     gaps.add(new Gap("gap:" + after + ":" + (++run), GapKind.WITHHELD, after));
+                    gapAt.add(visible.size());
                 }
                 continue;
             }
@@ -154,6 +164,7 @@ public final class Projection {
                 if (i.gapVisible() && scope.policy().plannedGaps() && scope.audience() != Scope.Audience.PUBLIC) {
                     gaps.add(new Gap("gap:" + after + ":" + (++run),
                             i.composition() == Composition.UNWRITTEN ? GapKind.UNWRITTEN : GapKind.PLANNED, after));
+                    gapAt.add(visible.size());
                 }
                 continue;
             }
@@ -165,6 +176,7 @@ public final class Projection {
             Outcome<TextItem> decoded = bytes == null ? null : TextItem.decode(id, bytes);
             if (i.processing() != Processing.READ || decoded == null || !decoded.isComplete()) {
                 unavailable.add(id);
+                unavailableAt.add(visible.size());
                 after = id;
                 run = 0;
                 continue;
@@ -180,7 +192,7 @@ public final class Projection {
         String boundaryId = visible.isEmpty() ? null : visible.getLast().id();
         Coverage cov = new Coverage(unavailable.isEmpty(), visible.size(), partial, gaps.size(), unavailable);
         Projection p = new Projection(scope, LocalIds.work(m.universe(), m.work(), m.edition(), m.branch()), visible, gaps,
-                cov, boundaryId);
+                cov, boundaryId, new Positions(gapAt, unavailableAt));
         if (!cov.complete()) {
             return new Outcome.Partial<>(p, Status.UNKNOWN,
                     unavailable.stream().map(u -> "item " + u + " could not be read").toList());
@@ -208,6 +220,37 @@ public final class Projection {
             }
         }
         return out;
+    }
+
+    /**
+     * The projection through its {@code k}-th visible item (1-based), identical to projecting the same
+     * snapshot with the boundary at that item: later items, gaps and failures are dropped, nothing is
+     * computed from them. Used to run each first-reading boundary physically.
+     */
+    public Projection prefix(int k) {
+        if (k < 1 || k > items.size()) {
+            throw new IndexOutOfBoundsException("prefix " + k + " of " + items.size());
+        }
+        List<Gap> g = new ArrayList<>();
+        List<Integer> ga = new ArrayList<>();
+        for (int x = 0; x < gaps.size(); x++) {
+            if (positions.gaps().get(x) < k) {
+                g.add(gaps.get(x));
+                ga.add(positions.gaps().get(x));
+            }
+        }
+        List<String> u = new ArrayList<>();
+        List<Integer> ua = new ArrayList<>();
+        for (int x = 0; x < coverage.unavailable().size(); x++) {
+            if (positions.unavailable().get(x) < k) {
+                u.add(coverage.unavailable().get(x));
+                ua.add(positions.unavailable().get(x));
+            }
+        }
+        List<Item> its = items.subList(0, k);
+        int partial = (int) its.stream().filter(i -> i.composition() == Composition.PARTIAL).count();
+        Coverage cov = new Coverage(u.isEmpty(), its.size(), partial, g.size(), u);
+        return new Projection(scope, workId, its, g, cov, its.getLast().id(), new Positions(ga, ua));
     }
 
     /** The scope. */

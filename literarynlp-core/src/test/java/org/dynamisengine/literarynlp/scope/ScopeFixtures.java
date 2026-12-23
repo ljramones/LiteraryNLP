@@ -21,7 +21,8 @@ public final class ScopeFixtures {
     public static final String S1 = "Wren Hollis found the ferry rope cut at dawn. Ada Fenn watched from the bank.\n"
             + "\"Who did this?\" Wren asked.\n\"I saw nothing,\" said Ada.";
     public static final String S3 = "At noon Ada returned with a lantern. Wren showed her the frayed end.\n"
-            + "\"Someone wanted us stranded,\" Wren said.";
+            + "\"Someone wanted us stranded,\" Wren said.\n"
+            + "Tam Rook and Tam Gully came down the path together. Tam waved at the ferry.";
     public static final String NOTE = "Author note: " + CANARY_NOTE + " Ada cut the rope herself.";
     public static final String WITHHELD = "A withheld scene. " + CANARY_WITHHELD + " Ada confesses.";
     public static final String S5 = "Later, Ada admitted it. " + CANARY_LATER;
